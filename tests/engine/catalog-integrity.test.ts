@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   defaultImplantSetId,
@@ -44,6 +45,13 @@ const unfitted = (archetypeId: string, extra: Partial<FitParseOptions> = {}, fit
 const byGroup = (group: TargetCatalogGroupId) => targetPresets.filter((p) => p.group === group);
 const hullsIn = (group: TargetCatalogGroupId) => new Set(byGroup(group).map((p) => p.shipTypeId));
 const repairLookup = buildRepairModuleLookup(sdeRepairModules);
+
+it("bundles a local icon for every ship in the SDE catalog", () => {
+  const missing = [...shipByTypeId.keys()].filter(
+    (id) => !existsSync(new URL(`../../public/ships/${id}.png`, import.meta.url)),
+  );
+  expect(missing).toEqual([]);
+});
 
 describe("Target catalog data integrity", () => {
   it("has the catalog hulls with HP and bilingual names (Gila flagged for the next SDE sync)", () => {
