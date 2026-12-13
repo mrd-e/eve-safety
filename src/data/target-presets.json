@@ -4,29 +4,31 @@
       "id": "ark-coated-standard",
       "shipTypeId": 28850,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
-        "en": "Ark — Coated Armor Tank (Max)",
-        "zh": "方舟级 — 抗性涂层甲抗（满抗）"
+        "en": "Ark — 3x A-Type Coating (Max)",
+        "zh": "方舟级 — 三 A 型多谱涂层（满抗）"
       },
       "tankStyle": "armor",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
           "hp": 15000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.475,
             "explosive": 0.625
           }
         },
         "armor": {
-          "hp": 201000,
+          "hp": 159011,
           "resists": {
-            "em": 0.806,
-            "thermal": 0.748,
-            "kinetic": 0.746,
-            "explosive": 0.768
+            "em": 0.794258,
+            "thermal": 0.732536,
+            "kinetic": 0.729964,
+            "explosive": 0.75311
           }
         },
         "hull": {
@@ -39,36 +41,48 @@
           }
         }
       },
-      "signatureRadiusM": 9800.0,
+      "eftFitText": "[Ark, Max]\nCoreli A-Type Multispectrum Coating\nCoreli A-Type Multispectrum Coating\nCoreli A-Type Multispectrum Coating",
+      "fitOptions": {
+        "hullArchetypeId": "ark",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9800,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Ark All-V maximum tank variant (Coated Armor Tank (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Ark All-V, max variant: 3x Coreli A-Type Multispectrum Coating, the strongest coating common on ganked Arks; Armor Compensation skills V add +25% to each coating's bonus. Jump Freighters V: +50% hull and armor HP. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "ark-mid",
       "shipTypeId": 28850,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Ark — Unfitted Base (Mid)",
         "zh": "方舟级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
           "hp": 15000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.475,
             "explosive": 0.625
           }
         },
         "armor": {
-          "hp": 103500,
+          "hp": 159011,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -86,36 +100,48 @@
           }
         }
       },
-      "signatureRadiusM": 9800.0,
+      "eftFitText": "[Ark, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "ark",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9800,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Ark All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Ark All-V, mid variant: No tank modules and no cargo expanders. Jump Freighters V: +50% hull and armor HP. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "ark-low",
       "shipTypeId": 28850,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Ark — 3x Expanded Cargohold (Low)",
         "zh": "方舟级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
           "hp": 15000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.475,
             "explosive": 0.625
           }
         },
         "armor": {
-          "hp": 103500,
+          "hp": 159011,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -133,29 +159,42 @@
           }
         }
       },
-      "signatureRadiusM": 9800.0,
+      "eftFitText": "[Ark, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "ark",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9800,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Ark All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Ark All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Jump Freighters V: +50% hull and armor HP. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "rhea-max",
       "shipTypeId": 28844,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
-        "en": "Rhea — 3x Bulkhead (Max)",
-        "zh": "奥鸟级 — 三强化舱隔壁（满抗）"
+        "en": "Rhea — 3x ORE Bulkhead (Max)",
+        "zh": "奥鸟级 — 三 ORE 强化舱壁（满抗）"
       },
       "tankStyle": "hull",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 112500,
+          "hp": 172838,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.4,
             "kinetic": 0.475,
             "explosive": 0.5
@@ -171,7 +210,7 @@
           }
         },
         "hull": {
-          "hp": 340576,
+          "hp": 357187,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -180,29 +219,41 @@
           }
         }
       },
-      "signatureRadiusM": 9930.0,
+      "eftFitText": "[Rhea, Max]\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads",
+      "fitOptions": {
+        "hullArchetypeId": "rhea",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9930,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Rhea All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Rhea All-V, max variant: 3x ORE Reinforced Bulkheads (faction bulkheads, hull HP x1.27 each). Jump Freighters V: +50% hull and shield HP. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "rhea-mid",
       "shipTypeId": 28844,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Rhea — Unfitted Base (Mid)",
         "zh": "奥鸟级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
-          "hp": 112500,
+          "hp": 172838,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.4,
             "kinetic": 0.475,
             "explosive": 0.5
@@ -227,29 +278,41 @@
           }
         }
       },
-      "signatureRadiusM": 9930.0,
+      "eftFitText": "[Rhea, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "rhea",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9930,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Rhea All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Rhea All-V, mid variant: No tank modules and no cargo expanders. Jump Freighters V: +50% hull and shield HP. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "rhea-low",
       "shipTypeId": 28844,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Rhea — 3x Expanded Cargohold (Low)",
         "zh": "奥鸟级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
-          "hp": 112500,
+          "hp": 172838,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.4,
             "kinetic": 0.475,
             "explosive": 0.5
@@ -274,45 +337,58 @@
           }
         }
       },
-      "signatureRadiusM": 9930.0,
+      "eftFitText": "[Rhea, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "rhea",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9930,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Rhea All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Rhea All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Jump Freighters V: +50% hull and shield HP. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "anshar-max",
       "shipTypeId": 28848,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
-        "en": "Anshar — 3x Bulkhead (Max)",
-        "zh": "安莎尔级 — 三强化舱隔壁（满抗）"
+        "en": "Anshar — 3x A-Type Coating (Max)",
+        "zh": "安莎尔级 — 三 A 型多谱涂层（满抗）"
       },
-      "tankStyle": "hull",
-      "tankTier": "max",
+      "tankStyle": "armor",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
           "hp": 21000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.3,
             "kinetic": 0.55,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 90000,
+          "hp": 138270,
           "resists": {
-            "em": 0.5,
-            "thermal": 0.43125,
-            "kinetic": 0.5125,
-            "explosive": 0.1
+            "em": 0.794258,
+            "thermal": 0.765969,
+            "kinetic": 0.799402,
+            "explosive": 0.629665
           }
         },
         "hull": {
-          "hp": 483398,
+          "hp": 247500,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -321,36 +397,48 @@
           }
         }
       },
-      "signatureRadiusM": 9880.0,
+      "eftFitText": "[Anshar, Max]\nCoreli A-Type Multispectrum Coating\nCoreli A-Type Multispectrum Coating\nCoreli A-Type Multispectrum Coating",
+      "fitOptions": {
+        "hullArchetypeId": "anshar",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9880,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Anshar All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Anshar All-V, max variant: 3x Coreli A-Type Multispectrum Coating, the strongest coating common on ganked Arks; Armor Compensation skills V add +25% to each coating's bonus. Jump Freighters V: +50% hull and armor HP. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "anshar-mid",
       "shipTypeId": 28848,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Anshar — Unfitted Base (Mid)",
         "zh": "安莎尔级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
           "hp": 21000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.3,
             "kinetic": 0.55,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 90000,
+          "hp": 138270,
           "resists": {
             "em": 0.5,
             "thermal": 0.43125,
@@ -368,36 +456,48 @@
           }
         }
       },
-      "signatureRadiusM": 9880.0,
+      "eftFitText": "[Anshar, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "anshar",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9880,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Anshar All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Anshar All-V, mid variant: No tank modules and no cargo expanders. Jump Freighters V: +50% hull and armor HP. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "anshar-low",
       "shipTypeId": 28848,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Anshar — 3x Expanded Cargohold (Low)",
         "zh": "安莎尔级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
           "hp": 21000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.3,
             "kinetic": 0.55,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 90000,
+          "hp": 138270,
           "resists": {
             "em": 0.5,
             "thermal": 0.43125,
@@ -415,27 +515,40 @@
           }
         }
       },
-      "signatureRadiusM": 9880.0,
+      "eftFitText": "[Anshar, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "anshar",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9880,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Anshar All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Anshar All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Jump Freighters V: +50% hull and armor HP. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "nomad-max",
       "shipTypeId": 28846,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
-        "en": "Nomad — 3x Bulkhead (Max)",
-        "zh": "游牧者级 — 三强化舱隔壁（满抗）"
+        "en": "Nomad — 3x ORE Bulkhead (Max)",
+        "zh": "游牧者级 — 三 ORE 强化舱壁（满抗）"
       },
       "tankStyle": "hull",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 108000,
+          "hp": 165924,
           "resists": {
             "em": 0.25,
             "thermal": 0.3,
@@ -453,7 +566,7 @@
           }
         },
         "hull": {
-          "hp": 285645,
+          "hp": 299576,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -462,27 +575,39 @@
           }
         }
       },
-      "signatureRadiusM": 9700.0,
+      "eftFitText": "[Nomad, Max]\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads",
+      "fitOptions": {
+        "hullArchetypeId": "nomad",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9700,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Nomad All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nomad All-V, max variant: 3x ORE Reinforced Bulkheads (faction bulkheads, hull HP x1.27 each). Jump Freighters V: +50% hull and shield HP. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "nomad-mid",
       "shipTypeId": 28846,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Nomad — Unfitted Base (Mid)",
         "zh": "游牧者级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
-          "hp": 108000,
+          "hp": 165924,
           "resists": {
             "em": 0.25,
             "thermal": 0.3,
@@ -509,27 +634,39 @@
           }
         }
       },
-      "signatureRadiusM": 9700.0,
+      "eftFitText": "[Nomad, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "nomad",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9700,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Nomad All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nomad All-V, mid variant: No tank modules and no cargo expanders. Jump Freighters V: +50% hull and shield HP. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "nomad-low",
       "shipTypeId": 28846,
       "category": "jump-freighter",
+      "group": "freighters",
       "label": {
         "en": "Nomad — 3x Expanded Cargohold (Low)",
         "zh": "游牧者级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
-          "hp": 108000,
+          "hp": 165924,
           "resists": {
             "em": 0.25,
             "thermal": 0.3,
@@ -556,29 +693,42 @@
           }
         }
       },
-      "signatureRadiusM": 9700.0,
+      "eftFitText": "[Nomad, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "nomad",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 9700,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Nomad All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nomad All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Jump Freighters V: +50% hull and shield HP. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "charon-bulkhead-3x",
       "shipTypeId": 20185,
       "category": "freighter",
+      "group": "freighters",
       "label": {
-        "en": "Charon — 3x Bulkhead (Max)",
-        "zh": "渡神级 — 三强化舱隔壁（满抗）"
+        "en": "Charon — 3x ORE Bulkhead (Max)",
+        "zh": "渡神级 — 三 ORE 强化舱壁（满抗）"
       },
       "tankStyle": "hull",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 75000,
+          "hp": 115225,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -594,7 +744,7 @@
           }
         },
         "hull": {
-          "hp": 227051,
+          "hp": 238125,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -603,29 +753,41 @@
           }
         }
       },
-      "signatureRadiusM": 10660.0,
+      "eftFitText": "[Charon, Max]\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads",
+      "fitOptions": {
+        "hullArchetypeId": "charon",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10660,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Charon All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Charon All-V, max variant: 3x ORE Reinforced Bulkheads (faction bulkheads, hull HP x1.27 each). Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "charon-mid",
       "shipTypeId": 20185,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Charon — Unfitted Base (Mid)",
         "zh": "渡神级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
-          "hp": 75000,
+          "hp": 115225,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -650,29 +812,41 @@
           }
         }
       },
-      "signatureRadiusM": 10660.0,
+      "eftFitText": "[Charon, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "charon",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10660,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Charon All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Charon All-V, mid variant: No tank modules and no cargo expanders. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "charon-expanded-3x",
       "shipTypeId": 20185,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Charon — 3x Expanded Cargohold (Low)",
         "zh": "渡神级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
-          "hp": 75000,
+          "hp": 115225,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -697,36 +871,49 @@
           }
         }
       },
-      "signatureRadiusM": 10660.0,
+      "eftFitText": "[Charon, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "charon",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10660,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Charon All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Charon All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "obelisk-max",
       "shipTypeId": 20187,
       "category": "freighter",
+      "group": "freighters",
       "label": {
-        "en": "Obelisk — 3x Bulkhead (Max)",
-        "zh": "方尖塔级 — 三强化舱隔壁（满抗）"
+        "en": "Obelisk — 3x ORE Bulkhead (Max)",
+        "zh": "方尖塔级 — 三 ORE 强化舱壁（满抗）"
       },
       "tankStyle": "hull",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
           "hp": 21000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 60000,
+          "hp": 92180,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -735,7 +922,7 @@
           }
         },
         "hull": {
-          "hp": 322266,
+          "hp": 337983,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -744,36 +931,48 @@
           }
         }
       },
-      "signatureRadiusM": 10605.0,
+      "eftFitText": "[Obelisk, Max]\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads",
+      "fitOptions": {
+        "hullArchetypeId": "obelisk",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10605,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Obelisk All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Obelisk All-V, max variant: 3x ORE Reinforced Bulkheads (faction bulkheads, hull HP x1.27 each). Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "obelisk-mid",
       "shipTypeId": 20187,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Obelisk — Unfitted Base (Mid)",
         "zh": "方尖塔级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
           "hp": 21000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 60000,
+          "hp": 92180,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -791,36 +990,48 @@
           }
         }
       },
-      "signatureRadiusM": 10605.0,
+      "eftFitText": "[Obelisk, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "obelisk",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10605,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Obelisk All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Obelisk All-V, mid variant: No tank modules and no cargo expanders. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "obelisk-low",
       "shipTypeId": 20187,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Obelisk — 3x Expanded Cargohold (Low)",
         "zh": "方尖塔级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
           "hp": 21000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 60000,
+          "hp": 92180,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -838,36 +1049,49 @@
           }
         }
       },
-      "signatureRadiusM": 10605.0,
+      "eftFitText": "[Obelisk, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "obelisk",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10605,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Obelisk All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Obelisk All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "providence-max",
       "shipTypeId": 20183,
       "category": "freighter",
+      "group": "freighters",
       "label": {
-        "en": "Providence — 3x Bulkhead (Max)",
-        "zh": "普罗维登斯级 — 三强化舱隔壁（满抗）"
+        "en": "Providence — 3x ORE Bulkhead (Max)",
+        "zh": "普罗维登斯级 — 三 ORE 强化舱壁（满抗）"
       },
       "tankStyle": "hull",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
           "hp": 15000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 69000,
+          "hp": 106007,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -876,7 +1100,7 @@
           }
         },
         "hull": {
-          "hp": 292969,
+          "hp": 307257,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -885,36 +1109,48 @@
           }
         }
       },
-      "signatureRadiusM": 10515.0,
+      "eftFitText": "[Providence, Max]\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads",
+      "fitOptions": {
+        "hullArchetypeId": "providence",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10515,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Providence All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Providence All-V, max variant: 3x ORE Reinforced Bulkheads (faction bulkheads, hull HP x1.27 each). Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "providence-mid",
       "shipTypeId": 20183,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Providence — Unfitted Base (Mid)",
         "zh": "普罗维登斯级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
           "hp": 15000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 69000,
+          "hp": 106007,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -932,36 +1168,48 @@
           }
         }
       },
-      "signatureRadiusM": 10515.0,
+      "eftFitText": "[Providence, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "providence",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10515,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Providence All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Providence All-V, mid variant: No tank modules and no cargo expanders. Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "providence-low",
       "shipTypeId": 20183,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Providence — 3x Expanded Cargohold (Low)",
         "zh": "普罗维登斯级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
           "hp": 15000,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
           }
         },
         "armor": {
-          "hp": 69000,
+          "hp": 106007,
           "resists": {
             "em": 0.5,
             "thermal": 0.35,
@@ -979,29 +1227,42 @@
           }
         }
       },
-      "signatureRadiusM": 10515.0,
+      "eftFitText": "[Providence, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "providence",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-amulet",
+          "armorHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10515,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Providence All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Providence All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Wears a full High-grade Amulet set (armor HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "fenrir-max",
       "shipTypeId": 20189,
       "category": "freighter",
+      "group": "freighters",
       "label": {
-        "en": "Fenrir — 3x Bulkhead (Max)",
-        "zh": "芬利厄级 — 三强化舱隔壁（满抗）"
+        "en": "Fenrir — 3x ORE Bulkhead (Max)",
+        "zh": "芬利厄级 — 三 ORE 强化舱壁（满抗）"
       },
       "tankStyle": "hull",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 72000,
+          "hp": 110616,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -1017,7 +1278,7 @@
           }
         },
         "hull": {
-          "hp": 190430,
+          "hp": 199717,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -1026,29 +1287,41 @@
           }
         }
       },
-      "signatureRadiusM": 10385.0,
+      "eftFitText": "[Fenrir, Max]\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads",
+      "fitOptions": {
+        "hullArchetypeId": "fenrir",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10385,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Fenrir All-V maximum tank variant (3x Bulkhead (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Fenrir All-V, max variant: 3x ORE Reinforced Bulkheads (faction bulkheads, hull HP x1.27 each). Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "fenrir-mid",
       "shipTypeId": 20189,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Fenrir — Unfitted Base (Mid)",
         "zh": "芬利厄级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
-          "hp": 72000,
+          "hp": 110616,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -1073,29 +1346,41 @@
           }
         }
       },
-      "signatureRadiusM": 10385.0,
+      "eftFitText": "[Fenrir, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "fenrir",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10385,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Fenrir All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Fenrir All-V, mid variant: No tank modules and no cargo expanders. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "fenrir-low",
       "shipTypeId": 20189,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Fenrir — 3x Expanded Cargohold (Low)",
         "zh": "芬利厄级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
-          "hp": 72000,
+          "hp": 110616,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -1120,45 +1405,58 @@
           }
         }
       },
-      "signatureRadiusM": 10385.0,
+      "eftFitText": "[Fenrir, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "fenrir",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10385,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Fenrir All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Fenrir All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "bowhead-max",
       "shipTypeId": 34328,
       "category": "freighter",
+      "group": "freighters",
       "label": {
-        "en": "Bowhead — Max Bulkhead + Shield Tank (Max)",
-        "zh": "弓头鲸级 — 满抗舱壁+护盾（满抗）"
+        "en": "Bowhead — DCU + 2x ORE Bulkhead, 3x Shield Hardener (Max)",
+        "zh": "弓头鲸级 — 损控 + 双 ORE 强化舱壁 + 三全抗护盾（满抗）"
       },
       "tankStyle": "mixed",
-      "tankTier": "max",
+      "variant": "max",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 39500,
+          "hp": 50699,
           "resists": {
-            "em": 0.775,
-            "thermal": 0.654,
-            "kinetic": 0.741,
-            "explosive": 0.784
+            "em": 0.725683,
+            "thermal": 0.780546,
+            "kinetic": 0.83541,
+            "explosive": 0.862841
           }
         },
         "armor": {
           "hp": 22500,
           "resists": {
             "em": 0.575,
-            "thermal": 0.448,
-            "kinetic": 0.448,
+            "thermal": 0.4475,
+            "kinetic": 0.4475,
             "explosive": 0.235
           }
         },
         "hull": {
-          "hp": 286102,
+          "hp": 120967,
           "resists": {
             "em": 0.598,
             "thermal": 0.598,
@@ -1167,29 +1465,41 @@
           }
         }
       },
-      "signatureRadiusM": 10200.0,
+      "eftFitText": "[Bowhead, Max]\nDamage Control II\nORE Reinforced Bulkheads\nORE Reinforced Bulkheads\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II",
+      "fitOptions": {
+        "hullArchetypeId": "bowhead",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10200,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Bowhead All-V maximum tank variant (Max Bulkhead + Shield Tank (Max))."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Bowhead All-V, max variant: Damage Control II + 2x ORE Reinforced Bulkheads (the common ganked-Bowhead low slots, with faction bulkheads) and 3x Multispectrum Shield Hardener II in the mid slots (overheated); the strongest of the tanks seen on ganked Bowheads. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "bowhead-mid",
       "shipTypeId": 34328,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Bowhead — Unfitted Base (Mid)",
         "zh": "弓头鲸级 — 裸船无装（中抗）"
       },
       "tankStyle": "unfitted",
-      "tankTier": "mid",
+      "variant": "mid",
       "defense": {
         "shield": {
-          "hp": 33000,
+          "hp": 50699,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -1214,29 +1524,41 @@
           }
         }
       },
-      "signatureRadiusM": 10200.0,
+      "eftFitText": "[Bowhead, Mid]",
+      "fitOptions": {
+        "hullArchetypeId": "bowhead",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10200,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Bowhead All-V unfitted base HP (no tank modules, no cargo expanders)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Bowhead All-V, mid variant: No tank modules and no cargo expanders. Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
       "id": "bowhead-low",
       "shipTypeId": 34328,
       "category": "freighter",
+      "group": "freighters",
       "label": {
         "en": "Bowhead — 3x Expanded Cargohold (Low)",
         "zh": "弓头鲸级 — 三扩容货柜（脆皮）"
       },
       "tankStyle": "hull",
-      "tankTier": "low",
+      "variant": "low",
       "defense": {
         "shield": {
-          "hp": 33000,
+          "hp": 50699,
           "resists": {
-            "em": 0.0,
+            "em": 0,
             "thermal": 0.2,
             "kinetic": 0.4,
             "explosive": 0.5
@@ -1261,229 +1583,58 @@
           }
         }
       },
-      "signatureRadiusM": 10200.0,
+      "eftFitText": "[Bowhead, Low]\nExpanded Cargohold II\nExpanded Cargohold II\nExpanded Cargohold II",
+      "fitOptions": {
+        "hullArchetypeId": "bowhead",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-nirvana",
+          "shieldHpMultiplier": 1.536335764128928
+        }
+      },
+      "signatureRadiusM": 10200,
       "provenance": {
-        "source": "sde-base",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Bowhead All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Bowhead All-V, low variant: 3x Expanded Cargohold II (hull HP x0.77 each). Wears a full High-grade Nirvana set (shield HP x1.5363). Active modules overheated; computed by the calculator's fitter from SDE dogma (scripts/research/build-freighter-presets.ts)."
       }
     },
     {
-      "id": "orca-shield-tank",
-      "shipTypeId": 28606,
-      "category": "industrial-command",
+      "id": "mackinaw-typical",
+      "shipTypeId": 22548,
+      "category": "exhumer",
+      "group": "barges",
       "label": {
-        "en": "Orca — Standard High-Sec Shield Tank",
-        "zh": "逆戟鲸级 — 高安常规护盾抗"
+        "en": "Mackinaw — Typical",
+        "zh": "麦基诺级 — 常规"
       },
       "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 105000,
+          "hp": 6875,
           "resists": {
-            "em": 0.52,
-            "thermal": 0.62,
-            "kinetic": 0.71,
-            "explosive": 0.76
+            "em": 0.7093,
+            "thermal": 0.708928,
+            "kinetic": 0.781696,
+            "explosive": 0.81808
           }
         },
         "armor": {
-          "hp": 8750,
+          "hp": 6250,
           "resists": {
-            "em": 0.575,
-            "thermal": 0.448,
-            "kinetic": 0.448,
-            "explosive": 0.235
-          }
-        },
-        "hull": {
-          "hp": 96000,
-          "resists": {
-            "em": 0.598,
-            "thermal": 0.598,
-            "kinetic": 0.598,
-            "explosive": 0.598
-          }
-        }
-      },
-      "signatureRadiusM": 1000,
-      "provenance": {
-        "source": "community-benchmark",
-        "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Orca All-V with DCU II, 2x Multispectrum Shield Hardener II (ON), 2x LSE II, Bulkhead/CDFE rigs."
-      }
-    },
-    {
-      "id": "orca-hull-brick",
-      "shipTypeId": 28606,
-      "category": "industrial-command",
-      "label": {
-        "en": "Orca — Max Brick (Bulkheads + Shield)",
-        "zh": "逆戟鲸级 — 极限纯血抗（舱壁+护盾）"
-      },
-      "tankStyle": "mixed",
-      "defense": {
-        "shield": {
-          "hp": 72000,
-          "resists": {
-            "em": 0.52,
-            "thermal": 0.62,
-            "kinetic": 0.71,
-            "explosive": 0.76
-          }
-        },
-        "armor": {
-          "hp": 8750,
-          "resists": {
-            "em": 0.575,
-            "thermal": 0.448,
-            "kinetic": 0.448,
-            "explosive": 0.235
-          }
-        },
-        "hull": {
-          "hp": 152000,
-          "resists": {
-            "em": 0.598,
-            "thermal": 0.598,
-            "kinetic": 0.598,
-            "explosive": 0.598
-          }
-        }
-      },
-      "signatureRadiusM": 1000,
-      "provenance": {
-        "source": "community-benchmark",
-        "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Orca All-V with DCU II, 1x Reinforced Bulkhead II, 3x Large Transverse Bulkhead II, active shield hardeners."
-      },
-      "tankTier": "max"
-    },
-    {
-      "id": "paladin-mission-buffer",
-      "shipTypeId": 28659,
-      "category": "marauder",
-      "label": {
-        "en": "Paladin — Typical High-Sec Mission Fit",
-        "zh": "帕拉丁级 — 典型高安任务配装"
-      },
-      "tankStyle": "armor",
-      "defense": {
-        "shield": {
-          "hp": 9625,
-          "resists": {
-            "em": 0.0,
-            "thermal": 0.2,
-            "kinetic": 0.7,
-            "explosive": 0.875
-          }
-        },
-        "armor": {
-          "hp": 16500,
-          "resists": {
-            "em": 0.78,
-            "thermal": 0.74,
-            "kinetic": 0.75,
-            "explosive": 0.82
-          }
-        },
-        "hull": {
-          "hp": 12250,
-          "resists": {
-            "em": 0.33,
-            "thermal": 0.33,
-            "kinetic": 0.33,
-            "explosive": 0.33
-          }
-        }
-      },
-      "signatureRadiusM": 420,
-      "provenance": {
-        "source": "community-benchmark",
-        "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Active-tanked mission Paladin buffer baseline (use Equipment Paste-In for scanned deadspace/bling hardeners)."
-      }
-    },
-    {
-      "id": "golem-mission-buffer",
-      "shipTypeId": 28710,
-      "category": "marauder",
-      "label": {
-        "en": "Golem — Typical High-Sec Mission Fit",
-        "zh": "魔像级 — 典型高安任务配装"
-      },
-      "tankStyle": "shield",
-      "defense": {
-        "shield": {
-          "hp": 18500,
-          "resists": {
-            "em": 0.55,
-            "thermal": 0.84,
-            "kinetic": 0.78,
-            "explosive": 0.72
-          }
-        },
-        "armor": {
-          "hp": 9750,
-          "resists": {
-            "em": 0.5,
-            "thermal": 0.86,
-            "kinetic": 0.625,
-            "explosive": 0.1
-          }
-        },
-        "hull": {
-          "hp": 12250,
-          "resists": {
-            "em": 0.33,
-            "thermal": 0.33,
-            "kinetic": 0.33,
-            "explosive": 0.33
-          }
-        }
-      },
-      "signatureRadiusM": 460,
-      "provenance": {
-        "source": "community-benchmark",
-        "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Active-tanked mission Golem buffer baseline with 2x Shield Hardeners ON."
-      }
-    },
-    {
-      "id": "vargur-mission-buffer",
-      "shipTypeId": 28665,
-      "category": "marauder",
-      "label": {
-        "en": "Vargur — Typical High-Sec Mission Fit",
-        "zh": "恶狼级 — 典型高安任务配装"
-      },
-      "tankStyle": "shield",
-      "defense": {
-        "shield": {
-          "hp": 16500,
-          "resists": {
-            "em": 0.82,
-            "thermal": 0.72,
-            "kinetic": 0.64,
-            "explosive": 0.68
-          }
-        },
-        "armor": {
-          "hp": 10750,
-          "resists": {
-            "em": 0.9,
-            "thermal": 0.675,
+            "em": 0.6,
+            "thermal": 0.35,
             "kinetic": 0.25,
             "explosive": 0.1
           }
         },
         "hull": {
-          "hp": 12250,
+          "hp": 6875,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -1492,89 +1643,133 @@
           }
         }
       },
-      "signatureRadiusM": 400,
+      "eftFitText": "[Mackinaw, zkill 140381282]\nCompact Multispectrum Shield Hardener\nCompact Multispectrum Shield Hardener\nMedium EM Shield Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "mackinaw",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1500000,
+      "signatureRadiusM": 200,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "zkill-sample",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Active-tanked mission Vargur buffer baseline with 2x Shield Hardeners ON."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Mackinaw p50 representative fit (killmail 140381282) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-11-13",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 46184,
+          "repairWindowSec": 24,
+          "killmailId": 140381282,
+          "medianAttackers": 5
+        }
       }
     },
     {
-      "id": "kronos-mission-buffer",
-      "shipTypeId": 28661,
-      "category": "marauder",
+      "id": "mackinaw-tanked",
+      "shipTypeId": 22548,
+      "category": "exhumer",
+      "group": "barges",
       "label": {
-        "en": "Kronos — Typical High-Sec Mission Fit",
-        "zh": "克洛诺斯级 — 典型高安任务配装"
+        "en": "Mackinaw — Tanked",
+        "zh": "麦基诺级 — 高抗"
       },
-      "tankStyle": "armor",
+      "tankStyle": "shield",
+      "variant": "tanked",
       "defense": {
         "shield": {
-          "hp": 10125,
+          "hp": 13860,
           "resists": {
-            "em": 0.0,
-            "thermal": 0.6,
-            "kinetic": 0.85,
-            "explosive": 0.5
+            "em": 0.7406,
+            "thermal": 0.63488,
+            "kinetic": 0.72616,
+            "explosive": 0.7718
           }
         },
         "armor": {
-          "hp": 15750,
+          "hp": 6250,
           "resists": {
-            "em": 0.72,
-            "thermal": 0.8,
-            "kinetic": 0.84,
-            "explosive": 0.65
+            "em": 0.66,
+            "thermal": 0.4475,
+            "kinetic": 0.3625,
+            "explosive": 0.235
           }
         },
         "hull": {
-          "hp": 12250,
+          "hp": 6875,
           "resists": {
-            "em": 0.33,
-            "thermal": 0.33,
-            "kinetic": 0.33,
-            "explosive": 0.33
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
           }
         }
       },
-      "signatureRadiusM": 440,
+      "eftFitText": "[Mackinaw, zkill 140311165]\nDamage Control II\nCompact Multispectrum Shield Hardener\nEM Shield Amplifier II\nLarge F-S9 Regolith Compact Shield Extender\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "mackinaw",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1500000,
+      "signatureRadiusM": 200,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "zkill-sample",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Active-tanked mission Kronos buffer baseline with 2x Armor Hardeners/Membranes."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Mackinaw p90 representative fit (killmail 140311165) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-11-13",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 70989,
+          "repairWindowSec": 24,
+          "killmailId": 140311165,
+          "medianAttackers": 5
+        }
       }
     },
     {
-      "id": "faction-bs-shield-mission",
-      "category": "faction-battleship",
+      "id": "retriever-typical",
+      "shipTypeId": 17478,
+      "category": "mining-barge",
+      "group": "barges",
       "label": {
-        "en": "Faction Battleship — Shield Mission Fit",
-        "zh": "势力战列舰 — 常规盾抗任务配装"
+        "en": "Retriever — Typical",
+        "zh": "回旋者级 — 常规"
       },
-      "tankStyle": "shield",
+      "tankStyle": "mixed",
+      "variant": "typical",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 25000,
+          "hp": 5000,
           "resists": {
-            "em": 0.48,
-            "thermal": 0.58,
-            "kinetic": 0.69,
-            "explosive": 0.74
+            "em": 0.348,
+            "thermal": 0.4784,
+            "kinetic": 0.6088,
+            "explosive": 0.674
           }
         },
         "armor": {
-          "hp": 12750,
+          "hp": 3750,
           "resists": {
-            "em": 0.5,
+            "em": 0.6,
             "thermal": 0.35,
-            "kinetic": 0.35,
+            "kinetic": 0.25,
             "explosive": 0.1
           }
         },
         "hull": {
-          "hp": 12850,
+          "hp": 5000,
           "resists": {
             "em": 0.33,
             "thermal": 0.33,
@@ -1583,44 +1778,814 @@
           }
         }
       },
-      "signatureRadiusM": 420,
+      "eftFitText": "[Retriever, zkill 140234220]\nCompact Multispectrum Shield Hardener",
+      "fitOptions": {
+        "hullArchetypeId": "retriever",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1500000,
+      "signatureRadiusM": 200,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "zkill-sample",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Grouped Faction BS baseline (Rattlesnake/Raven Navy/Nightmare/Machariel/Barghest) with LSE II + 2x Multispectrum Shield Hardener II."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Retriever p50 representative fit (killmail 140234220) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-11-02",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 23775,
+          "repairWindowSec": 24,
+          "killmailId": 140234220,
+          "medianAttackers": 4
+        }
       }
     },
     {
-      "id": "nestor-armor-tank",
-      "shipTypeId": 33472,
-      "category": "faction-battleship",
+      "id": "retriever-tanked",
+      "shipTypeId": 17478,
+      "category": "mining-barge",
+      "group": "barges",
       "label": {
-        "en": "Nestor — Typical Armor Tank",
-        "zh": "涅斯托级 — 典型甲抗配装"
+        "en": "Retriever — Tanked",
+        "zh": "回旋者级 — 高抗"
       },
-      "tankStyle": "armor",
+      "tankStyle": "mixed",
+      "variant": "tanked",
       "defense": {
         "shield": {
-          "hp": 12238,
+          "hp": 6613,
           "resists": {
-            "em": 0.125,
+            "em": 0.37,
+            "thermal": 0.496,
+            "kinetic": 0.622,
+            "explosive": 0.685
+          }
+        },
+        "armor": {
+          "hp": 3750,
+          "resists": {
+            "em": 0.65,
+            "thermal": 0.43125,
+            "kinetic": 0.34375,
+            "explosive": 0.2125
+          }
+        },
+        "hull": {
+          "hp": 5000,
+          "resists": {
+            "em": 0.5645,
+            "thermal": 0.5645,
+            "kinetic": 0.5645,
+            "explosive": 0.5645
+          }
+        }
+      },
+      "eftFitText": "[Retriever, zkill 140510953]\nIFFA Compact Damage Control\nMultispectrum Shield Hardener I\nMedium Core Defense Field Extender I\nMedium Core Defense Field Extender I",
+      "fitOptions": {
+        "hullArchetypeId": "retriever",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1500000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Retriever p90 representative fit (killmail 140510953) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-11-02",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 32598,
+          "repairWindowSec": 24,
+          "killmailId": 140510953,
+          "medianAttackers": 4
+        }
+      }
+    },
+    {
+      "id": "hulk-typical",
+      "shipTypeId": 22544,
+      "category": "exhumer",
+      "group": "barges",
+      "label": {
+        "en": "Hulk — Typical",
+        "zh": "霍克级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 8625,
+          "resists": {
+            "em": 0.620067,
+            "thermal": 0.58272,
+            "kinetic": 0.68704,
+            "explosive": 0.7392
+          }
+        },
+        "armor": {
+          "hp": 3750,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 5625,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Hulk, zkill 140312945]\n'Basic' EM Shield Amplifier\nCompact Multispectrum Shield Hardener\nLarge 'Sheriff' Shield Extender",
+      "fitOptions": {
+        "hullArchetypeId": "hulk",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1000000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Hulk p50 representative fit (killmail 140312945) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-10-23",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 37375,
+          "repairWindowSec": 24,
+          "killmailId": 140312945,
+          "medianAttackers": 5
+        }
+      }
+    },
+    {
+      "id": "hulk-tanked",
+      "shipTypeId": 22544,
+      "category": "exhumer",
+      "group": "barges",
+      "label": {
+        "en": "Hulk — Tanked",
+        "zh": "霍克级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 10080,
+          "resists": {
+            "em": 0.63616,
+            "thermal": 0.708928,
+            "kinetic": 0.781696,
+            "explosive": 0.81808
+          }
+        },
+        "armor": {
+          "hp": 3750,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 5625,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Hulk, zkill 139499982]\nCompact Multispectrum Shield Hardener\nCompact Multispectrum Shield Hardener\nMedium Shield Extender II\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "hulk",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1000000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Hulk p90 representative fit (killmail 139499982) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-10-23",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 53330,
+          "repairWindowSec": 24,
+          "killmailId": 139499982,
+          "medianAttackers": 5
+        }
+      }
+    },
+    {
+      "id": "covetor-typical",
+      "shipTypeId": 17476,
+      "category": "mining-barge",
+      "group": "barges",
+      "label": {
+        "en": "Covetor — Typical",
+        "zh": "妄想级 — 常规"
+      },
+      "tankStyle": "unfitted",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 3750,
+          "resists": {
+            "em": 0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2500,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 3750,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Covetor, zkill 140498241]",
+      "fitOptions": {
+        "hullArchetypeId": "covetor",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1000000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Covetor p50 representative fit (killmail 140498241) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-06-04",
+          "windowEnd": "2026-12-12",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 14526,
+          "repairWindowSec": 24,
+          "killmailId": 140498241,
+          "medianAttackers": 3
+        }
+      }
+    },
+    {
+      "id": "covetor-tanked",
+      "shipTypeId": 17476,
+      "category": "mining-barge",
+      "group": "barges",
+      "label": {
+        "en": "Covetor — Tanked",
+        "zh": "妄想级 — 高抗"
+      },
+      "tankStyle": "mixed",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 4959,
+          "resists": {
+            "em": 0.348,
+            "thermal": 0.4784,
+            "kinetic": 0.6088,
+            "explosive": 0.674
+          }
+        },
+        "armor": {
+          "hp": 2500,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 3750,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Covetor, zkill 139328920]\nCompact Multispectrum Shield Hardener\nMedium Core Defense Field Extender I\nMedium Core Defense Field Extender I",
+      "fitOptions": {
+        "hullArchetypeId": "covetor",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1000000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Covetor p90 representative fit (killmail 139328920) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-06-04",
+          "windowEnd": "2026-12-12",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 20035,
+          "repairWindowSec": 24,
+          "killmailId": 139328920,
+          "medianAttackers": 3
+        }
+      }
+    },
+    {
+      "id": "skiff-typical",
+      "shipTypeId": 22546,
+      "category": "exhumer",
+      "group": "barges",
+      "label": {
+        "en": "Skiff — Typical",
+        "zh": "轻舟级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 15031,
+          "resists": {
+            "em": 0.63616,
+            "thermal": 0.708928,
+            "kinetic": 0.781696,
+            "explosive": 0.81808
+          }
+        },
+        "armor": {
+          "hp": 7500,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 8125,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Skiff, zkill 139884654]\nCaldari Navy Large Shield Extender\nCompact Multispectrum Shield Hardener\nCompact Multispectrum Shield Hardener",
+      "fitOptions": {
+        "hullArchetypeId": "skiff",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Skiff p50 representative fit (killmail 139884654) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2024-07-27",
+          "windowEnd": "2026-12-10",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 81859,
+          "repairWindowSec": 24,
+          "killmailId": 139884654,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "skiff-tanked",
+      "shipTypeId": 22546,
+      "category": "exhumer",
+      "group": "barges",
+      "label": {
+        "en": "Skiff — Tanked",
+        "zh": "轻舟级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 18233,
+          "resists": {
+            "em": 0.717735,
+            "thermal": 0.819283,
+            "kinetic": 0.830641,
+            "explosive": 0.858867
+          }
+        },
+        "armor": {
+          "hp": 7500,
+          "resists": {
+            "em": 0.66,
+            "thermal": 0.4475,
+            "kinetic": 0.3625,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 8125,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Skiff, zkill 128964364]\nDamage Control II\nCaldari Navy Medium Shield Extender\nCaldari Navy Medium Shield Extender\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nSmall Azeotropic Restrained Shield Extender\nMedium Core Defense Field Extender II\nMedium Thermal Shield Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "skiff",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Skiff p90 representative fit (killmail 128964364) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2024-07-27",
+          "windowEnd": "2026-12-10",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 136980,
+          "repairWindowSec": 24,
+          "killmailId": 128964364,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "procurer-typical",
+      "shipTypeId": 17480,
+      "category": "mining-barge",
+      "group": "barges",
+      "label": {
+        "en": "Procurer — Typical",
+        "zh": "猎获级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 14614,
+          "resists": {
+            "em": 0.521327,
+            "thermal": 0.482,
+            "kinetic": 0.6115,
+            "explosive": 0.67625
+          }
+        },
+        "armor": {
+          "hp": 6250,
+          "resists": {
+            "em": 0.64,
+            "thermal": 0.415,
+            "kinetic": 0.325,
+            "explosive": 0.19
+          }
+        },
+        "hull": {
+          "hp": 7500,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Procurer, zkill 132244995]\nDamage Control I\nMedium Shield Extender I\nMultispectrum Shield Hardener I\nMedium Core Defense Field Extender I\nMedium Core Defense Field Extender I\nMedium EM Shield Reinforcer I",
+      "fitOptions": {
+        "hullArchetypeId": "procurer",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Procurer p50 representative fit (killmail 132244995) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2025-05-23",
+          "windowEnd": "2026-12-12",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 58154,
+          "repairWindowSec": 24,
+          "killmailId": 132244995,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "procurer-tanked",
+      "shipTypeId": 17480,
+      "category": "mining-barge",
+      "group": "barges",
+      "label": {
+        "en": "Procurer — Tanked",
+        "zh": "猎获级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 14829,
+          "resists": {
+            "em": 0.647168,
+            "thermal": 0.717735,
+            "kinetic": 0.788301,
+            "explosive": 0.823584
+          }
+        },
+        "armor": {
+          "hp": 6250,
+          "resists": {
+            "em": 0.66,
+            "thermal": 0.4475,
+            "kinetic": 0.3625,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 7500,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Procurer, zkill 128749103]\nDamage Control II\nMedium Azeotropic Restrained Shield Extender\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nMedium Core Defense Field Extender I\nMedium Core Defense Field Extender I",
+      "fitOptions": {
+        "hullArchetypeId": "procurer",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "signatureRadiusM": 200,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Procurer p90 representative fit (killmail 128749103) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2025-05-23",
+          "windowEnd": "2026-12-12",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 89200,
+          "repairWindowSec": 24,
+          "killmailId": 128749103,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "orca-typical",
+      "shipTypeId": 28606,
+      "category": "industrial-command",
+      "group": "industrial",
+      "label": {
+        "en": "Orca — Typical",
+        "zh": "逆戟鲸级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 39375,
+          "resists": {
+            "em": 0.60205,
+            "thermal": 0.68164,
+            "kinetic": 0.76123,
+            "explosive": 0.801025
+          }
+        },
+        "armor": {
+          "hp": 8750,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.4475,
+            "kinetic": 0.4475,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 56250,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Orca, zkill 136377967]\nDamage Control II\nPower Diagnostic System II\nCompact Multispectrum Shield Hardener\nCompact Multispectrum Shield Hardener\nLarge Clarity Ward Enduring Shield Booster",
+      "fitOptions": {
+        "hullArchetypeId": "orca",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 6000000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 238,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 1000,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Orca p50 representative fit (killmail 136377967) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2025-12-03",
+          "windowEnd": "2026-12-05",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 302238,
+          "repairWindowSec": 24,
+          "killmailId": 136377967,
+          "medianAttackers": 26
+        }
+      }
+    },
+    {
+      "id": "orca-tanked",
+      "shipTypeId": 28606,
+      "category": "industrial-command",
+      "group": "industrial",
+      "label": {
+        "en": "Orca — Tanked",
+        "zh": "逆戟鲸级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 45000,
+          "resists": {
+            "em": 0.904782,
+            "thermal": 0.923826,
+            "kinetic": 0.83541,
+            "explosive": 0.862841
+          }
+        },
+        "armor": {
+          "hp": 8750,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.4475,
+            "kinetic": 0.4475,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 70313,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Orca, zkill 139446087]\nDamage Control II\nReinforced Bulkheads II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nPith X-Type EM Shield Hardener\nPith X-Type Thermal Shield Hardener\nLarge Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "orca",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 6000000,
+      "signatureRadiusM": 1000,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Orca p90 representative fit (killmail 139446087) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2025-12-03",
+          "windowEnd": "2026-12-05",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 564553,
+          "repairWindowSec": 24,
+          "killmailId": 139446087,
+          "medianAttackers": 26
+        }
+      }
+    },
+    {
+      "id": "porpoise-typical",
+      "shipTypeId": 42244,
+      "category": "industrial-command",
+      "group": "industrial",
+      "label": {
+        "en": "Porpoise — Typical",
+        "zh": "海豚级 — 常规"
+      },
+      "tankStyle": "mixed",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 12363,
+          "resists": {
+            "em": 0.3875,
             "thermal": 0.3,
             "kinetic": 0.475,
             "explosive": 0.5625
           }
         },
         "armor": {
-          "hp": 28500,
+          "hp": 3750,
           "resists": {
-            "em": 0.78,
-            "thermal": 0.71,
-            "kinetic": 0.71,
-            "explosive": 0.6
+            "em": 0.575,
+            "thermal": 0.4475,
+            "kinetic": 0.4475,
+            "explosive": 0.235
           }
         },
         "hull": {
-          "hp": 13612,
+          "hp": 12500,
           "resists": {
             "em": 0.598,
             "thermal": 0.598,
@@ -1629,44 +2594,65 @@
           }
         }
       },
-      "signatureRadiusM": 420,
+      "eftFitText": "[Porpoise, zkill 133312125]\nDamage Control II\nReinforced Bulkheads II\nLarge Shield Extender II\nMedium Core Defense Field Extender I\nMedium EM Shield Reinforcer I",
+      "fitOptions": {
+        "hullArchetypeId": "porpoise",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1800000,
+      "signatureRadiusM": 300,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "zkill-sample",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Nestor All-V (+20% armor resist skill bonus, +50% plate role bonus) with DCU II, 1600mm Plate II, 2x Multispectrum Energized Membrane II."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Porpoise p50 representative fit (killmail 133312125) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-01-07",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 58066,
+          "repairWindowSec": 24,
+          "killmailId": 133312125,
+          "medianAttackers": 6
+        }
       }
     },
     {
-      "id": "retriever-shield",
-      "shipTypeId": 17478,
-      "category": "mining-barge",
+      "id": "porpoise-tanked",
+      "shipTypeId": 42244,
+      "category": "industrial-command",
+      "group": "industrial",
       "label": {
-        "en": "Retriever — Shield Tank",
-        "zh": "回旋者级 — 护盾抗"
+        "en": "Porpoise — Tanked",
+        "zh": "海豚级 — 高抗"
       },
       "tankStyle": "shield",
+      "variant": "tanked",
       "defense": {
         "shield": {
-          "hp": 11200,
+          "hp": 14000,
           "resists": {
-            "em": 0.35,
-            "thermal": 0.48,
-            "kinetic": 0.61,
-            "explosive": 0.68
+            "em": 0.647168,
+            "thermal": 0.717735,
+            "kinetic": 0.788301,
+            "explosive": 0.823584
           }
         },
         "armor": {
-          "hp": 2500,
+          "hp": 3750,
           "resists": {
-            "em": 0.66,
-            "thermal": 0.45,
-            "kinetic": 0.36,
-            "explosive": 0.24
+            "em": 0.575,
+            "thermal": 0.4475,
+            "kinetic": 0.4475,
+            "explosive": 0.235
           }
         },
         "hull": {
-          "hp": 3250,
+          "hp": 10000,
           "resists": {
             "em": 0.598,
             "thermal": 0.598,
@@ -1675,39 +2661,129 @@
           }
         }
       },
+      "eftFitText": "[Porpoise, zkill 137216546]\nDamage Control II\nLarge Shield Extender II\nLarge Shield Extender II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II",
+      "fitOptions": {
+        "hullArchetypeId": "porpoise",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1800000,
+      "signatureRadiusM": 300,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "zkill-sample",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "High-sec shield-tanked Retriever (~28K EHP vs Void)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Porpoise p90 representative fit (killmail 137216546) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-01-07",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 88347,
+          "repairWindowSec": 24,
+          "killmailId": 137216546,
+          "medianAttackers": 6
+        }
       }
     },
     {
-      "id": "procurer-brick",
-      "shipTypeId": 17480,
-      "category": "mining-barge",
+      "id": "bustard-typical",
+      "shipTypeId": 12731,
+      "category": "deep-space-transport",
+      "group": "industrial",
       "label": {
-        "en": "Procurer — Brick Tank",
-        "zh": "猎获级 — 重装血抗"
+        "en": "Bustard — Typical",
+        "zh": "大鸨级 — 常规"
       },
       "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 26500,
+          "hp": 9056,
           "resists": {
-            "em": 0.45,
-            "thermal": 0.56,
-            "kinetic": 0.67,
-            "explosive": 0.72
+            "em": 0.866896,
+            "thermal": 0.90972,
+            "kinetic": 0.86458,
+            "explosive": 0.909503
           }
         },
         "armor": {
-          "hp": 4000,
+          "hp": 2875,
           "resists": {
-            "em": 0.66,
-            "thermal": 0.45,
-            "kinetic": 0.36,
-            "explosive": 0.24
+            "em": 0.55,
+            "thermal": 0.87625,
+            "kinetic": 0.6625,
+            "explosive": 0.19
+          }
+        },
+        "hull": {
+          "hp": 5000,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Bustard, zkill 134177641]\nDamage Control I\nEM Shield Hardener II\nEnduring Explosive Shield Hardener\nMedium F-S9 Regolith Compact Shield Extender\nMedium Shield Extender II\nMultispectrum Shield Hardener II\nMedium Core Defense Field Extender I\nMedium EM Shield Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "bustard",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1250000,
+      "signatureRadiusM": 165,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Bustard p50 representative fit (killmail 134177641) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2025-08-10",
+          "windowEnd": "2026-12-09",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 103377,
+          "repairWindowSec": 24,
+          "killmailId": 134177641,
+          "medianAttackers": 7
+        }
+      }
+    },
+    {
+      "id": "bustard-tanked",
+      "shipTypeId": 12731,
+      "category": "deep-space-transport",
+      "group": "industrial",
+      "label": {
+        "en": "Bustard — Tanked",
+        "zh": "大鸨级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 12285,
+          "resists": {
+            "em": 0.877682,
+            "thermal": 0.943547,
+            "kinetic": 0.91532,
+            "explosive": 0.858867
+          }
+        },
+        "armor": {
+          "hp": 2875,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.883125,
+            "kinetic": 0.68125,
+            "explosive": 0.235
           }
         },
         "hull": {
@@ -1720,44 +2796,898 @@
           }
         }
       },
-      "provenance": {
-        "source": "community-benchmark",
-        "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Brick-tanked Procurer (~76K EHP vs Void)."
+      "eftFitText": "[Bustard, zkill 137428622]\nDamage Control II\nPower Diagnostic System II\nEM Shield Hardener II\nMedium Shield Extender II\nMedium Shield Extender II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "bustard",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
       },
-      "tankTier": "max"
+      "passiveShieldRechargeMs": 1250000,
+      "signatureRadiusM": 165,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Bustard p90 representative fit (killmail 137428622) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2025-08-10",
+          "windowEnd": "2026-12-09",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 199729,
+          "repairWindowSec": 24,
+          "killmailId": 137428622,
+          "medianAttackers": 7
+        }
+      }
     },
     {
-      "id": "skiff-brick",
-      "shipTypeId": 22546,
-      "category": "exhumer",
+      "id": "occator-typical",
+      "shipTypeId": 12745,
+      "category": "deep-space-transport",
+      "group": "industrial",
       "label": {
-        "en": "Skiff — Heavy Shield Tank",
-        "zh": "轻舟级 — 重装护盾抗"
+        "en": "Occator — Typical",
+        "zh": "奥卡托级 — 常规"
       },
-      "tankStyle": "shield",
+      "tankStyle": "armor",
+      "variant": "typical",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 28000,
+          "hp": 3000,
           "resists": {
-            "em": 0.56,
+            "em": 0.125,
             "thermal": 0.65,
-            "kinetic": 0.74,
-            "explosive": 0.78
+            "kinetic": 0.86875,
+            "explosive": 0.5625
           }
         },
         "armor": {
-          "hp": 4500,
+          "hp": 5000,
+          "resists": {
+            "em": 0.800406,
+            "thermal": 0.870264,
+            "kinetic": 0.935132,
+            "explosive": 0.640732
+          }
+        },
+        "hull": {
+          "hp": 6250,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Occator, zkill 137903071]\nDamage Control II\nShadow Serpentis Multispectrum Energized Membrane\nShadow Serpentis Multispectrum Energized Membrane",
+      "fitOptions": {
+        "hullArchetypeId": "occator",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1250000,
+      "signatureRadiusM": 165,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Occator p50 representative fit (killmail 137903071) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-02-22",
+          "windowEnd": "2026-12-11",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 79401,
+          "repairWindowSec": 24,
+          "killmailId": 137903071,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "occator-tanked",
+      "shipTypeId": 12745,
+      "category": "deep-space-transport",
+      "group": "industrial",
+      "label": {
+        "en": "Occator — Tanked",
+        "zh": "奥卡托级 — 高抗"
+      },
+      "tankStyle": "mixed",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 8280,
+          "resists": {
+            "em": 0.774169,
+            "thermal": 0.7718,
+            "kinetic": 0.914425,
+            "explosive": 0.71475
+          }
+        },
+        "armor": {
+          "hp": 8875,
+          "resists": {
+            "em": 0.73174,
+            "thermal": 0.825631,
+            "kinetic": 0.912816,
+            "explosive": 0.815086
+          }
+        },
+        "hull": {
+          "hp": 6250,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Occator, zkill 139121593]\n400mm Rolled Tungsten Compact Plates\n800mm Rolled Tungsten Compact Plates\nCompact Multispectrum Energized Membrane\nDamage Control II\nPrototype Compact Explosive Armor Hardener I\nCompact EM Shield Hardener\nEnduring Multispectrum Shield Hardener\nLarge Azeotropic Restrained Shield Extender\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "occator",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1250000,
+      "signatureRadiusM": 165,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Occator p90 representative fit (killmail 139121593) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-02-22",
+          "windowEnd": "2026-12-11",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 136188,
+          "repairWindowSec": 24,
+          "killmailId": 139121593,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "golem-typical",
+      "shipTypeId": 28710,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Golem — Typical",
+        "zh": "魔像级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 11000,
+          "resists": {
+            "em": 0.621083,
+            "thermal": 0.77265,
+            "kinetic": 0.801068,
+            "explosive": 0.810541
+          }
+        },
+        "armor": {
+          "hp": 8375,
+          "resists": {
+            "em": 0.65,
+            "thermal": 0.71125,
+            "kinetic": 0.540625,
+            "explosive": 0.37
+          }
+        },
+        "hull": {
+          "hp": 9625,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Golem, zkill 140239700]\nPith X-Type X-Large Shield Booster\nPithum C-Type Multispectrum Shield Hardener\nBastion Module I",
+      "fitOptions": {
+        "hullArchetypeId": "golem",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 3123.06,
+        "cycleTimeSec": 3.2,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 450,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Golem p50 representative fit (killmail 140239700) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-07-21",
+          "windowEnd": "2026-12-12",
+          "size": 195,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 50,
+          "ehpVsVoid": 204415,
+          "repairWindowSec": 24,
+          "killmailId": 140239700,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "golem-tanked",
+      "shipTypeId": 28710,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Golem — Tanked",
+        "zh": "魔像级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 17875,
+          "resists": {
+            "em": 0.86248,
+            "thermal": 0.827546,
+            "kinetic": 0.849103,
+            "explosive": 0.856289
+          }
+        },
+        "armor": {
+          "hp": 8375,
+          "resists": {
+            "em": 0.70775,
+            "thermal": 0.758894,
+            "kinetic": 0.616422,
+            "explosive": 0.47395
+          }
+        },
+        "hull": {
+          "hp": 9625,
+          "resists": {
+            "em": 0.730325,
+            "thermal": 0.730325,
+            "kinetic": 0.730325,
+            "explosive": 0.730325
+          }
+        }
+      },
+      "eftFitText": "[Golem, zkill 137765630]\nShadow Serpentis Damage Control\nEM Shield Hardener II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nPith X-Type X-Large Shield Booster\nRepublic Fleet Large Shield Extender\nRepublic Fleet Large Shield Extender\nBastion Module I",
+      "fitOptions": {
+        "hullArchetypeId": "golem",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 3123.06,
+        "cycleTimeSec": 3.2,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 450,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Golem p90 representative fit (killmail 137765630) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-07-21",
+          "windowEnd": "2026-12-12",
+          "size": 195,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 90,
+          "ehpVsVoid": 317942,
+          "repairWindowSec": 24,
+          "killmailId": 137765630,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "paladin-typical",
+      "shipTypeId": 28659,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Paladin — Typical",
+        "zh": "帕拉丁级 — 常规"
+      },
+      "tankStyle": "armor",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 9056,
+          "resists": {
+            "em": 0.2,
+            "thermal": 0.36,
+            "kinetic": 0.58,
+            "explosive": 0.7
+          }
+        },
+        "armor": {
+          "hp": 11000,
+          "resists": {
+            "em": 0.794721,
+            "thermal": 0.733137,
+            "kinetic": 0.730571,
+            "explosive": 0.753665
+          }
+        },
+        "hull": {
+          "hp": 10625,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Paladin, zkill 136931892]\n'Cartel' Power Diagnostic System I\nCentum A-Type Multispectrum Energized Membrane\nCorpii A-Type Multispectrum Coating\nCorpus X-Type Large Armor Repairer\nImperial Navy Bastion Module",
+      "fitOptions": {
+        "hullArchetypeId": "paladin",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 5356.67,
+        "cycleTimeSec": 7.875,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Paladin p50 representative fit (killmail 136931892) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-03-24",
+          "windowEnd": "2026-12-05",
+          "size": 194,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 50,
+          "ehpVsVoid": 133875,
+          "repairWindowSec": 24,
+          "killmailId": 136931892,
+          "medianAttackers": 11
+        }
+      }
+    },
+    {
+      "id": "paladin-tanked",
+      "shipTypeId": 28659,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Paladin — Tanked",
+        "zh": "帕拉丁级 — 高抗"
+      },
+      "tankStyle": "armor",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 8625,
+          "resists": {
+            "em": 0.3,
+            "thermal": 0.44,
+            "kinetic": 0.6325,
+            "explosive": 0.7375
+          }
+        },
+        "armor": {
+          "hp": 11000,
+          "resists": {
+            "em": 0.65,
+            "thermal": 0.836623,
+            "kinetic": 0.835052,
+            "explosive": 0.58
+          }
+        },
+        "hull": {
+          "hp": 10625,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Paladin, zkill 136614910]\nCorpus X-Type Large Armor Repairer\nTrue Sansha Kinetic Armor Hardener\nTrue Sansha Thermal Armor Hardener\nBastion Module I",
+      "fitOptions": {
+        "hullArchetypeId": "paladin",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 4897.53,
+        "cycleTimeSec": 9,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Paladin p90 representative fit (killmail 136614910) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-03-24",
+          "windowEnd": "2026-12-05",
+          "size": 194,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 90,
+          "ehpVsVoid": 179576,
+          "repairWindowSec": 24,
+          "killmailId": 136614910,
+          "medianAttackers": 11
+        }
+      }
+    },
+    {
+      "id": "vargur-typical",
+      "shipTypeId": 28665,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Vargur — Typical",
+        "zh": "恶狼级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 9750,
+          "resists": {
+            "em": 0.661787,
+            "thermal": 0.684334,
+            "kinetic": 0.729429,
+            "explosive": 0.774524
+          }
+        },
+        "armor": {
+          "hp": 9750,
+          "resists": {
+            "em": 0.79,
+            "thermal": 0.601875,
+            "kinetic": 0.475,
+            "explosive": 0.37
+          }
+        },
+        "hull": {
+          "hp": 8625,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Vargur, zkill 139605611]\nMultispectrum Shield Hardener II\nPith X-Type Shield Boost Amplifier\nPith X-Type X-Large Shield Booster\nBastion Module I",
+      "fitOptions": {
+        "hullArchetypeId": "vargur",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 3943.38,
+        "cycleTimeSec": 3.2,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 360,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Vargur p50 representative fit (killmail 139605611) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-01-01",
+          "windowEnd": "2026-12-13",
+          "size": 194,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 50,
+          "ehpVsVoid": 173676,
+          "repairWindowSec": 24,
+          "killmailId": 139605611,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "vargur-tanked",
+      "shipTypeId": 28665,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Vargur — Tanked",
+        "zh": "恶狼级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 9750,
+          "resists": {
+            "em": 0.83953,
+            "thermal": 0.850228,
+            "kinetic": 0.871624,
+            "explosive": 0.89302
+          }
+        },
+        "armor": {
+          "hp": 9750,
+          "resists": {
+            "em": 0.79,
+            "thermal": 0.601875,
+            "kinetic": 0.475,
+            "explosive": 0.37
+          }
+        },
+        "hull": {
+          "hp": 8625,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Vargur, zkill 139436164]\nPith X-Type X-Large Shield Booster\nPithum B-Type Multispectrum Shield Hardener\nPithum B-Type Multispectrum Shield Hardener\nFederation Navy Bastion Module",
+      "fitOptions": {
+        "hullArchetypeId": "vargur",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 2750.43,
+        "cycleTimeSec": 3.4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 360,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Vargur p90 representative fit (killmail 139436164) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-01-01",
+          "windowEnd": "2026-12-13",
+          "size": 194,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 90,
+          "ehpVsVoid": 249221,
+          "repairWindowSec": 24,
+          "killmailId": 139436164,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "kronos-typical",
+      "shipTypeId": 28661,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Kronos — Typical",
+        "zh": "克洛诺斯级 — 常规"
+      },
+      "tankStyle": "armor",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 9125,
+          "resists": {
+            "em": 0.3875,
+            "thermal": 0.57125,
+            "kinetic": 0.724375,
+            "explosive": 0.69375
+          }
+        },
+        "armor": {
+          "hp": 10625,
+          "resists": {
+            "em": 0.775221,
+            "thermal": 0.744314,
+            "kinetic": 0.78084,
+            "explosive": 0.691392
+          }
+        },
+        "hull": {
+          "hp": 11125,
+          "resists": {
+            "em": 0.7186,
+            "thermal": 0.7186,
+            "kinetic": 0.7186,
+            "explosive": 0.7186
+          }
+        }
+      },
+      "eftFitText": "[Kronos, zkill 139024370]\nCorpus X-Type Large Armor Repairer\nDamage Control II\nDark Blood Multispectrum Energized Membrane\nBastion Module I\nLarge Explosive Armor Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "kronos",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 4897.53,
+        "cycleTimeSec": 9,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Kronos p50 representative fit (killmail 139024370) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-02-20",
+          "windowEnd": "2026-12-13",
+          "size": 190,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 50,
+          "ehpVsVoid": 156071,
+          "repairWindowSec": 24,
+          "killmailId": 139024370,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "kronos-tanked",
+      "shipTypeId": 28661,
+      "category": "marauder",
+      "group": "battleships",
+      "label": {
+        "en": "Kronos — Tanked",
+        "zh": "克洛诺斯级 — 高抗"
+      },
+      "tankStyle": "armor",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 9125,
+          "resists": {
+            "em": 0.3,
+            "thermal": 0.51,
+            "kinetic": 0.685,
+            "explosive": 0.65
+          }
+        },
+        "armor": {
+          "hp": 10625,
+          "resists": {
+            "em": 0.726048,
+            "thermal": 0.877437,
+            "kinetic": 0.732897,
+            "explosive": 0.806054
+          }
+        },
+        "hull": {
+          "hp": 11125,
+          "resists": {
+            "em": 0.531,
+            "thermal": 0.531,
+            "kinetic": 0.531,
+            "explosive": 0.531
+          }
+        }
+      },
+      "eftFitText": "[Kronos, zkill 139233172]\nCorpus X-Type Large Armor Repairer\nCorpus X-Type Large Armor Repairer\nExplosive Armor Hardener II\nMultispectrum Energized Membrane II\nThermal Armor Hardener II\nBastion Module I",
+      "fitOptions": {
+        "hullArchetypeId": "kronos",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2272000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 9795.06,
+        "cycleTimeSec": 9,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Kronos p90 representative fit (killmail 139233172) from rep-fitted Bastion kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated (Bastion active); rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-02-20",
+          "windowEnd": "2026-12-13",
+          "size": 190,
+          "subsetRule": "rep-fitted-bastion",
+          "percentile": 90,
+          "ehpVsVoid": 221253,
+          "repairWindowSec": 24,
+          "killmailId": 139233172,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "machariel-typical",
+      "shipTypeId": 17738,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Machariel — Typical",
+        "zh": "马克瑞级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 12815,
+          "resists": {
+            "em": 0.596764,
+            "thermal": 0.677411,
+            "kinetic": 0.758058,
+            "explosive": 0.798382
+          }
+        },
+        "armor": {
+          "hp": 12719,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 11358,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Machariel, zkill 138507401]\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nPith X-Type X-Large Shield Booster",
+      "fitOptions": {
+        "hullArchetypeId": "machariel",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 1419.57,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 380,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Machariel p50 representative fit (killmail 138507401) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2021-02-20",
+          "windowEnd": "2026-12-13",
+          "size": 144,
+          "subsetRule": "rep-fitted",
+          "percentile": 50,
+          "ehpVsVoid": 110697,
+          "repairWindowSec": 24,
+          "killmailId": 138507401,
+          "medianAttackers": 10
+        }
+      }
+    },
+    {
+      "id": "machariel-tanked",
+      "shipTypeId": 17738,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Machariel — Tanked",
+        "zh": "马克瑞级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 12815,
+          "resists": {
+            "em": 0.125,
+            "thermal": 0.772416,
+            "kinetic": 0.829312,
+            "explosive": 0.5625
+          }
+        },
+        "armor": {
+          "hp": 12719,
           "resists": {
             "em": 0.66,
-            "thermal": 0.45,
-            "kinetic": 0.36,
-            "explosive": 0.24
+            "thermal": 0.4475,
+            "kinetic": 0.3625,
+            "explosive": 0.235
           }
         },
         "hull": {
-          "hp": 5250,
+          "hp": 11358,
           "resists": {
             "em": 0.598,
             "thermal": 0.598,
@@ -1766,44 +3696,76 @@
           }
         }
       },
-      "provenance": {
-        "source": "community-benchmark",
-        "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "High-sec shield-tanked Skiff (~90K-105K EHP vs Void)."
+      "eftFitText": "[Machariel, zkill 97863884]\nDamage Control II\nDread Guristas Kinetic Shield Hardener\nDread Guristas Thermal Shield Hardener\nPith X-Type X-Large Shield Booster",
+      "fitOptions": {
+        "hullArchetypeId": "machariel",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
       },
-      "tankTier": "max"
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 1419.57,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 380,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Machariel p90 representative fit (killmail 97863884) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2021-02-20",
+          "windowEnd": "2026-12-13",
+          "size": 144,
+          "subsetRule": "rep-fitted",
+          "percentile": 90,
+          "ehpVsVoid": 156754,
+          "repairWindowSec": 24,
+          "killmailId": 97863884,
+          "medianAttackers": 10
+        }
+      }
     },
     {
-      "id": "bustard-shield-dst",
-      "shipTypeId": 12731,
-      "category": "deep-space-transport",
+      "id": "raven-navy-issue-typical",
+      "shipTypeId": 17636,
+      "category": "faction-battleship",
+      "group": "battleships",
       "label": {
-        "en": "Bustard — Shield Buffer DST",
-        "zh": "大鸨级 — 护盾缓冲深空运输"
+        "en": "Raven Navy Issue — Typical",
+        "zh": "乌鸦级海军型 — 常规"
       },
       "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
       "defense": {
         "shield": {
-          "hp": 32000,
+          "hp": 17325,
           "resists": {
-            "em": 0.52,
-            "thermal": 0.78,
-            "kinetic": 0.76,
-            "explosive": 0.74
+            "em": 0.647168,
+            "thermal": 0.717735,
+            "kinetic": 0.788301,
+            "explosive": 0.823584
           }
         },
         "armor": {
-          "hp": 4200,
+          "hp": 11000,
           "resists": {
             "em": 0.575,
-            "thermal": 0.85,
-            "kinetic": 0.62,
-            "explosive": 0.24
+            "thermal": 0.5325,
+            "kinetic": 0.3625,
+            "explosive": 0.235
           }
         },
         "hull": {
-          "hp": 4200,
+          "hp": 13063,
           "resists": {
             "em": 0.598,
             "thermal": 0.598,
@@ -1812,11 +3774,1487 @@
           }
         }
       },
+      "eftFitText": "[Raven Navy Issue, zkill 114635230]\nDamage Control II\nLarge Shield Booster II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nLarge Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "raven-navy-issue",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 3390000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 424.03,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 410,
       "provenance": {
-        "source": "community-benchmark",
+        "source": "zkill-sample",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "Buffer-tanked Bustard DST (~125K-145K EHP vs Void)."
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Raven Navy Issue p50 representative fit (killmail 114635230) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2021-03-03",
+          "windowEnd": "2026-12-02",
+          "size": 179,
+          "subsetRule": "rep-fitted",
+          "percentile": 50,
+          "ehpVsVoid": 132851,
+          "repairWindowSec": 24,
+          "killmailId": 114635230,
+          "medianAttackers": 11
+        }
+      }
+    },
+    {
+      "id": "raven-navy-issue-tanked",
+      "shipTypeId": 17636,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Raven Navy Issue — Tanked",
+        "zh": "乌鸦级海军型 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 14438,
+          "resists": {
+            "em": 0.706969,
+            "thermal": 0.812391,
+            "kinetic": 0.824181,
+            "explosive": 0.853484
+          }
+        },
+        "armor": {
+          "hp": 11000,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.5325,
+            "kinetic": 0.3625,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 13063,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Raven Navy Issue, zkill 120871655]\nDamage Control II\nGist X-Type Shield Boost Amplifier\nGistum C-Type Multispectrum Shield Hardener\nGistum C-Type Multispectrum Shield Hardener\nPith X-Type X-Large Shield Booster\nLarge Thermal Shield Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "raven-navy-issue",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 3390000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 2029.99,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 410,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Raven Navy Issue p90 representative fit (killmail 120871655) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2021-03-03",
+          "windowEnd": "2026-12-02",
+          "size": 179,
+          "subsetRule": "rep-fitted",
+          "percentile": 90,
+          "ehpVsVoid": 198883,
+          "repairWindowSec": 24,
+          "killmailId": 120871655,
+          "medianAttackers": 11
+        }
+      }
+    },
+    {
+      "id": "nightmare-typical",
+      "shipTypeId": 17736,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Nightmare — Typical",
+        "zh": "噩梦级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 17408,
+          "resists": {
+            "em": 0.677292,
+            "thermal": 0.741833,
+            "kinetic": 0.758058,
+            "explosive": 0.798382
+          }
+        },
+        "armor": {
+          "hp": 11894,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.2
+          }
+        },
+        "hull": {
+          "hp": 11275,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Nightmare, zkill 98705380]\nGist X-Type Large Shield Booster\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nLarge Core Defense Field Extender II\nLarge EM Shield Reinforcer II\nLarge Thermal Shield Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "nightmare",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2673000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 454.76,
+        "cycleTimeSec": 3.2,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 370,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nightmare p50 representative fit (killmail 98705380) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2020-05-17",
+          "windowEnd": "2026-12-10",
+          "size": 117,
+          "subsetRule": "rep-fitted",
+          "percentile": 50,
+          "ehpVsVoid": 117074,
+          "repairWindowSec": 24,
+          "killmailId": 98705380,
+          "medianAttackers": 13
+        }
+      }
+    },
+    {
+      "id": "nightmare-tanked",
+      "shipTypeId": 17736,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Nightmare — Tanked",
+        "zh": "噩梦级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 14506,
+          "resists": {
+            "em": 0.785757,
+            "thermal": 0.793208,
+            "kinetic": 0.844906,
+            "explosive": 0.870755
+          }
+        },
+        "armor": {
+          "hp": 11894,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.4475,
+            "kinetic": 0.3625,
+            "explosive": 0.32
+          }
+        },
+        "hull": {
+          "hp": 11275,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Nightmare, zkill 118889541]\nDamage Control II\nPith X-Type X-Large Shield Booster\nPithum C-Type Multispectrum Shield Hardener\nPithum C-Type Multispectrum Shield Hardener\nLarge EM Shield Reinforcer I",
+      "fitOptions": {
+        "hullArchetypeId": "nightmare",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2673000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 1419.57,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 370,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nightmare p90 representative fit (killmail 118889541) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2020-05-17",
+          "windowEnd": "2026-12-10",
+          "size": 117,
+          "subsetRule": "rep-fitted",
+          "percentile": 90,
+          "ehpVsVoid": 175280,
+          "repairWindowSec": 24,
+          "killmailId": 118889541,
+          "medianAttackers": 13
+        }
+      }
+    },
+    {
+      "id": "barghest-typical",
+      "shipTypeId": 33820,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Barghest — Typical",
+        "zh": "巴盖斯级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 15400,
+          "resists": {
+            "em": 0.596764,
+            "thermal": 0.677411,
+            "kinetic": 0.758058,
+            "explosive": 0.798382
+          }
+        },
+        "armor": {
+          "hp": 12031,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 11138,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Barghest, zkill 99809328]\nCopasetic Compact Shield Boost Amplifier\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nPith X-Type X-Large Shield Booster",
+      "fitOptions": {
+        "hullArchetypeId": "barghest",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 1880.94,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 370,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Barghest p50 representative fit (killmail 99809328) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2019-01-25",
+          "windowEnd": "2026-12-13",
+          "size": 144,
+          "subsetRule": "rep-fitted",
+          "percentile": 50,
+          "ehpVsVoid": 129674,
+          "repairWindowSec": 24,
+          "killmailId": 99809328,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "barghest-tanked",
+      "shipTypeId": 33820,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Barghest — Tanked",
+        "zh": "巴盖斯级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 15400,
+          "resists": {
+            "em": 0.74151,
+            "thermal": 0.793208,
+            "kinetic": 0.844906,
+            "explosive": 0.870755
+          }
+        },
+        "armor": {
+          "hp": 12031,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.5325,
+            "kinetic": 0.3625,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 11138,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Barghest, zkill 81679931]\nDamage Control II\nDread Guristas Shield Boost Amplifier\nPith X-Type X-Large Shield Booster\nPithum C-Type Multispectrum Shield Hardener\nPithum C-Type Multispectrum Shield Hardener",
+      "fitOptions": {
+        "hullArchetypeId": "barghest",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 1951.91,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 370,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Barghest p90 representative fit (killmail 81679931) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2019-01-25",
+          "windowEnd": "2026-12-13",
+          "size": 144,
+          "subsetRule": "rep-fitted",
+          "percentile": 90,
+          "ehpVsVoid": 199316,
+          "repairWindowSec": 24,
+          "killmailId": 81679931,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "vindicator-typical",
+      "shipTypeId": 17740,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Vindicator — Typical",
+        "zh": "复仇者级 — 常规"
+      },
+      "tankStyle": "armor",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 12031,
+          "resists": {
+            "em": 0.125,
+            "thermal": 0.3,
+            "kinetic": 0.475,
+            "explosive": 0.5625
+          }
+        },
+        "armor": {
+          "hp": 12788,
+          "resists": {
+            "em": 0.740328,
+            "thermal": 0.662427,
+            "kinetic": 0.662427,
+            "explosive": 0.532591
+          }
+        },
+        "hull": {
+          "hp": 14438,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Vindicator, zkill 89630710]\nCorpus X-Type Large Armor Repairer\nDamage Control II\nDark Blood Multispectrum Energized Membrane\nReactive Armor Hardener\nLarge Auxiliary Nano Pump I\nLarge Auxiliary Nano Pump I\nLarge Nanobot Accelerator I",
+      "fitOptions": {
+        "hullArchetypeId": "vindicator",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 2893.82,
+        "cycleTimeSec": 9.5625,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 400,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Vindicator p50 representative fit (killmail 89630710) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2020-07-26",
+          "windowEnd": "2026-12-11",
+          "size": 62,
+          "subsetRule": "rep-fitted",
+          "percentile": 50,
+          "ehpVsVoid": 111151,
+          "repairWindowSec": 24,
+          "killmailId": 89630710,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "vindicator-tanked",
+      "shipTypeId": 17740,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Vindicator — Tanked",
+        "zh": "复仇者级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 17033,
+          "resists": {
+            "em": 0.559198,
+            "thermal": 0.647359,
+            "kinetic": 0.735519,
+            "explosive": 0.779599
+          }
+        },
+        "armor": {
+          "hp": 12788,
+          "resists": {
+            "em": 0.5825,
+            "thermal": 0.45725,
+            "kinetic": 0.45725,
+            "explosive": 0.2485
+          }
+        },
+        "hull": {
+          "hp": 14438,
+          "resists": {
+            "em": 0.61475,
+            "thermal": 0.61475,
+            "kinetic": 0.61475,
+            "explosive": 0.61475
+          }
+        }
+      },
+      "eftFitText": "[Vindicator, zkill 94026862]\n'Cartel' Power Diagnostic System I\nCaldari Navy Power Diagnostic System\nCaldari Navy Power Diagnostic System\nCorpus X-Type Large Armor Repairer\nShadow Serpentis Damage Control\nGist X-Type Shield Boost Amplifier\nPith X-Type X-Large Shield Booster\nPithum C-Type Multispectrum Shield Hardener\nLarge Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "vindicator",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 2029.99,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 400,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Vindicator p90 representative fit (killmail 94026862) from rep-fitted kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2020-07-26",
+          "windowEnd": "2026-12-11",
+          "size": 62,
+          "subsetRule": "rep-fitted",
+          "percentile": 90,
+          "ehpVsVoid": 155711,
+          "repairWindowSec": 24,
+          "killmailId": 94026862,
+          "medianAttackers": 12
+        }
+      }
+    },
+    {
+      "id": "rattlesnake-typical",
+      "shipTypeId": 17918,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Rattlesnake — Typical",
+        "zh": "响尾蛇级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 17531,
+          "resists": {
+            "em": 0.789063,
+            "thermal": 0.796399,
+            "kinetic": 0.847299,
+            "explosive": 0.872749
+          }
+        },
+        "armor": {
+          "hp": 12293,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.5325,
+            "kinetic": 0.3625,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 13695,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Rattlesnake, zkill 138099600]\nDamage Control II\nCaldari Navy Large Shield Booster\nDread Guristas Multispectrum Shield Hardener\nMultispectrum Shield Hardener II\nLarge EM Shield Reinforcer I",
+      "fitOptions": {
+        "hullArchetypeId": "rattlesnake",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 387.16,
+        "cycleTimeSec": 3.2,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 450,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Rattlesnake p50 representative fit (killmail 138099600) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2024-02-24",
+          "windowEnd": "2026-11-18",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 171022,
+          "repairWindowSec": 24,
+          "killmailId": 138099600,
+          "medianAttackers": 8
+        }
+      }
+    },
+    {
+      "id": "rattlesnake-tanked",
+      "shipTypeId": 17918,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Rattlesnake — Tanked",
+        "zh": "响尾蛇级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 17531,
+          "resists": {
+            "em": 0.2,
+            "thermal": 0.84768,
+            "kinetic": 0.88576,
+            "explosive": 0.6
+          }
+        },
+        "armor": {
+          "hp": 12293,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 13695,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Rattlesnake, zkill 121189846]\nGist B-Type Shield Boost Amplifier\nGist B-Type Shield Boost Amplifier\nGist B-Type Shield Boost Amplifier\nPith X-Type Kinetic Shield Hardener\nPith X-Type Thermal Shield Hardener\nPith X-Type X-Large Shield Booster",
+      "fitOptions": {
+        "hullArchetypeId": "rattlesnake",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 3259.7,
+        "cycleTimeSec": 4,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 450,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Rattlesnake p90 representative fit (killmail 121189846) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2024-02-24",
+          "windowEnd": "2026-11-18",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 317634,
+          "repairWindowSec": 24,
+          "killmailId": 121189846,
+          "medianAttackers": 8
+        }
+      }
+    },
+    {
+      "id": "nestor-typical",
+      "shipTypeId": 33472,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Nestor — Typical",
+        "zh": "涅斯托级 — 常规"
+      },
+      "tankStyle": "armor",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 12238,
+          "resists": {
+            "em": 0.14,
+            "thermal": 0.312,
+            "kinetic": 0.484,
+            "explosive": 0.57
+          }
+        },
+        "armor": {
+          "hp": 13681,
+          "resists": {
+            "em": 0.854675,
+            "thermal": 0.811078,
+            "kinetic": 0.811078,
+            "explosive": 0.738415
+          }
+        },
+        "hull": {
+          "hp": 13613,
+          "resists": {
+            "em": 0.61475,
+            "thermal": 0.61475,
+            "kinetic": 0.61475,
+            "explosive": 0.61475
+          }
+        }
+      },
+      "eftFitText": "[Nestor, zkill 126369117]\nCentum A-Type Multispectrum Energized Membrane\nCentum A-Type Multispectrum Energized Membrane\nShadow Serpentis Damage Control",
+      "fitOptions": {
+        "hullArchetypeId": "nestor",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nestor p50 representative fit (killmail 126369117) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2017-03-17",
+          "windowEnd": "2026-10-31",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 128080,
+          "repairWindowSec": 24,
+          "killmailId": 126369117,
+          "medianAttackers": 15
+        }
+      }
+    },
+    {
+      "id": "nestor-tanked",
+      "shipTypeId": 33472,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Nestor — Tanked",
+        "zh": "涅斯托级 — 高抗"
+      },
+      "tankStyle": "armor",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 12238,
+          "resists": {
+            "em": 0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 32431,
+          "resists": {
+            "em": 0.782776,
+            "thermal": 0.851654,
+            "kinetic": 0.717609,
+            "explosive": 0.608998
+          }
+        },
+        "hull": {
+          "hp": 13613,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Nestor, zkill 84462804]\nCorpum B-Type Thermal Energized Membrane\nCorpus X-Type Large Armor Repairer\nFederation Navy 1600mm Steel Plates\nFederation Navy 1600mm Steel Plates\nImperial Navy Multispectrum Energized Membrane\nImperial Navy Multispectrum Energized Membrane",
+      "fitOptions": {
+        "hullArchetypeId": "nestor",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 2226.15,
+        "cycleTimeSec": 11.25,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Nestor p90 representative fit (killmail 84462804) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2017-03-17",
+          "windowEnd": "2026-10-31",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 208587,
+          "repairWindowSec": 24,
+          "killmailId": 84462804,
+          "medianAttackers": 15
+        }
+      }
+    },
+    {
+      "id": "leshak-typical",
+      "shipTypeId": 47271,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Leshak — Typical",
+        "zh": "勒沙克级 — 常规"
+      },
+      "tankStyle": "armor",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 4813,
+          "resists": {
+            "em": 0.125,
+            "thermal": 0.3,
+            "kinetic": 0.475,
+            "explosive": 0.5625
+          }
+        },
+        "armor": {
+          "hp": 14438,
+          "resists": {
+            "em": 0.799126,
+            "thermal": 0.738863,
+            "kinetic": 0.698688,
+            "explosive": 0.73999
+          }
+        },
+        "hull": {
+          "hp": 11000,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Leshak, zkill 93185896]\nCentum C-Type Multispectrum Energized Membrane\nCentum C-Type Multispectrum Energized Membrane\nCorpus X-Type Large Armor Repairer\nDamage Control II\nReactive Armor Hardener\nLarge Auxiliary Nano Pump II\nLarge Explosive Armor Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "leshak",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 2671.38,
+        "cycleTimeSec": 11.25,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 370,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Leshak p50 representative fit (killmail 93185896) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2021-04-01",
+          "windowEnd": "2026-12-08",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 50,
+          "ehpVsVoid": 105311,
+          "repairWindowSec": 24,
+          "killmailId": 93185896,
+          "medianAttackers": 13
+        }
+      }
+    },
+    {
+      "id": "leshak-tanked",
+      "shipTypeId": 47271,
+      "category": "faction-battleship",
+      "group": "battleships",
+      "label": {
+        "en": "Leshak — Tanked",
+        "zh": "勒沙克级 — 高抗"
+      },
+      "tankStyle": "armor",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 4813,
+          "resists": {
+            "em": 0.125,
+            "thermal": 0.3,
+            "kinetic": 0.475,
+            "explosive": 0.5625
+          }
+        },
+        "armor": {
+          "hp": 43969,
+          "resists": {
+            "em": 0.7692,
+            "thermal": 0.69996,
+            "kinetic": 0.6538,
+            "explosive": 0.63072
+          }
+        },
+        "hull": {
+          "hp": 11000,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "eftFitText": "[Leshak, zkill 132241081]\nCorpus X-Type Large Armor Repairer\nDamage Control II\nImperial Navy 1600mm Steel Plates\nImperial Navy 1600mm Steel Plates\nImperial Navy 1600mm Steel Plates\nImperial Navy Multispectrum Energized Membrane\nImperial Navy Multispectrum Energized Membrane\nLarge Auxiliary Nano Pump II",
+      "fitOptions": {
+        "hullArchetypeId": "leshak",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-asklepian",
+          "armorRepairAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 2500000,
+      "activeRep": {
+        "layer": "armor",
+        "hpPerCycle": 2671.38,
+        "cycleTimeSec": 11.25,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 370,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Leshak p90 representative fit (killmail 132241081) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. X-Large shield boosters / Large armor repairers replaced by Pith X-Type X-Large Shield Booster / Corpus X-Type Large Armor Repairer. Wears a full High-grade Asklepian set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2021-04-01",
+          "windowEnd": "2026-12-08",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 90,
+          "ehpVsVoid": 188197,
+          "repairWindowSec": 24,
+          "killmailId": 132241081,
+          "medianAttackers": 13
+        }
+      }
+    },
+    {
+      "id": "gila-typical",
+      "shipTypeId": 17715,
+      "category": "cruiser-bc",
+      "group": "cruisers",
+      "label": {
+        "en": "Gila — Typical",
+        "zh": "毒蜥级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 10875,
+          "resists": {
+            "em": 0.763666,
+            "thermal": 0.810933,
+            "kinetic": 0.8582,
+            "explosive": 0.881833
+          }
+        },
+        "armor": {
+          "hp": 2750,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 3113,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Gila, zkill 140418495]\nPithum C-Type Multispectrum Shield Hardener\nPithum C-Type Multispectrum Shield Hardener\nRepublic Fleet Large Shield Extender\nRepublic Fleet Large Shield Extender",
+      "fitOptions": {
+        "hullArchetypeId": "gila",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1250000,
+      "signatureRadiusM": 145,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Gila p75 representative fit (killmail 140418495) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-10-12",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 75,
+          "ehpVsVoid": 74613,
+          "repairWindowSec": 24,
+          "killmailId": 140418495,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "gila-tanked",
+      "shipTypeId": 17715,
+      "category": "cruiser-bc",
+      "group": "cruisers",
+      "label": {
+        "en": "Gila — Tanked",
+        "zh": "毒蜥级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 23760,
+          "resists": {
+            "em": 0.677411,
+            "thermal": 0.741929,
+            "kinetic": 0.806447,
+            "explosive": 0.838705
+          }
+        },
+        "armor": {
+          "hp": 2750,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 3113,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Gila, zkill 140490278]\nLarge Shield Extender II\nLarge Shield Extender II\nLarge Shield Extender II\nMultispectrum Shield Hardener II\nMultispectrum Shield Hardener II\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II\nMedium Core Defense Field Extender II",
+      "fitOptions": {
+        "hullArchetypeId": "gila",
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none"
+      },
+      "passiveShieldRechargeMs": 1250000,
+      "signatureRadiusM": 145,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Gila p95 representative fit (killmail 140490278) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail.",
+        "sample": {
+          "windowStart": "2026-10-12",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 95,
+          "ehpVsVoid": 114096,
+          "repairWindowSec": 24,
+          "killmailId": 140490278,
+          "medianAttackers": 6
+        }
+      }
+    },
+    {
+      "id": "tengu-typical",
+      "shipTypeId": 29984,
+      "category": "t3-cruiser",
+      "group": "cruisers",
+      "label": {
+        "en": "Tengu — Typical",
+        "zh": "金鹏级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 3250,
+          "resists": {
+            "em": 0.39,
+            "thermal": 0.756,
+            "kinetic": 0.929202,
+            "explosive": 0.695
+          }
+        },
+        "armor": {
+          "hp": 3000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.725,
+            "kinetic": 0.4375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 2875,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Tengu, zkill 138136753]\nMultispectrum Shield Hardener II\nPith X-Type Kinetic Shield Hardener\nPithum C-Type Medium Shield Booster\nPithum C-Type Medium Shield Booster\nTengu Defensive - Covert Reconfiguration",
+      "fitOptions": {
+        "hullArchetypeId": "tengu",
+        "subsystemTypeId": 45589,
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 1400000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 688.66,
+        "cycleTimeSec": 3,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 180,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Tengu p75 representative fit (killmail 138136753) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-02-27",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 75,
+          "ehpVsVoid": 67106,
+          "repairWindowSec": 24,
+          "killmailId": 138136753,
+          "medianAttackers": 5
+        }
+      }
+    },
+    {
+      "id": "tengu-tanked",
+      "shipTypeId": 29984,
+      "category": "t3-cruiser",
+      "group": "cruisers",
+      "label": {
+        "en": "Tengu — Tanked",
+        "zh": "金鹏级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 3250,
+          "resists": {
+            "em": 0,
+            "thermal": 0.855218,
+            "kinetic": 0.963829,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 3000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.725,
+            "kinetic": 0.4375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 2875,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Tengu, zkill 136719651]\nPith X-Type Kinetic Shield Hardener\nPith X-Type Kinetic Shield Hardener\nPithum B-Type Medium Shield Booster\nPithum C-Type Medium Shield Booster\nMedium Thermal Shield Reinforcer II\nMedium Thermal Shield Reinforcer II\nMedium Thermal Shield Reinforcer II\nTengu Defensive - Covert Reconfiguration",
+      "fitOptions": {
+        "hullArchetypeId": "tengu",
+        "subsystemTypeId": 45589,
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 1400000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 754.15,
+        "cycleTimeSec": 3,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 180,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Tengu p95 representative fit (killmail 136719651) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2026-02-27",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 95,
+          "ehpVsVoid": 114059,
+          "repairWindowSec": 24,
+          "killmailId": 136719651,
+          "medianAttackers": 5
+        }
+      }
+    },
+    {
+      "id": "loki-typical",
+      "shipTypeId": 29990,
+      "category": "t3-cruiser",
+      "group": "cruisers",
+      "label": {
+        "en": "Loki — Typical",
+        "zh": "洛基级 — 常规"
+      },
+      "tankStyle": "shield",
+      "variant": "typical",
+      "defaultVariant": true,
+      "defense": {
+        "shield": {
+          "hp": 3125,
+          "resists": {
+            "em": 0.674,
+            "thermal": 0.6088,
+            "kinetic": 0.727957,
+            "explosive": 0.674
+          }
+        },
+        "armor": {
+          "hp": 3125,
+          "resists": {
+            "em": 0.8,
+            "thermal": 0.5125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 2500,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Loki, zkill 127954516]\nCompact Multispectrum Shield Hardener\nX-Large Ancillary Shield Booster\nLoki Defensive - Covert Reconfiguration\nMedium Kinetic Shield Reinforcer II",
+      "fitOptions": {
+        "hullArchetypeId": "loki",
+        "subsystemTypeId": 45595,
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 1400000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 2070.21,
+        "cycleTimeSec": 5,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 160,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Loki p75 representative fit (killmail 127954516) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2024-05-27",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 75,
+          "ehpVsVoid": 48170,
+          "repairWindowSec": 24,
+          "killmailId": 127954516,
+          "medianAttackers": 4
+        }
+      }
+    },
+    {
+      "id": "loki-tanked",
+      "shipTypeId": 29990,
+      "category": "t3-cruiser",
+      "group": "cruisers",
+      "label": {
+        "en": "Loki — Tanked",
+        "zh": "洛基级 — 高抗"
+      },
+      "tankStyle": "shield",
+      "variant": "tanked",
+      "defense": {
+        "shield": {
+          "hp": 3500,
+          "resists": {
+            "em": 0.787248,
+            "thermal": 0.744698,
+            "kinetic": 0.744698,
+            "explosive": 0.787248
+          }
+        },
+        "armor": {
+          "hp": 3500,
+          "resists": {
+            "em": 0.8,
+            "thermal": 0.5125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 1375,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "eftFitText": "[Loki, zkill 127243315]\nCompact Multispectrum Shield Hardener\nDomination Shield Boost Amplifier\nMultispectrum Shield Hardener II\nX-Large Ancillary Shield Booster\nLoki Defensive - Adaptive Defense Node",
+      "fitOptions": {
+        "hullArchetypeId": "loki",
+        "subsystemTypeId": 45597,
+        "targetSkillLevel": 5,
+        "activeHardeners": "overheated",
+        "assumedRigPresetId": "none",
+        "implants": {
+          "setId": "hg-crystal",
+          "shieldBoostAmountMultiplier": 1.536335764128928
+        }
+      },
+      "passiveShieldRechargeMs": 1400000,
+      "activeRep": {
+        "layer": "shield",
+        "hpPerCycle": 3071.44,
+        "cycleTimeSec": 5,
+        "reactionDelaySec": 0
+      },
+      "signatureRadiusM": 160,
+      "provenance": {
+        "source": "zkill-sample",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "Loki p95 representative fit (killmail 127243315) from all valid ganked kills, ranked by EHP vs Void plus local repair over 24 s (0.5 pulled). Target skills All V; all modules active, hardeners overheated; rigs taken from killmail. Wears a full High-grade Crystal set. Local self-repair assumed cycling (0 s delay), not overheated; ancillary repairers assume charges; Abyssal modules use T2 base stats.",
+        "sample": {
+          "windowStart": "2024-05-27",
+          "windowEnd": "2026-12-13",
+          "size": 200,
+          "subsetRule": "all",
+          "percentile": 95,
+          "ehpVsVoid": 79165,
+          "repairWindowSec": 24,
+          "killmailId": 127243315,
+          "medianAttackers": 4
+        }
       }
     }
   ]

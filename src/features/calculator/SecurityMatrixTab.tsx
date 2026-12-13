@@ -4,31 +4,24 @@ import { evaluateSingleAttacker, resolveResponseWindow } from "../../engine";
 import type {
   AttackerPreset,
   CalculationOptions,
-  HighSecRating,
   TargetDefense,
 } from "../../engine/types";
 import { ammoByTypeId, concordTimingPresets } from "../../data";
 import { useAppState } from "../../i18n/context";
 import { DamageProfileBar } from "../../components/DamageProfileBar";
 import { getAttackerBadge, ShipIcon } from "../../components/ShipIcon";
+import { Segmented } from "../../components/Segmented";
 import { formatEhp, formatIsk, formatNumber, pilotHeatClass } from "../../utils/format";
+import { MATRIX_SECS, type MatrixSec } from "./types";
 
 type MatrixDisplayMode = "pilots" | "cost" | "breakeven";
 
 interface MatrixColumn {
   key: string;
-  sec: HighSecRating;
+  sec: MatrixSec;
   label: string;
   windowSec: number;
 }
-
-const MATRIX_SECS: Array<{ sec: HighSecRating; label: string }> = [
-  { sec: "0.5", label: "0.5" },
-  { sec: "0.6", label: "0.6" },
-  { sec: "0.7", label: "0.7" },
-  { sec: "0.8", label: "0.8" },
-  { sec: "0.9", label: "0.9 / 1.0" },
-];
 
 interface Props {
   targetDefense: TargetDefense;
@@ -36,7 +29,9 @@ interface Props {
   totalAttackerCount: number;
   editedAttackerIds: ReadonlySet<string>;
   baseOptions: Omit<CalculationOptions, "security" | "customResponseTimeSec">;
-  initialSec?: HighSecRating;
+  selectedSec: MatrixSec;
+  selectedAttackerId: string;
+  onSelectCell: (attackerId: string, sec: MatrixSec) => void;
   onOpenCustomizeFits: () => void;
 }
 
@@ -46,19 +41,15 @@ export function SecurityMatrixTab({
   totalAttackerCount,
   editedAttackerIds,
   baseOptions,
-  initialSec = "0.5",
+  selectedSec,
+  selectedAttackerId,
+  onSelectCell,
   onOpenCustomizeFits,
 }: Props) {
   const { locale, t, formatEntityName } = useAppState();
 
   const [displayMode, setDisplayMode] = useState<MatrixDisplayMode>("pilots");
-  const [selectedCell, setSelectedCell] = useState<{
-    attackerId: string;
-    sec: HighSecRating;
-  }>({
-    attackerId: "talos-t2-pol",
-    sec: initialSec === "1.0" ? "0.9" : initialSec,
-  });
+  const selectedCell = { attackerId: selectedAttackerId, sec: selectedSec };
 
   const stateLabel =
     baseOptions.concordState === "pulled" ? t.calc.pulled : t.calc.unpulled;
@@ -106,10 +97,10 @@ export function SecurityMatrixTab({
 
   const inspected = useMemo(() => {
     if (rows.length === 0) return null;
-    const row = rows.find((r) => r.attacker.id === selectedCell.attackerId) ?? rows[0];
-    const cell = row.cells.find((c) => c.col.sec === selectedCell.sec) ?? row.cells[0];
+    const row = rows.find((r) => r.attacker.id === selectedAttackerId) ?? rows[0];
+    const cell = row.cells.find((c) => c.col.sec === selectedSec) ?? row.cells[0];
     return { row, cell };
-  }, [rows, selectedCell]);
+  }, [rows, selectedAttackerId, selectedSec]);
 
   if (rows.length === 0 || !inspected) {
     return (
@@ -155,29 +146,36 @@ export function SecurityMatrixTab({
               </span>
             </button>
 
-            <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#090d14] p-0.5 text-xs">
-              {(
-                [
-                  ["pilots", t.calc.matrixViewPilots],
-                  ["cost", t.calc.matrixViewCost],
-                  ["breakeven", t.calc.matrixViewBreakeven],
-                ] as const
-              ).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setDisplayMode(mode)}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                    displayMode === mode
-                      ? "bg-cyan-500/20 text-cyan-200"
-                      : "text-slate-400 hover:text-slate-200"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <Segmented<MatrixDisplayMode>
+              value={displayMode}
+              onChange={setDisplayMode}
+              options={[
+                { value: "pilots", label: t.calc.matrixViewPilots },
+                { value: "cost", label: t.calc.matrixViewCost },
+                { value: "breakeven", label: t.calc.matrixViewBreakeven },
+              ]}
+            />
           </div>
+        </div>
+
+        <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-500">
+          <span className="inline-flex items-center gap-1.5">
+            {[
+              ["≤5", 5],
+              ["≤12", 12],
+              ["≤25", 25],
+              ["≤50", 50],
+              [">50", 51],
+            ].map(([label, value]) => (
+              <span
+                key={label}
+                className={`rounded border px-1 num-mono ${pilotHeatClass(value as number)}`}
+              >
+                {label}
+              </span>
+            ))}
+            <span>{t.calc.pilotsSuffix}</span>
+          </span>
         </div>
 
         <div className="overflow-x-auto">
@@ -195,14 +193,22 @@ export function SecurityMatrixTab({
                   return (
                     <th
                       key={col.key}
-                      className={`py-2.5 px-2 text-center whitespace-nowrap min-w-[104px] border-l border-slate-800/70 ${
+                      aria-sort="none"
+                      className={`p-0 text-center whitespace-nowrap min-w-[104px] border-l border-slate-800/70 ${
                         isColSelected ? "bg-cyan-500/10 text-cyan-200" : "text-slate-200"
                       }`}
                     >
-                      <div className="font-semibold text-xs">{col.label}</div>
-                      <div className="text-[11px] font-normal num-mono text-slate-400">
-                        {col.windowSec}s
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onSelectCell(selectedCell.attackerId, col.sec)}
+                        className="w-full py-2.5 px-2 hover:bg-slate-800/40 transition-colors"
+                        title={t.calc.colHeaderHint}
+                      >
+                        <div className="font-semibold text-xs">{col.label}</div>
+                        <div className="text-[11px] font-normal num-mono text-slate-400 normal-case">
+                          {col.windowSec}s
+                        </div>
+                      </button>
                     </th>
                   );
                 })}
@@ -251,6 +257,11 @@ export function SecurityMatrixTab({
                       <div className="font-semibold text-slate-200">
                         {formatEhp(referenceResult.totalEhp)}
                       </div>
+                      {referenceResult.repair && (
+                        <div className="text-[10px] text-emerald-300">
+                          +{formatEhp(referenceResult.repair.ehp)}
+                        </div>
+                      )}
                       <div className="text-[10px] text-slate-500">
                         {formatNumber(attacker.dps)} DPS
                       </div>
@@ -264,22 +275,20 @@ export function SecurityMatrixTab({
                       return (
                         <td
                           key={col.key}
-                          className="p-1.5 text-center border-l border-slate-800/60"
+                          className={`p-1.5 text-center border-l border-slate-800/60 ${
+                            col.sec === selectedCell.sec ? "bg-cyan-500/[0.04]" : ""
+                          }`}
                         >
                           <button
                             type="button"
-                            onClick={() =>
-                              setSelectedCell({
-                                attackerId: attacker.id,
-                                sec: col.sec,
-                              })
-                            }
-                            className={`w-full rounded-lg border px-2 py-2 num-mono transition-all ${pilotHeatClass(
+                            aria-pressed={isSelected}
+                            onClick={() => onSelectCell(attacker.id, col.sec)}
+                            className={`relative w-full rounded-lg border px-2 py-2 num-mono transition-all ${pilotHeatClass(
                               result.pilotsRequired,
                             )} ${
                               isSelected
                                 ? "ring-2 ring-cyan-400 scale-[1.02]"
-                                : "hover:brightness-115"
+                                : "hover:brightness-125"
                             }`}
                             title={`${attacker.label[locale]} • ${col.label} ${stateLabel} (${col.windowSec}s): ${
                               impossible
@@ -321,9 +330,9 @@ export function SecurityMatrixTab({
         </div>
       </section>
 
-      {/* Selected Cell Tactical Breakdown Strip */}
-      <section className="rounded-xl border border-cyan-500/30 bg-[#0f1623] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+      {/* Selected cell breakdown */}
+      <section aria-live="polite" className="rounded-xl border border-cyan-500/30 bg-[#0f1623] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800">
           <div className="flex flex-wrap items-center gap-2.5">
             <ShipIcon
               shipTypeId={inspected.row.attacker.shipTypeId}
@@ -352,17 +361,34 @@ export function SecurityMatrixTab({
                 {inspected.cell.result.gateGunDamageLostPercent.toFixed(1)}% DPS)
               </span>
             )}
+            {inspected.cell.result.repair && (
+              <span className="rounded border border-emerald-500/40 bg-emerald-950/40 px-2 py-0.5 text-xs num-mono text-emerald-200">
+                {inspected.cell.result.repair.layer === "shield"
+                  ? t.calc.repair.shieldRep
+                  : t.calc.repair.armorRep}
+                : {inspected.cell.result.repair.rateHpS.toFixed(0)} {t.calc.repair.hpPerSec} • +
+                {formatEhp(inspected.cell.result.repair.ehp)} EHP (
+                {inspected.cell.result.repair.activeSec.toFixed(1)}s {t.calc.repair.activeSecSuffix})
+              </span>
+            )}
           </div>
 
-          <div className="text-xs text-slate-400 num-mono">
+          <div
+            className="text-xs text-slate-400 num-mono"
+            title={`${t.calc.fits.colDph} • ${t.calc.fits.colRof}`}
+          >
             {formatNumber(inspected.row.attacker.volley)} α • {inspected.row.attacker.cycleTimeSec}s
             {inspected.row.attacker.flightTimeSec > 0
-              ? ` • +${inspected.row.attacker.flightTimeSec}s flight`
+              ? ` • +${inspected.row.attacker.flightTimeSec}s ${t.calc.flightSuffix}`
               : ""}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div
+          className={`grid grid-cols-2 sm:grid-cols-3 gap-2 ${
+            inspected.cell.result.repair ? "lg:grid-cols-7" : "lg:grid-cols-6"
+          }`}
+        >
           <StatTile
             label={t.calc.colPilots}
             value={
@@ -387,16 +413,24 @@ export function SecurityMatrixTab({
             }
           />
           <StatTile
-            label={t.calc.colTargetEhp}
+            label={inspected.cell.result.repair ? t.calc.repair.baseEhpLabel : t.calc.colTargetEhp}
             value={formatEhp(inspected.cell.result.totalEhp)}
-            sub={`S ${formatEhp(inspected.cell.result.shield.ehp)} / A ${formatEhp(
+            sub={`${t.calc.layerShort.shield} ${formatEhp(inspected.cell.result.shield.ehp)} / ${t.calc.layerShort.armor} ${formatEhp(
               inspected.cell.result.armor.ehp,
-            )} / H ${formatEhp(inspected.cell.result.hull.ehp)}`}
+            )} / ${t.calc.layerShort.hull} ${formatEhp(inspected.cell.result.hull.ehp)}`}
           />
+          {inspected.cell.result.repair && (
+            <StatTile
+              label={t.calc.repair.addedEhpLabel}
+              value={`+${formatEhp(inspected.cell.result.repair.ehp)}`}
+              sub={`${inspected.cell.result.repair.rateHpS.toFixed(0)} ${t.calc.repair.hpPerSec} • ${inspected.cell.result.repair.activeSec.toFixed(1)}s ${t.calc.repair.activeSecSuffix}`}
+              accent="text-emerald-300"
+            />
+          )}
           <StatTile
             label={t.calc.colFleetCost}
             value={formatIsk(inspected.cell.result.totalFleetCostIsk)}
-            sub={`${formatIsk(inspected.row.attacker.estimatedCostIsk)} / ship`}
+            sub={`${formatIsk(inspected.row.attacker.estimatedCostIsk)} ${t.calc.perShipSuffix}`}
           />
           <StatTile
             label={t.calc.colIskPerMehp}
@@ -425,10 +459,10 @@ function StatTile({
   accent?: string;
 }) {
   return (
-    <div className="rounded-lg border border-slate-800 bg-[#090d14] p-2.5">
+    <div className="rounded-lg border border-slate-800 bg-[#090d14] px-2.5 py-2">
       <div className="text-[11px] text-slate-400">{label}</div>
       <div className={`mt-0.5 text-sm font-semibold num-mono ${accent}`}>{value}</div>
-      {sub && <div className="text-[10px] text-slate-500 num-mono mt-0.5 truncate">{sub}</div>}
+      {sub && <div className="text-[10px] leading-snug text-slate-500 num-mono mt-0.5 break-words">{sub}</div>}
     </div>
   );
 }

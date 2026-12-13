@@ -17,6 +17,12 @@
   }
 }
 
+/* Visible keyboard focus for every interactive control (mouse clicks stay ring-free). */
+:where(button, a, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 .num-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
@@ -87,6 +93,30 @@
   padding: 0.1rem 0.35rem;
   font-size: 0.875em;
   color: #67e8f9;
+}
+
+.guide-prose pre {
+  background: #090d14;
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.guide-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: #e2e8f0;
+}
+
+.guide-prose hr {
+  border: none;
+  border-top: 1px solid rgba(51, 65, 85, 0.65);
+  margin: 1.5rem 0;
 }
 
 .guide-prose blockquote {

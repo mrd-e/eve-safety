@@ -1,14 +1,18 @@
 # Guides Content Specification (Sections 2–4)
 
-Sections 2, 3, and 4 provide bilingual (**English / 简体中文**) reference guides covering three officially supported EVE Online sandbox playstyles, plus counterplay and defensive awareness for pilots on both sides.
+Sections 2, 3, and 4 provide bilingual (**English / 简体中文**) practitioner guides covering three officially supported EVE Online sandbox playstyles—strictly within CCP's EULA boundaries.
+
+> [!IMPORTANT]
+> **Strict Section Purity Rule (No Anti-Gank / Anti-Scam / Anti-Heist Content):**
+> Every article in `ganking`, `scamming`, and `espionage` MUST stay strictly focused on executing, understanding, and mastering that playstyle (plus staying within CCP EULA rules). **Do NOT write** anti-ganking/hauler-survival guides, anti-scam buyer verification checklists, or corporate anti-heist CEO defense manuals—neither as standalone articles nor as trailing "countermeasures / defensive checklist / survival rules for targets or CEOs" sections.
 
 ## 1. Section Taxonomy
 
 | Section ID | Route | English Title | 简体中文标题 | Scope |
 | :--- | :--- | :--- | :--- | :--- |
-| `ganking` | `/guides/ganking` | Suicide Ganking Guides | 强暴教程 | High-sec criminal mechanics, CONCORD pulling, scouting/scanning, bumping, fleet execution, looting, security status recovery, and anti-gank / hauler counterplay |
-| `scamming` | `/guides/scamming` | Scamming Guides | 诈骗教程 | Contract mechanics, trade-window scams, market order/margin traps, local chat social patterns, verification checklists, and CCP EULA boundaries |
-| `espionage` | `/guides/espionage` | Corp Espionage & Heist Guides | 骗权限洗机库教程 | Corporation role trees, divisional hangar & wallet access rules, director/CEO privilege models, trust/infiltration dynamics, and defensive corp-security audit guides |
+| `ganking` | `/guides/ganking` | Suicide Ganking Guides | 强暴教程 | High-sec criminal mechanics, CONCORD pulling, scouting/scanning, bumping, fleet execution, micro-gang hunting, looting, and security status recovery |
+| `scamming` | `/guides/scamming` | Scamming Guides | 诈骗教程 | Contract mechanics, trade-window setups, market/appraisal manipulation, Jita local psychology, conversational social engineering, rhetoric, and CCP EULA boundaries |
+| `espionage` | `/guides/espionage` | Corp Heist Guides | 洗机库教程 | Corporation role trees, divisional hangar & wallet access rules, hostile share takeovers, wormhole/high-sec infiltration playbooks, psychological warfare, OpSec/ESI hygiene, and historical heist analyses |
 
 ## 2. File Layout & Naming Convention
 
@@ -61,28 +65,27 @@ calculatorPresetLink: "/calculator?target=ark-coated-standard&sec=0.5&state=pull
 ---
 ```
 
-## 4. Planned Starter Article Outlines
+## 4. Core Article Scope by Section
 
 ### Section 2: Suicide Ganking Guides (`强暴教程`)
 
 1. **CONCORD Mechanics & Response Timers (`统合部机制与响应时间`)** — Criminal timer (`15 min`), security status bands (`0.5`–`1.0`), Pulled vs. Unpulled vs. On-Grid, CCP exploit boundaries (legal pulling vs. illegal CONCORD delaying).
-2. **Gank Ships, Damage Profiles & Fit Progression (`强暴船只、伤害属性与配置演进`)** — Destroyer progression (`Catalyst`, `Coercer`, `Thrasher`), Stealth Bombers (`Purifier`, `Hound`), Attack Battlecruisers (`Talos`, `Tornado`), Polarized trade-offs; deep-links directly into the Gank Calculator.
-3. **Scouting, Scanning & Bumping (`侦察、扫描与撞船拖延`)** — Cargo/ship scanner usage, evaluating drop value vs. EHP, Machariel/stabber bumping basics, warp-in bookmarks.
+2. **Gank Ships, Damage Profiles & Fit Progression (`强暴船只、伤害属性与配置演进`)** — Destroyer progression (`Catalyst`, `Coercer`, `Thrasher`), Stealth Bombers (`Purifier`, `Hound`), Attack Battlecruisers (`Oracle`, `Talos`, `Tornado`), Polarized trade-offs; deep-links directly into the Gank Calculator.
+3. **Scouting, Scanning & Bumping (`侦察、扫描与撞船拖延`)** — Cargo/ship scanner usage, evaluating drop value vs. EHP, Machariel bumping basics, warp-in bookmarks.
 4. **Fleet Execution, Looting & Security Status (`舰队执行、打捞与安等维护`)** — Puller/tackler/DPS/looter roles, DST/Blockade Runner scoop tactics, clone soldier security tags.
-5. **Hauler & Miner Defense (`运输与采矿反强暴生存指南`)** — Cloak-MWD trick, webbing alts, scout placement, tank vs. cargo value rules, anti-ganker ECM/logistics disruption.
+5. **Micro-Gang & Specialized Ganking (`极小队与专项强暴`)** — High-tier Abyssal trace hunting, specialized high-sec ambush setups.
 
 ### Section 3: Scamming Guides (`诈骗教程`)
 
 1. **CCP Policy & Allowed Sandbox Boundaries (`EULA 规则边界与合规说明`)** — Clearly distinguishes allowed in-game deception (contracts, market, trade) from strictly prohibited offenses (out-of-game fraud, RMT, character bazaar scams, impersonating CCP/GMs, starter-system rookie griefing).
-2. **Contract Mechanics & Common Traps (`合同机制与常见陷阱`)** — Item-exchange mispricing, lookalike/packaged-ship substitutions, courier collateral traps, "quit-EVE fire sale" bundles.
-3. **Trade Window & Market Manipulation (`交易窗口与市场手法`)** — Direct-trade last-second edits, fake buy-order / thin-market valuation traps, Jita local spam taxonomy.
-4. **How to Spot & Verify Before Clicking Accept (`防骗核对清单`)** — Step-by-step verification checklist for contracts, regional price checks, and API/appraisal tools.
+2. **Contract Mechanics, Trade Windows & Market Playbooks (`合同机制、交易窗口与市场手法`)** — Item-exchange mispricing, lookalike/packaged-ship substitutions, courier collateral traps, "quit-EVE fire sale" bundles, thin-market price anchoring.
+3. **Jita Local Psychology, Rhetoric & Social Engineering (`吉他本地心理学、话术与社会工程`)** — ISK doubling, 3-2-1 countdowns, conversational framing, high-status persuasion, sunk-cost ladders, and market counter-cons.
 
-### Section 4: Corp Espionage & Heist Guides (`骗权限洗机库教程`)
+### Section 4: Corp Heist Guides (`洗机库教程`)
 
-1. **EVE Corporation Roles & Hangar Permission Matrix (`军团权限体系与机库分配机制`)** — CEO vs. Director vs. Divisional Hangar Take/Query vs. Wallet Divisions vs. Station Container locks; what can and cannot be taken.
-2. **Infiltration Lifecycle & Operational Security (`渗透周期与行动安全`)** — Social engineering dynamics, alt hygiene, ESI audit footprints, extraction logistics, and timing.
-3. **Corporate Defense & Anti-Heist Audit Checklist (`军团安全与防洗机库审计清单`)** — Least-privilege role design, segregated hangars, director-role minimization, structure ACL hygiene, and onboarding vetting.
+1. **EVE Corporation Roles, Shares & Hangar Mechanics (`军团权限体系、股份政变与机库机制`)** — CEO vs. Director vs. Divisional Hangar Take/Query vs. Wallet Divisions vs. BPO lockdowns vs. 24-hour hostile share takeovers.
+2. **Infiltration Playbooks, Fast Vectors & OpSec (`渗透剧本、速成洗法与行动安全`)** — High-sec & wormhole heist workflows, alt hygiene, ESI audit evasion, remote vs. on-site extraction, psychological warfare, and honeytrap/takeover dynamics.
+3. **Historical Heist Case Studies (`新伊甸传奇洗机库复盘`)** — Deep breakdowns of GHSC, Band of Brothers, CO2 Judgement Day, 1DQ1-A Keepstar, and high-sec corporate takeovers.
 
 ## 5. Terminology & Editorial Standards
 

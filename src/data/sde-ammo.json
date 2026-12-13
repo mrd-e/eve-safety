@@ -369,6 +369,49 @@
       }
     },
     {
+      "typeId": 12816,
+      "names": {
+        "en": "Conflagration L",
+        "zh": "爆燃 L"
+      },
+      "weaponFamily": "energy",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 35.4,
+        "thermal": 35.4,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.5,
+        "thermal": 0.5,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 20799,
+      "names": {
+        "en": "Domination EMP L",
+        "zh": "主天使电磁脉冲弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 43.2,
+        "thermal": 0.0,
+        "kinetic": 4.8,
+        "explosive": 9.6
+      },
+      "damageProfile": {
+        "em": 0.75,
+        "thermal": 0.0,
+        "kinetic": 0.083333,
+        "explosive": 0.166667
+      },
+      "sdeVerified": false
+    },
+    {
       "typeId": 21740,
       "names": {
         "en": "Caldari Navy Antimatter Charge L",

@@ -14,6 +14,18 @@ import type {
 const DAMAGE_TYPES = ["em", "thermal", "kinetic", "explosive"] as const;
 const STACKING_DENOM = 2.67;
 
+/**
+ * Passive resist modules boosted by the Armor / Shield Compensation skills: +5% per level to the
+ * module's resistance bonus (dogma: `hardeningBonus` PostPercent on Armor Coating, Energized Armor
+ * Membrane and Shield Amplifier groups). Active hardeners are not affected.
+ */
+const COMPENSATION_SKILL_CATEGORIES = new Set<SdeTankModule["category"]>([
+  "armor-coating",
+  "armor-membrane",
+  "shield-amp",
+]);
+const COMPENSATION_BONUS_PER_LEVEL = 0.05;
+
 export function stackingPenalty(index: number): number {
   if (index <= 0) return 1;
   return Math.exp(-((index / STACKING_DENOM) ** 2));
@@ -95,6 +107,14 @@ const NON_TANK_HINTS = [
   "bastion module",
   "shield booster",
   "armor repairer",
+  // Repair-side modules and rigs: read by computeRepairProfile, not by the defense fitter.
+  "shield boost amplifier",
+  "operational solidifier",
+  "auxiliary nano pump",
+  "nanobot accelerator",
+  "field purger",
+  "capacitor safeguard",
+  "charge economizer",
   "cloak",
   "probe launcher",
   "tractor beam",
@@ -130,6 +150,13 @@ const NON_TANK_HINTS = [
   "堡垒模块",
   "护盾回充增量器",
   "装甲维修器",
+  "护盾回充增量增效器",
+  "核心防御操控稳定装置",
+  "辅助纳米聚合器",
+  "纳米机器人加速器",
+  "核心防御力场稳固装置",
+  "核心防御电容器安全管理装置",
+  "核心防御节能装置",
   "隐形装置",
   "探针发射器",
   "牵引光束",
@@ -166,7 +193,7 @@ interface ParsedLineItem {
   quantity: number;
 }
 
-function parseRawFitLines(rawText: string): {
+export function parseRawFitLines(rawText: string): {
   detectedHullName?: string;
   items: ParsedLineItem[];
 } {
@@ -305,7 +332,7 @@ export function calculateFittedTarget(
   if (!hasPastedRigs && (!options.assumedRigPresetId || options.assumedRigPresetId === "none")) {
     warnings.push({
       en: "No rigs detected (EVE Ship Scanner does not reveal rigs). Select an assumed rig preset if needed.",
-      zh: "未检测到改装件（EVE 舰船扫描仪不会显示改装件）。如需更保守估算，可选择假设改装件预设。",
+      zh: "未检测到改装件（EVE 船体扫描器不会显示改装件）。如需更保守估算，可选择假设改装件预设。",
     });
   }
 
@@ -323,15 +350,35 @@ export function calculateFittedTarget(
   // Defensive skills: Shield Management / Hull Upgrades / Mechanics (+5% per level)
   const skillMult = 1 + 0.05 * options.targetSkillLevel;
 
-  // T3 Defensive Subsystem selection (if applicable)
-  const subsystem = hull.subsystems?.find((sub) => sub.typeId === options.subsystemTypeId) ?? hull.subsystems?.[0];
+  // T3 Defensive Subsystem selection (if applicable): a defensive subsystem in the pasted fit
+  // wins over the dropdown choice, which wins over the hull's first option. Its effects come from
+  // the archetype's subsystem entry only (the pasted line itself is skipped below).
+  const pastedSubsystemId = appliedModules.find(
+    (entry) =>
+      entry.module.category === "t3-defensive-subsystem" &&
+      hull.subsystems?.some((sub) => sub.typeId === entry.module.typeId),
+  )?.module.typeId;
+  const subsystem =
+    hull.subsystems?.find((sub) => sub.typeId === pastedSubsystemId) ??
+    hull.subsystems?.find((sub) => sub.typeId === options.subsystemTypeId) ??
+    hull.subsystems?.[0];
 
   let shieldFlat = hull.baseDefense.shield.hp + (subsystem?.flatHpBonus?.shield ?? 0);
   let armorFlat = hull.baseDefense.armor.hp + (subsystem?.flatHpBonus?.armor ?? 0);
   let hullFlat = hull.baseDefense.hull.hp + (subsystem?.flatHpBonus?.hull ?? 0);
 
-  let shieldMult = skillMult * (hull.hullBonuses?.shieldHpMultiplier ?? 1) * (subsystem?.hpMultiplier?.shield ?? 1);
-  let armorMult = skillMult * (hull.hullBonuses?.armorHpMultiplier ?? 1) * (subsystem?.hpMultiplier?.armor ?? 1);
+  // Implant sets (e.g. High-grade Slave: armor HP) are not stacking-penalized.
+  const implants = options.implants;
+  let shieldMult =
+    skillMult *
+    (hull.hullBonuses?.shieldHpMultiplier ?? 1) *
+    (subsystem?.hpMultiplier?.shield ?? 1) *
+    (implants?.shieldHpMultiplier ?? 1);
+  let armorMult =
+    skillMult *
+    (hull.hullBonuses?.armorHpMultiplier ?? 1) *
+    (subsystem?.hpMultiplier?.armor ?? 1) *
+    (implants?.armorHpMultiplier ?? 1);
   let hullMult = skillMult * (hull.hullBonuses?.hullHpMultiplier ?? 1) * (subsystem?.hpMultiplier?.hull ?? 1);
 
   const shieldExempt: Partial<ResistProfile>[] = [];
@@ -355,6 +402,8 @@ export function calculateFittedTarget(
 
   for (const entry of effectiveModules) {
     const { module: mod, quantity } = entry;
+    // Defensive subsystems apply through `subsystem` above; counting the row too would double it.
+    if (mod.category === "t3-defensive-subsystem" && hull.subsystems?.length) continue;
     for (let q = 0; q < quantity; q += 1) {
       if (mod.flatHpBonus?.shield) {
         const bonus =
@@ -391,14 +440,18 @@ export function calculateFittedTarget(
         mod.isActive && options.activeHardeners === "overheated"
           ? (mod.overheatResistMultiplier ?? 1.15)
           : 1;
+      const skillScale = COMPENSATION_SKILL_CATEGORIES.has(mod.category)
+        ? 1 + COMPENSATION_BONUS_PER_LEVEL * options.targetSkillLevel
+        : 1;
+      const resistScale = heatScale * skillScale;
 
       const scaleResist = (r?: Partial<ResistProfile>): Partial<ResistProfile> | undefined => {
         if (!r) return undefined;
-        if (heatScale === 1) return r;
+        if (resistScale === 1) return r;
         const scaled: Partial<ResistProfile> = {};
         for (const k of DAMAGE_TYPES) {
           if (r[k] !== undefined) {
-            scaled[k] = clampResist(r[k]! * heatScale);
+            scaled[k] = clampResist(r[k]! * resistScale);
           }
         }
         return scaled;

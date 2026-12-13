@@ -1,45 +1,49 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { resolveResponseWindow, solveMixedFleetFiller } from "../../engine";
 import type {
   AttackerPreset,
   CalculationOptions,
-  FleetGroupInput,
-  HighSecRating,
   TargetDefense,
 } from "../../engine/types";
 import { ammoByTypeId, concordTimingPresets } from "../../data";
 import { useAppState } from "../../i18n/context";
 import { DamageProfileBar } from "../../components/DamageProfileBar";
+import { NumberInput } from "../../components/NumberInput";
 import { getAttackerBadge, ShipIcon } from "../../components/ShipIcon";
-import { formatIsk } from "../../utils/format";
+import { formatEhp, formatIsk } from "../../utils/format";
+import { createFleetGroup, MATRIX_SECS, type MatrixSec, type MixedFleetGroup } from "./types";
 
 interface Props {
   targetDefense: TargetDefense;
   attackers: readonly AttackerPreset[];
   allAttackers: readonly AttackerPreset[];
   baseOptions: Omit<CalculationOptions, "security" | "customResponseTimeSec">;
+  /** Shared with the matrix so both tabs look at the same security level. */
+  selectedSec: MatrixSec;
+  onSelectSec: (sec: MatrixSec) => void;
+  groups: readonly MixedFleetGroup[];
+  onGroupsChange: (updater: (prev: MixedFleetGroup[]) => MixedFleetGroup[]) => void;
+  fillerId: string;
+  onFillerChange: (id: string) => void;
 }
 
-const SEC_CHOICES: Array<{ sec: HighSecRating; label: string }> = [
-  { sec: "0.5", label: "0.5" },
-  { sec: "0.6", label: "0.6" },
-  { sec: "0.7", label: "0.7" },
-  { sec: "0.8", label: "0.8" },
-  { sec: "0.9", label: "0.9 / 1.0" },
-];
-
-export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOptions }: Props) {
+export function MixedFleetTab({
+  targetDefense,
+  attackers,
+  allAttackers,
+  baseOptions,
+  selectedSec,
+  onSelectSec,
+  groups: fixedGroups,
+  onGroupsChange: setFixedGroups,
+  fillerId,
+  onFillerChange: setFillerId,
+}: Props) {
   const { locale, t } = useAppState();
   const tm = t.calc.mixed;
-
-  const [selectedSec, setSelectedSec] = useState<HighSecRating>("0.5");
-
-  const [fixedGroups, setFixedGroups] = useState<FleetGroupInput[]>([
-    { attackerId: "talos-t2-pol", count: 6 },
-    { attackerId: "hound-t2-pol", count: 4 },
-  ]);
-  const [fillerId, setFillerId] = useState<string>(attackers[0]?.id ?? "catalyst-t2");
+  const setSelectedSec = onSelectSec;
+  const SEC_CHOICES = MATRIX_SECS;
 
   const attackerMap = useMemo(
     () => new Map(allAttackers.map((a) => [a.id, a])),
@@ -74,16 +78,24 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
   const fillerPreset = attackerMap.get(effectiveFillerId);
 
   const addGroup = () => {
-    setFixedGroups((prev) => [...prev, { attackerId: attackers[0]?.id ?? "catalyst-t2", count: 5 }]);
+    // Default to a ship not already in the fleet, so a new row is immediately useful.
+    const used = new Set(fixedGroups.map((g) => g.attackerId));
+    const pick = attackers.find((a) => !used.has(a.id)) ?? attackers[0];
+    setFixedGroups((prev) => [...prev, createFleetGroup(pick?.id ?? "catalyst-t2", 5)]);
   };
 
-  const updateGroup = (idx: number, patch: Partial<FleetGroupInput>) => {
-    setFixedGroups((prev) => prev.map((g, i) => (i === idx ? { ...g, ...patch } : g)));
+  const updateGroup = (uid: number, patch: Partial<Omit<MixedFleetGroup, "uid">>) => {
+    setFixedGroups((prev) => prev.map((g) => (g.uid === uid ? { ...g, ...patch } : g)));
   };
 
-  const removeGroup = (idx: number) => {
-    setFixedGroups((prev) => prev.filter((_, i) => i !== idx));
+  const removeGroup = (uid: number) => {
+    setFixedGroups((prev) => prev.filter((g) => g.uid !== uid));
   };
+
+  const fixedPilots = fixedGroups.reduce((sum, g) => sum + Math.max(0, g.count), 0);
+  const totalPilots = Number.isFinite(solveResult.fillerRequired)
+    ? fixedPilots + solveResult.fillerRequired
+    : Number.POSITIVE_INFINITY;
 
   const totalWindow = Math.max(0.01, evalRes.effectiveWindowSec);
   const shieldPct = Number.isFinite(evalRes.shield.timeToBreakSec ?? 0)
@@ -119,6 +131,7 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
               <button
                 key={choice.sec}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedSec(choice.sec)}
                 className={`rounded-md border px-3 py-1.5 text-xs num-mono transition-colors ${
                   active
@@ -149,12 +162,12 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
           </div>
 
           <div className="space-y-2.5">
-            {fixedGroups.map((group, idx) => {
+            {fixedGroups.map((group) => {
               const groupShip = attackerMap.get(group.attackerId);
               return (
                 <div
-                  key={idx}
-                  className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#090d14] p-2.5"
+                  key={group.uid}
+                  className="flex items-center gap-1.5 sm:gap-2 rounded-lg border border-slate-800 bg-[#090d14] p-2 sm:p-2.5"
                 >
                   {groupShip && (
                     <ShipIcon
@@ -166,8 +179,9 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
                   )}
                   <select
                     value={group.attackerId}
-                    onChange={(e) => updateGroup(idx, { attackerId: e.target.value })}
-                    className="flex-1 rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-slate-100"
+                    aria-label={tm.fixedGroupsHeading}
+                    onChange={(e) => updateGroup(group.uid, { attackerId: e.target.value })}
+                    className="flex-1 min-w-0 rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none"
                   >
                     {groupShip && !attackers.some((a) => a.id === groupShip.id) && (
                       <option value={groupShip.id}>{groupShip.label[locale]}</option>
@@ -178,21 +192,21 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
                       </option>
                     ))}
                   </select>
-                  <input
-                    type="number"
+                  <NumberInput
                     min={0}
                     max={500}
+                    step={1}
                     value={group.count}
-                    onChange={(e) =>
-                      updateGroup(idx, { count: Math.max(0, Number(e.target.value) || 0) })
-                    }
-                    className="w-20 rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm num-mono text-right text-slate-100"
+                    aria-label={`${groupShip?.label[locale] ?? ""} ×`}
+                    onCommit={(count) => updateGroup(group.uid, { count: Math.round(count) })}
+                    className="w-14 sm:w-20 shrink-0 rounded border border-slate-700 bg-slate-900 px-2 sm:px-2.5 py-1.5 text-sm num-mono text-right text-slate-100 focus:border-cyan-500 focus:outline-none"
                   />
                   <button
                     type="button"
-                    onClick={() => removeGroup(idx)}
+                    onClick={() => removeGroup(group.uid)}
                     className="rounded p-1.5 text-slate-500 hover:bg-rose-950/60 hover:text-rose-300"
                     title={tm.remove}
+                    aria-label={`${tm.remove}: ${groupShip?.label[locale] ?? ""}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -249,6 +263,23 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
                     </span>
                   )}
                 </div>
+                <div className="mt-1 text-xs text-slate-400 num-mono">
+                  {tm.totalPilots}:{" "}
+                  <span className="font-semibold text-slate-100">
+                    {Number.isFinite(totalPilots) ? totalPilots : "∞"}
+                  </span>
+                  <span className="text-slate-500">
+                    {" "}
+                    ({fixedPilots} + {Number.isFinite(solveResult.fillerRequired) ? solveResult.fillerRequired : "∞"})
+                  </span>
+                  {evalRes.canKill && Number.isFinite(evalRes.timeMarginSec) && (
+                    <>
+                      {" • "}
+                      {tm.timeMargin}:{" "}
+                      <span className="text-emerald-300">{evalRes.timeMarginSec.toFixed(2)}s</span>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -266,10 +297,37 @@ export function MixedFleetTab({ targetDefense, attackers, allAttackers, baseOpti
                   : "border-rose-500/40 bg-rose-950/50 text-rose-300"
               }`}
             >
-              {evalRes.canKill ? tm.canKill : tm.cannotKill}
+              {evalRes.canKill
+                ? tm.canKill
+                : evalRes.tankHolds
+                  ? t.calc.repair.tankHolds
+                  : tm.cannotKill}
             </span>
           </div>
           </div>
+
+          {evalRes.tankHolds && !evalRes.canKill && (
+            <div className="rounded-lg border border-rose-500/40 bg-rose-950/35 px-3 py-2 text-xs text-rose-200">
+              {t.calc.repair.tankHoldsHint}
+            </div>
+          )}
+
+          {evalRes.repair && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/35 bg-emerald-950/25 px-3 py-2 text-xs">
+              <span className="font-medium text-emerald-200">
+                {t.calc.repair.heading} (
+                {evalRes.repair.layer === "shield"
+                  ? t.calc.repair.shieldRep
+                  : t.calc.repair.armorRep}
+                )
+              </span>
+              <span className="num-mono text-emerald-300">
+                {evalRes.repair.rateHpS.toFixed(0)} {t.calc.repair.hpPerSec} • +
+                {formatEhp(evalRes.repair.ehp)} EHP ({evalRes.repair.activeSec.toFixed(1)}s{" "}
+                {t.calc.repair.activeSecSuffix})
+              </span>
+            </div>
+          )}
 
           <div className="space-y-2 rounded-lg border border-slate-800 bg-[#090d14] p-3.5">
             <div className="flex items-center justify-between text-xs">

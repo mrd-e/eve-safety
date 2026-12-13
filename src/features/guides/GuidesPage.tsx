@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AlertCircle, BookOpen, Calculator, ShieldCheck } from "lucide-react";
 import { useAppState } from "../../i18n/context";
@@ -15,6 +16,24 @@ export function GuidesPage({ section }: Props) {
   const entries = getGuidesForSection(section, locale);
   const activeEntry = entries.find((e) => e.slug === slug) ?? entries[0];
 
+  // When the reader switches articles, keep the page where it is if the article's start is
+  // already on screen; otherwise (scrolled past it, or below the list on narrow screens)
+  // show the start of the new article just under the header. On wide screens the reading
+  // list is sticky, so it stays in place while only the article changes.
+  const articleRef = useRef<HTMLElement | null>(null);
+  const shownSlug = useRef<string | undefined>(undefined);
+  const activeSlug = activeEntry?.slug;
+  useEffect(() => {
+    const previous = shownSlug.current;
+    shownSlug.current = activeSlug;
+    const article = articleRef.current;
+    if (previous === undefined || previous === activeSlug || !article) return;
+    const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    const top = article.getBoundingClientRect().top;
+    if (top >= headerBottom && top <= window.innerHeight * 0.6) return;
+    article.scrollIntoView({ behavior: "auto", block: "start" });
+  }, [activeSlug]);
+
   const sectionTitle = t.nav[section];
   const sectionDesc = t.guides.sectionDesc[section];
 
@@ -26,19 +45,10 @@ export function GuidesPage({ section }: Props) {
         <p className="text-sm text-slate-400 mt-1">{sectionDesc}</p>
       </div>
 
-      {/* EULA Policy Banner */}
-      <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-4 flex items-start gap-3">
-        <ShieldCheck className="h-5 w-5 shrink-0 text-cyan-400 mt-0.5" />
-        <div className="text-xs leading-relaxed text-slate-300">
-          <div className="font-semibold text-cyan-200 mb-0.5">{t.guides.eulaBannerTitle}</div>
-          <div>{t.guides.eulaBannerBody}</div>
-        </div>
-      </div>
-
       {/* Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Sidebar article list */}
-        <aside className="lg:col-span-4 space-y-2.5">
+        <aside className="lg:col-span-4 space-y-2.5 lg:sticky lg:top-32 xl:top-20 lg:self-start lg:max-h-[calc(100vh-9rem)] xl:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-1 flex items-center gap-1.5">
             <BookOpen className="h-3.5 w-3.5" />
             {t.guides.readingList}
@@ -67,18 +77,6 @@ export function GuidesPage({ section }: Props) {
                     </span>
                   </div>
                   <p className="text-xs text-slate-400 line-clamp-2">{entry.article.summary}</p>
-                  {entry.article.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mt-2">
-                      {entry.article.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded border border-slate-700/80 bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </button>
               );
             })}
@@ -86,7 +84,10 @@ export function GuidesPage({ section }: Props) {
         </aside>
 
         {/* Active article body */}
-        <article className="lg:col-span-8 rounded-xl border border-slate-800 bg-[#0f1623] p-5 sm:p-7">
+        <article
+          ref={articleRef}
+          className="lg:col-span-8 scroll-mt-32 xl:scroll-mt-20 rounded-xl border border-slate-800 bg-[#0f1623] p-5 sm:p-7"
+        >
           {activeEntry ? (
             <div className="space-y-5">
               {activeEntry.isFallbackLanguage && (
@@ -128,6 +129,15 @@ export function GuidesPage({ section }: Props) {
             </div>
           ) : null}
         </article>
+      </div>
+
+      {/* EULA policy note, kept below the reading area */}
+      <div className="rounded-xl border border-slate-800 bg-[#0f1623]/60 p-3.5 flex items-start gap-2.5">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
+        <div className="text-[11px] leading-relaxed text-slate-500">
+          <div className="font-medium text-slate-400 mb-0.5">{t.guides.eulaBannerTitle}</div>
+          <div>{t.guides.eulaBannerBody}</div>
+        </div>
       </div>
     </div>
   );

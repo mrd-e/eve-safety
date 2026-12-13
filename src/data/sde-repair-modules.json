@@ -1,0 +1,3114 @@
+{
+  "meta": {
+    "source": "sde-base",
+    "sdeBuild": 3820848,
+    "verifiedAt": "2026-12-13",
+    "notes": "Generated from CCP dogma via ESI (Tranquility) on 2026-12-13 for shield boosters, ancillary shield boosters, armor repairers, ancillary armor repairers, shield boost amplifiers, repair rigs and Bastion modules. Mutated (Abyssal) modules carry the stats of the type named by statsFrom. Regenerate with scripts/sync_sde.py at the next SDE sync."
+  },
+  "modules": [
+    {
+      "typeId": 3542,
+      "names": {
+        "en": "CONCORD Capital Shield Booster",
+        "zh": "统合部旗舰级护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 9750.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15900,
+      "names": {
+        "en": "Caldari Navy Large Shield Booster",
+        "zh": "加达里海军大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 252.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15899,
+      "names": {
+        "en": "Caldari Navy Medium Shield Booster",
+        "zh": "加达里海军中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 95.0,
+      "cycleTimeSec": 2.4,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15898,
+      "names": {
+        "en": "Caldari Navy Small Shield Booster",
+        "zh": "加达里海军小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 32.0,
+      "cycleTimeSec": 1.6,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15897,
+      "names": {
+        "en": "Caldari Navy X-Large Shield Booster",
+        "zh": "加达里海军超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 630.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41505,
+      "names": {
+        "en": "Capital C-5L Compact Shield Booster",
+        "zh": "旗舰级C-5L紧凑型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 7920.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41506,
+      "names": {
+        "en": "Capital Clarity Ward Enduring Shield Booster",
+        "zh": "旗舰级清澈防御持久型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 7920.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20703,
+      "names": {
+        "en": "Capital Shield Booster I",
+        "zh": "旗舰级护盾回充增量器 I"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 7200.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41507,
+      "names": {
+        "en": "Capital Shield Booster II",
+        "zh": "旗舰级护盾回充增量器 II"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 8640.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10039,
+      "names": {
+        "en": "Civilian Shield Booster",
+        "zh": "民用护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 7.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 98715,
+      "names": {
+        "en": "Cryonic Large Shield Booster",
+        "zh": "低温大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 262.2,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 98714,
+      "names": {
+        "en": "Cryonic Medium Shield Booster",
+        "zh": "低温中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 98.8,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 98719,
+      "names": {
+        "en": "Cryonic X-Large Shield Booster",
+        "zh": "低温超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 655.5,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41510,
+      "names": {
+        "en": "Domination Capital Shield Booster",
+        "zh": "主天使旗舰级护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 9400.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13948,
+      "names": {
+        "en": "Domination Large Shield Booster",
+        "zh": "主天使大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 221.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13950,
+      "names": {
+        "en": "Domination Medium Shield Booster",
+        "zh": "主天使中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 83.0,
+      "cycleTimeSec": 2.4,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13952,
+      "names": {
+        "en": "Domination Small Shield Booster",
+        "zh": "主天使小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 28.0,
+      "cycleTimeSec": 1.6,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13954,
+      "names": {
+        "en": "Domination X-Large Shield Booster",
+        "zh": "主天使超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 552.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41509,
+      "names": {
+        "en": "Dread Guristas Capital Shield Booster",
+        "zh": "恐惧古斯塔斯旗舰级护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 10000.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13947,
+      "names": {
+        "en": "Dread Guristas Large Shield Booster",
+        "zh": "恐惧古斯塔斯大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 252.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13949,
+      "names": {
+        "en": "Dread Guristas Medium Shield Booster",
+        "zh": "恐惧古斯塔斯中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 95.0,
+      "cycleTimeSec": 2.4,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13951,
+      "names": {
+        "en": "Dread Guristas Small Shield Booster",
+        "zh": "恐惧古斯塔斯小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 32.0,
+      "cycleTimeSec": 1.6,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13953,
+      "names": {
+        "en": "Dread Guristas X-Large Shield Booster",
+        "zh": "恐惧古斯塔斯超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 630.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14703,
+      "names": {
+        "en": "Estamel's Modified Large Shield Booster",
+        "zh": "埃斯塔梅尔氏改良型大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 377.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14707,
+      "names": {
+        "en": "Estamel's Modified X-Large Shield Booster",
+        "zh": "埃斯塔梅尔氏改良型超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 942.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19199,
+      "names": {
+        "en": "Gist A-Type Large Shield Booster",
+        "zh": "吉斯特大型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 270.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19197,
+      "names": {
+        "en": "Gist A-Type X-Large Shield Booster",
+        "zh": "吉斯特超大型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 682.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19194,
+      "names": {
+        "en": "Gist B-Type Large Shield Booster",
+        "zh": "吉斯特大型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 253.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19196,
+      "names": {
+        "en": "Gist B-Type X-Large Shield Booster",
+        "zh": "吉斯特超大型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 634.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19193,
+      "names": {
+        "en": "Gist C-Type Large Shield Booster",
+        "zh": "吉斯特大型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 237.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19195,
+      "names": {
+        "en": "Gist C-Type X-Large Shield Booster",
+        "zh": "吉斯特超大型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 578.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19200,
+      "names": {
+        "en": "Gist X-Type Large Shield Booster",
+        "zh": "吉斯特大型护盾回充增量器 X型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 296.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19198,
+      "names": {
+        "en": "Gist X-Type X-Large Shield Booster",
+        "zh": "吉斯特超大型护盾回充增量器 X型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 739.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19173,
+      "names": {
+        "en": "Gistii A-Type Small Shield Booster",
+        "zh": "吉斯迪伊小型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 57.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19171,
+      "names": {
+        "en": "Gistii B-Type Small Shield Booster",
+        "zh": "吉斯迪伊小型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 48.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19169,
+      "names": {
+        "en": "Gistii C-Type Small Shield Booster",
+        "zh": "吉斯迪伊小型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 39.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19185,
+      "names": {
+        "en": "Gistum A-Type Medium Shield Booster",
+        "zh": "吉斯塔姆中型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 170.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19183,
+      "names": {
+        "en": "Gistum B-Type Medium Shield Booster",
+        "zh": "吉斯塔姆中型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 144.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19181,
+      "names": {
+        "en": "Gistum C-Type Medium Shield Booster",
+        "zh": "吉斯塔姆中型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 116.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14597,
+      "names": {
+        "en": "Hakim's Modified Large Shield Booster",
+        "zh": "哈科姆氏改良型大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 262.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14601,
+      "names": {
+        "en": "Hakim's Modified X-Large Shield Booster",
+        "zh": "哈科姆氏改良型超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 662.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 85001,
+      "names": {
+        "en": "Hanaruwa's Modified Medium Shield Booster",
+        "zh": "阿娜鲁瓦氏改良型中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 260.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14700,
+      "names": {
+        "en": "Kaikka's Modified Large Shield Booster",
+        "zh": "卡尔卡氏改良型大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 305.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14704,
+      "names": {
+        "en": "Kaikka's Modified X-Large Shield Booster",
+        "zh": "卡尔卡氏改良型超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 764.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20621,
+      "names": {
+        "en": "Large 'Outlaw' Shield Booster",
+        "zh": "放逐大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 221.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10880,
+      "names": {
+        "en": "Large C5-L Compact Shield Booster",
+        "zh": "大型C5-L紧凑型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 238.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10876,
+      "names": {
+        "en": "Large Clarity Ward Enduring Shield Booster",
+        "zh": "大型清澈防御持久型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 238.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10838,
+      "names": {
+        "en": "Large Shield Booster I",
+        "zh": "大型护盾回充增量器 I"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 207.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10858,
+      "names": {
+        "en": "Large Shield Booster II",
+        "zh": "大型护盾回充增量器 II"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 276.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20619,
+      "names": {
+        "en": "Medium 'Lone Ranger' Shield Booster",
+        "zh": "远骑兵中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 83.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10872,
+      "names": {
+        "en": "Medium C5-L Compact Shield Booster",
+        "zh": "中型C5-L紧凑型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 90.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10868,
+      "names": {
+        "en": "Medium Clarity Ward Enduring Shield Booster",
+        "zh": "中型清澈防御持久型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 90.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10836,
+      "names": {
+        "en": "Medium Shield Booster I",
+        "zh": "中型护盾回充增量器 I"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 78.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10850,
+      "names": {
+        "en": "Medium Shield Booster II",
+        "zh": "中型护盾回充增量器 II"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 84999,
+      "names": {
+        "en": "Panola's Modified Small Shield Booster",
+        "zh": "帕诺拉氏改良型小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 86.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19205,
+      "names": {
+        "en": "Pith A-Type Large Shield Booster",
+        "zh": "皮特大型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 343.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19206,
+      "names": {
+        "en": "Pith A-Type X-Large Shield Booster",
+        "zh": "皮特超大型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 858.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19203,
+      "names": {
+        "en": "Pith B-Type Large Shield Booster",
+        "zh": "皮特大型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 317.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19204,
+      "names": {
+        "en": "Pith B-Type X-Large Shield Booster",
+        "zh": "皮特超大型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 792.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19201,
+      "names": {
+        "en": "Pith C-Type Large Shield Booster",
+        "zh": "皮特大型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 290.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19202,
+      "names": {
+        "en": "Pith C-Type X-Large Shield Booster",
+        "zh": "皮特超大型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 726.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19207,
+      "names": {
+        "en": "Pith X-Type Large Shield Booster",
+        "zh": "皮特大型护盾回充增量器 X型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 370.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19208,
+      "names": {
+        "en": "Pith X-Type X-Large Shield Booster",
+        "zh": "皮特超大型护盾回充增量器 X型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 924.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19179,
+      "names": {
+        "en": "Pithi A-Type Small Shield Booster",
+        "zh": "皮希伊小型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 76.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19177,
+      "names": {
+        "en": "Pithi B-Type Small Shield Booster",
+        "zh": "皮希伊小型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 65.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19175,
+      "names": {
+        "en": "Pithi C-Type Small Shield Booster",
+        "zh": "皮希伊小型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 55.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19191,
+      "names": {
+        "en": "Pithum A-Type Medium Shield Booster",
+        "zh": "皮特姆中型护盾回充增量器 A型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 228.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19189,
+      "names": {
+        "en": "Pithum B-Type Medium Shield Booster",
+        "zh": "皮特姆中型护盾回充增量器 B型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 194.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19187,
+      "names": {
+        "en": "Pithum C-Type Medium Shield Booster",
+        "zh": "皮特姆中型护盾回充增量器 C型"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 163.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 84998,
+      "names": {
+        "en": "Ramaku's Modified Small Shield Booster",
+        "zh": "拉玛库氏改良型小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 66.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15904,
+      "names": {
+        "en": "Republic Fleet Large Shield Booster",
+        "zh": "共和舰队大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 221.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15903,
+      "names": {
+        "en": "Republic Fleet Medium Shield Booster",
+        "zh": "共和舰队中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 83.0,
+      "cycleTimeSec": 2.4,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15902,
+      "names": {
+        "en": "Republic Fleet Small Shield Booster",
+        "zh": "共和舰队小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 28.0,
+      "cycleTimeSec": 1.6,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15901,
+      "names": {
+        "en": "Republic Fleet X-Large Shield Booster",
+        "zh": "共和舰队超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 552.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 85000,
+      "names": {
+        "en": "Sila's Modified Medium Shield Booster",
+        "zh": "斯拉氏改良型中型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 197.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20617,
+      "names": {
+        "en": "Small 'Settler' Shield Booster",
+        "zh": "殖民者小型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 28.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 6437,
+      "names": {
+        "en": "Small C5-L Compact Shield Booster",
+        "zh": "小型C-5L紧凑型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 30.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 6441,
+      "names": {
+        "en": "Small Clarity Ward Enduring Shield Booster",
+        "zh": "小型清澈防御持久型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 30.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 399,
+      "names": {
+        "en": "Small Shield Booster I",
+        "zh": "小型护盾回充增量器 I"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 26.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 400,
+      "names": {
+        "en": "Small Shield Booster II",
+        "zh": "小型护盾回充增量器 II"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 35.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14701,
+      "names": {
+        "en": "Thon's Modified Large Shield Booster",
+        "zh": "托恩氏改良型大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 332.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14705,
+      "names": {
+        "en": "Thon's Modified X-Large Shield Booster",
+        "zh": "托恩氏改良型超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 830.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14599,
+      "names": {
+        "en": "Tobias' Modified Large Shield Booster",
+        "zh": "托比雅斯氏改良型大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 303.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14603,
+      "names": {
+        "en": "Tobias' Modified X-Large Shield Booster",
+        "zh": "托比雅斯氏改良型超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 753.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41508,
+      "names": {
+        "en": "True Sansha Capital Shield Booster",
+        "zh": "萨沙爱国者旗舰级护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 9400.0,
+      "cycleTimeSec": 10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14702,
+      "names": {
+        "en": "Vepas' Modified Large Shield Booster",
+        "zh": "威帕斯氏改良型大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 358.0,
+      "cycleTimeSec": 3.2,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14706,
+      "names": {
+        "en": "Vepas' Modified X-Large Shield Booster",
+        "zh": "威帕斯氏改良型超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 896.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20623,
+      "names": {
+        "en": "X-Large 'Locomotive' Shield Booster",
+        "zh": "机车头超大型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 552.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10888,
+      "names": {
+        "en": "X-Large C5-L Compact Shield Booster",
+        "zh": "超大型C5-L紧凑型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 596.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10884,
+      "names": {
+        "en": "X-Large Clarity Ward Enduring Shield Booster",
+        "zh": "超大型清澈防御持久型护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 596.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10840,
+      "names": {
+        "en": "X-Large Shield Booster I",
+        "zh": "超大型护盾回充增量器 I"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 518.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 10842,
+      "names": {
+        "en": "X-Large Shield Booster II",
+        "zh": "超大型护盾回充增量器 II"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 690.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 23795,
+      "names": {
+        "en": "'Gorget' Small Armor Repairer I",
+        "zh": "甲胄小型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 92.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 23797,
+      "names": {
+        "en": "'Greaves' Medium Armor Repairer I",
+        "zh": "油渣中型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 368.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 22887,
+      "names": {
+        "en": "'Harmony' Small Armor Repairer I",
+        "zh": "协合小型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 6.75,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 23799,
+      "names": {
+        "en": "'Hauberk' Large Armor Repairer I",
+        "zh": "鲮铠大型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 920.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 22889,
+      "names": {
+        "en": "'Meditation' Medium Armor Repairer I",
+        "zh": "冥思中型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 414.0,
+      "cycleTimeSec": 13.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 22891,
+      "names": {
+        "en": "'Protest' Large Armor Repairer I",
+        "zh": "抗击大型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1035.0,
+      "cycleTimeSec": 16.875,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14853,
+      "names": {
+        "en": "Ahremen's Modified Large Armor Repairer",
+        "zh": "阿勒门氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1401.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15743,
+      "names": {
+        "en": "Ammatar Navy Large Armor Repairer",
+        "zh": "艾玛达海军大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1035.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15742,
+      "names": {
+        "en": "Ammatar Navy Medium Armor Repairer",
+        "zh": "艾玛达海军中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 414.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15741,
+      "names": {
+        "en": "Ammatar Navy Small Armor Repairer",
+        "zh": "艾玛达海军小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 84970,
+      "names": {
+        "en": "Asine's Modified Small Armor Repairer",
+        "zh": "阿希呢氏改良型小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 130.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14848,
+      "names": {
+        "en": "Brokara's Modified Large Armor Repairer",
+        "zh": "博卡拉氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1194.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15160,
+      "names": {
+        "en": "Brynn's Modified Large Armor Repairer",
+        "zh": "布瑞恩氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1060.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 3534,
+      "names": {
+        "en": "CONCORD Capital Armor Repairer",
+        "zh": "统合部旗舰级装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 13000.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41499,
+      "names": {
+        "en": "Capital ACM Compact Armor Repairer",
+        "zh": "旗舰级ACM紧凑型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 10560.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20701,
+      "names": {
+        "en": "Capital Armor Repairer I",
+        "zh": "旗舰级装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 9600.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41500,
+      "names": {
+        "en": "Capital Armor Repairer II",
+        "zh": "旗舰级装甲维修器 II"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 11520.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41498,
+      "names": {
+        "en": "Capital I-a Enduring Armor Repairer",
+        "zh": "旗舰级I-a持久型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 10560.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19009,
+      "names": {
+        "en": "Centii A-Type Small Armor Repairer",
+        "zh": "森提伊小型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 135.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19007,
+      "names": {
+        "en": "Centii B-Type Small Armor Repairer",
+        "zh": "森提伊小型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 124.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19005,
+      "names": {
+        "en": "Centii C-Type Small Armor Repairer",
+        "zh": "森提伊小型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 114.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19027,
+      "names": {
+        "en": "Centum A-Type Medium Armor Repairer",
+        "zh": "森塔姆中型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 538.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19025,
+      "names": {
+        "en": "Centum B-Type Medium Armor Repairer",
+        "zh": "森塔姆中型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 497.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19023,
+      "names": {
+        "en": "Centum C-Type Medium Armor Repairer",
+        "zh": "森塔姆中型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 455.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19044,
+      "names": {
+        "en": "Centus A-Type Large Armor Repairer",
+        "zh": "森屠斯大型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1346.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19042,
+      "names": {
+        "en": "Centus B-Type Large Armor Repairer",
+        "zh": "森屠斯大型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1242.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19040,
+      "names": {
+        "en": "Centus C-Type Large Armor Repairer",
+        "zh": "森屠斯大型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1139.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19046,
+      "names": {
+        "en": "Centus X-Type Large Armor Repairer",
+        "zh": "森屠斯大型装甲维修器 X型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1449.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14854,
+      "names": {
+        "en": "Chelm's Modified Large Armor Repairer",
+        "zh": "切尔姆氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1475.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 21853,
+      "names": {
+        "en": "Civilian Armor Repairer",
+        "zh": "民用装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 15.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19037,
+      "names": {
+        "en": "Core A-Type Large Armor Repairer",
+        "zh": "科尔大型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1196.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19036,
+      "names": {
+        "en": "Core B-Type Large Armor Repairer",
+        "zh": "科尔大型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1104.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19035,
+      "names": {
+        "en": "Core C-Type Large Armor Repairer",
+        "zh": "科尔大型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1012.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19038,
+      "names": {
+        "en": "Core X-Type Large Armor Repairer",
+        "zh": "科尔大型装甲维修器 X型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1288.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19015,
+      "names": {
+        "en": "Coreli A-Type Small Armor Repairer",
+        "zh": "克尔利伊小型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 120.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19013,
+      "names": {
+        "en": "Coreli B-Type Small Armor Repairer",
+        "zh": "克尔利伊小型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 110.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19011,
+      "names": {
+        "en": "Coreli C-Type Small Armor Repairer",
+        "zh": "克尔利伊小型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 101.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19033,
+      "names": {
+        "en": "Corelum A-Type Medium Armor Repairer",
+        "zh": "克尔鲁姆中型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 478.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19031,
+      "names": {
+        "en": "Corelum B-Type Medium Armor Repairer",
+        "zh": "克尔鲁姆中型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 442.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19029,
+      "names": {
+        "en": "Corelum C-Type Medium Armor Repairer",
+        "zh": "克尔鲁姆中型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 405.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15163,
+      "names": {
+        "en": "Cormack's Modified Large Armor Repairer",
+        "zh": "科尔马克氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1311.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19003,
+      "names": {
+        "en": "Corpii A-Type Small Armor Repairer",
+        "zh": "科必伊小型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 135.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19001,
+      "names": {
+        "en": "Corpii B-Type Small Armor Repairer",
+        "zh": "科必伊小型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 124.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 18999,
+      "names": {
+        "en": "Corpii C-Type Small Armor Repairer",
+        "zh": "科必伊小型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 114.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19021,
+      "names": {
+        "en": "Corpum A-Type Medium Armor Repairer",
+        "zh": "科波姆中型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 538.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19019,
+      "names": {
+        "en": "Corpum B-Type Medium Armor Repairer",
+        "zh": "科波姆中型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 497.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19017,
+      "names": {
+        "en": "Corpum C-Type Medium Armor Repairer",
+        "zh": "科波姆中型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 455.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19043,
+      "names": {
+        "en": "Corpus A-Type Large Armor Repairer",
+        "zh": "科波斯大型装甲维修器 A型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1346.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19041,
+      "names": {
+        "en": "Corpus B-Type Large Armor Repairer",
+        "zh": "科波斯大型装甲维修器 B型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1242.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19039,
+      "names": {
+        "en": "Corpus C-Type Large Armor Repairer",
+        "zh": "科波斯大型装甲维修器 C型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1139.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19045,
+      "names": {
+        "en": "Corpus X-Type Large Armor Repairer",
+        "zh": "科波斯大型装甲维修器 X型"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1449.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 98718,
+      "names": {
+        "en": "Cryonic Large Armor Repairer",
+        "zh": "低温大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 874.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 98713,
+      "names": {
+        "en": "Cryonic Medium Armor Repairer",
+        "zh": "低温中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 349.6,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41501,
+      "names": {
+        "en": "Dark Blood Capital Armor Repairer",
+        "zh": "黑暗血袭者旗舰级装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 13440.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13957,
+      "names": {
+        "en": "Dark Blood Large Armor Repairer",
+        "zh": "黑暗血袭者大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1035.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13960,
+      "names": {
+        "en": "Dark Blood Medium Armor Repairer",
+        "zh": "黑暗血袭者中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 414.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13964,
+      "names": {
+        "en": "Dark Blood Small Armor Repairer",
+        "zh": "黑暗血袭者小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13955,
+      "names": {
+        "en": "Domination Large Armor Repairer",
+        "zh": "主天使大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 828.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13958,
+      "names": {
+        "en": "Domination Medium Armor Repairer",
+        "zh": "主天使中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 331.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13962,
+      "names": {
+        "en": "Domination Small Armor Repairer",
+        "zh": "主天使小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 83.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14855,
+      "names": {
+        "en": "Draclira's Modified Large Armor Repairer",
+        "zh": "德拉克里雅氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1475.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15746,
+      "names": {
+        "en": "Federation Navy Large Armor Repairer",
+        "zh": "联邦海军大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 920.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15745,
+      "names": {
+        "en": "Federation Navy Medium Armor Repairer",
+        "zh": "联邦海军中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 368.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15744,
+      "names": {
+        "en": "Federation Navy Small Armor Repairer",
+        "zh": "联邦海军小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 92.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 84972,
+      "names": {
+        "en": "Gara's Modified Medium Armor Repairer",
+        "zh": "贾拉氏改良型中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 515.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14554,
+      "names": {
+        "en": "Gotan's Modified Large Armor Repairer",
+        "zh": "戈丹氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1076.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 17546,
+      "names": {
+        "en": "Imperial Navy Large Armor Repairer",
+        "zh": "帝国海军大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1035.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 17547,
+      "names": {
+        "en": "Imperial Navy Medium Armor Repairer",
+        "zh": "帝国海军中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 414.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 17548,
+      "names": {
+        "en": "Imperial Navy Small Armor Repairer",
+        "zh": "帝国海军小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 28544,
+      "names": {
+        "en": "Khanid Navy Large Armor Repairer",
+        "zh": "卡尼迪海军大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1035.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 28549,
+      "names": {
+        "en": "Khanid Navy Medium Armor Repairer",
+        "zh": "卡尼迪海军中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 414.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 28556,
+      "names": {
+        "en": "Khanid Navy Small Armor Repairer",
+        "zh": "卡尼迪海军小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4613,
+      "names": {
+        "en": "Large ACM Compact Armor Repairer",
+        "zh": "大型ACM紧凑型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 794.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 3538,
+      "names": {
+        "en": "Large Armor Repairer I",
+        "zh": "大型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 690.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 3540,
+      "names": {
+        "en": "Large Armor Repairer II",
+        "zh": "大型装甲维修器 II"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 920.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4609,
+      "names": {
+        "en": "Large I-a Enduring Armor Repairer",
+        "zh": "大型I-a持久型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 794.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 84971,
+      "names": {
+        "en": "Makra's Modified Small Armor Repairer",
+        "zh": "马卡拉氏改良型小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 145.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4573,
+      "names": {
+        "en": "Medium ACM Compact Armor Repairer",
+        "zh": "中型ACM紧凑型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 317.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 3528,
+      "names": {
+        "en": "Medium Armor Repairer I",
+        "zh": "中型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 276.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 3530,
+      "names": {
+        "en": "Medium Armor Repairer II",
+        "zh": "中型装甲维修器 II"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 368.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4569,
+      "names": {
+        "en": "Medium I-a Enduring Armor Repairer",
+        "zh": "中型I-a持久型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 317.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14552,
+      "names": {
+        "en": "Mizuro's Modified Large Armor Repairer",
+        "zh": "米兹罗氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 911.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14851,
+      "names": {
+        "en": "Raysere's Modified Large Armor Repairer",
+        "zh": "莱塞勒氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1297.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 17492,
+      "names": {
+        "en": "Republic Fleet Large Armor Repairer",
+        "zh": "共和舰队大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 828.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 17493,
+      "names": {
+        "en": "Republic Fleet Medium Armor Repairer",
+        "zh": "共和舰队中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 331.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 17494,
+      "names": {
+        "en": "Republic Fleet Small Armor Repairer",
+        "zh": "共和舰队小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 83.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 84973,
+      "names": {
+        "en": "Ryhad's Modified Medium Armor Repairer",
+        "zh": "莉哈德氏改良型中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 580.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14850,
+      "names": {
+        "en": "Selynne's Modified Large Armor Repairer",
+        "zh": "瑟莱尼氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1297.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15162,
+      "names": {
+        "en": "Setele's Modified Large Armor Repairer",
+        "zh": "塞特勒氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1244.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41502,
+      "names": {
+        "en": "Shadow Serpentis Capital Armor Repairer",
+        "zh": "暗影天蛇旗舰级装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 12500.0,
+      "cycleTimeSec": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14067,
+      "names": {
+        "en": "Shadow Serpentis Large Armor Repairer",
+        "zh": "暗影天蛇大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 920.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14068,
+      "names": {
+        "en": "Shadow Serpentis Medium Armor Repairer",
+        "zh": "暗影天蛇中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 368.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14069,
+      "names": {
+        "en": "Shadow Serpentis Small Armor Repairer",
+        "zh": "暗影天蛇小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 92.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4533,
+      "names": {
+        "en": "Small ACM Compact Armor Repairer",
+        "zh": "小型ACM紧凑型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 79.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 523,
+      "names": {
+        "en": "Small Armor Repairer I",
+        "zh": "小型装甲维修器 I"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 69.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 1183,
+      "names": {
+        "en": "Small Armor Repairer II",
+        "zh": "小型装甲维修器 II"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 92.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4529,
+      "names": {
+        "en": "Small I-a Enduring Armor Repairer",
+        "zh": "小型I-a持久型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 79.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14849,
+      "names": {
+        "en": "Tairei's Modified Large Armor Repairer",
+        "zh": "泰瑞氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1194.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13956,
+      "names": {
+        "en": "True Sansha Large Armor Repairer",
+        "zh": "萨沙爱国者大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1035.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13959,
+      "names": {
+        "en": "True Sansha Medium Armor Repairer",
+        "zh": "萨沙爱国者中型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 414.0,
+      "cycleTimeSec": 12.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 13963,
+      "names": {
+        "en": "True Sansha Small Armor Repairer",
+        "zh": "萨沙爱国者小型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 6.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15161,
+      "names": {
+        "en": "Tuvan's Modified Large Armor Repairer",
+        "zh": "图万氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1152.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14852,
+      "names": {
+        "en": "Vizan's Modified Large Armor Repairer",
+        "zh": "威赞氏改良型大型装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 1401.0,
+      "cycleTimeSec": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 20613,
+      "names": {
+        "en": "'Glycerine' Shield Boost Amplifier",
+        "zh": "甘油护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 32.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 97975,
+      "names": {
+        "en": "'Vigilant' Vital Shield Boost Amplifier",
+        "zh": "“警戒”活力护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 24.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15905,
+      "names": {
+        "en": "Caldari Navy Shield Boost Amplifier",
+        "zh": "加达里海军护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 37.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 16535,
+      "names": {
+        "en": "Copasetic Compact Shield Boost Amplifier",
+        "zh": "优秀紧凑型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 32.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14045,
+      "names": {
+        "en": "Domination Shield Boost Amplifier",
+        "zh": "主天使护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 36.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14047,
+      "names": {
+        "en": "Dread Guristas Shield Boost Amplifier",
+        "zh": "恐惧古斯塔斯护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 37.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14714,
+      "names": {
+        "en": "Estamel's Modified Shield Boost Amplifier",
+        "zh": "埃斯塔梅尔氏改良型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 45.75,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19293,
+      "names": {
+        "en": "Gist A-Type Shield Boost Amplifier",
+        "zh": "吉斯特护盾回充增量增效器 A型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 41.25,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19299,
+      "names": {
+        "en": "Gist B-Type Shield Boost Amplifier",
+        "zh": "吉斯特护盾回充增量增效器 B型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 39.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19297,
+      "names": {
+        "en": "Gist C-Type Shield Boost Amplifier",
+        "zh": "吉斯特护盾回充增量增效器 C型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 37.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19301,
+      "names": {
+        "en": "Gist X-Type Shield Boost Amplifier",
+        "zh": "吉斯特护盾回充增量增效器 X型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 43.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14636,
+      "names": {
+        "en": "Hakim's Modified Shield Boost Amplifier",
+        "zh": "哈科姆氏改良型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 40.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14708,
+      "names": {
+        "en": "Kaikka's Modified Shield Boost Amplifier",
+        "zh": "卡尔卡氏改良型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 40.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19311,
+      "names": {
+        "en": "Pith A-Type Shield Boost Amplifier",
+        "zh": "皮特护盾回充增量增效器 A型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 43.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19303,
+      "names": {
+        "en": "Pith B-Type Shield Boost Amplifier",
+        "zh": "皮特护盾回充增量增效器 B型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 41.25,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19289,
+      "names": {
+        "en": "Pith C-Type Shield Boost Amplifier",
+        "zh": "皮特护盾回充增量增效器 C型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 39.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 19295,
+      "names": {
+        "en": "Pith X-Type Shield Boost Amplifier",
+        "zh": "皮特护盾回充增量增效器 X型"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 44.75,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 15907,
+      "names": {
+        "en": "Republic Fleet Shield Boost Amplifier",
+        "zh": "共和舰队护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 36.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 11561,
+      "names": {
+        "en": "Shield Boost Amplifier I",
+        "zh": "护盾回充增量增效器 I"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 24443,
+      "names": {
+        "en": "Shield Boost Amplifier II",
+        "zh": "护盾回充增量增效器 II"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 36.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 16533,
+      "names": {
+        "en": "Stalwart Restrained Shield Boost Amplifier",
+        "zh": "刚毅抑制性护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 32.5,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14710,
+      "names": {
+        "en": "Thon's Modified Shield Boost Amplifier",
+        "zh": "托恩氏改良型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 42.25,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14638,
+      "names": {
+        "en": "Tobias' Modified Shield Boost Amplifier",
+        "zh": "托比雅斯氏改良型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 44.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 14712,
+      "names": {
+        "en": "Vepas' Modified Shield Boost Amplifier",
+        "zh": "威帕斯氏改良型护盾回充增量增效器"
+      },
+      "kind": "shield-boost-amplifier",
+      "shieldBoostAmountPct": 44.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 33400,
+      "names": {
+        "en": "Bastion Module I",
+        "zh": "堡垒装备 I"
+      },
+      "kind": "bastion",
+      "shieldBoostAmountPct": 60.0,
+      "armorRepairAmountPct": 60.0,
+      "shieldBoostDurationPct": -20.0,
+      "armorRepairDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 94010,
+      "names": {
+        "en": "Caldari Navy Bastion Module",
+        "zh": "加达里海军堡垒装备"
+      },
+      "kind": "bastion",
+      "shieldBoostAmountPct": 70.0,
+      "armorRepairAmountPct": 60.0,
+      "shieldBoostDurationPct": -25.0,
+      "armorRepairDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 94009,
+      "names": {
+        "en": "Federation Navy Bastion Module",
+        "zh": "联邦海军堡垒装备"
+      },
+      "kind": "bastion",
+      "shieldBoostAmountPct": 55.0,
+      "armorRepairAmountPct": 55.0,
+      "shieldBoostDurationPct": -15.0,
+      "armorRepairDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 93999,
+      "names": {
+        "en": "Imperial Navy Bastion Module",
+        "zh": "帝国海军堡垒装备"
+      },
+      "kind": "bastion",
+      "shieldBoostAmountPct": 60.0,
+      "armorRepairAmountPct": 75.0,
+      "shieldBoostDurationPct": -20.0,
+      "armorRepairDurationPct": -30.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 94008,
+      "names": {
+        "en": "Republic Fleet Bastion Module",
+        "zh": "共和舰队堡垒装备"
+      },
+      "kind": "bastion",
+      "shieldBoostAmountPct": 50.0,
+      "armorRepairAmountPct": 50.0,
+      "shieldBoostDurationPct": -10.0,
+      "armorRepairDurationPct": -10.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 27064,
+      "names": {
+        "en": "Capital Auxiliary Nano Pump I",
+        "zh": "旗舰级辅助纳米聚合器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31049,
+      "names": {
+        "en": "Capital Auxiliary Nano Pump II",
+        "zh": "旗舰级辅助纳米聚合器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31067,
+      "names": {
+        "en": "Capital Nanobot Accelerator I",
+        "zh": "旗舰级纳米机器人加速器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 27066,
+      "names": {
+        "en": "Capital Nanobot Accelerator II",
+        "zh": "旗舰级纳米机器人加速器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 25896,
+      "names": {
+        "en": "Large Auxiliary Nano Pump I",
+        "zh": "大型辅助纳米聚合器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 26294,
+      "names": {
+        "en": "Large Auxiliary Nano Pump II",
+        "zh": "大型辅助纳米聚合器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 25898,
+      "names": {
+        "en": "Large Nanobot Accelerator I",
+        "zh": "大型纳米机器人加速器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 26296,
+      "names": {
+        "en": "Large Nanobot Accelerator II",
+        "zh": "大型纳米机器人加速器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31047,
+      "names": {
+        "en": "Medium Auxiliary Nano Pump I",
+        "zh": "中型辅助纳米聚合器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31053,
+      "names": {
+        "en": "Medium Auxiliary Nano Pump II",
+        "zh": "中型辅助纳米聚合器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31065,
+      "names": {
+        "en": "Medium Nanobot Accelerator I",
+        "zh": "中型纳米机器人加速器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31071,
+      "names": {
+        "en": "Medium Nanobot Accelerator II",
+        "zh": "中型纳米机器人加速器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31045,
+      "names": {
+        "en": "Small Auxiliary Nano Pump I",
+        "zh": "小型辅助纳米聚合器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31051,
+      "names": {
+        "en": "Small Auxiliary Nano Pump II",
+        "zh": "小型辅助纳米聚合器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairAmountPct": 20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31063,
+      "names": {
+        "en": "Small Nanobot Accelerator I",
+        "zh": "小型纳米机器人加速器 I"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31069,
+      "names": {
+        "en": "Small Nanobot Accelerator II",
+        "zh": "小型纳米机器人加速器 II"
+      },
+      "kind": "repair-rig",
+      "armorRepairDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31820,
+      "names": {
+        "en": "Capital Core Defense Operational Solidifier I",
+        "zh": "旗舰级核心防御操控稳定装置 I"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31826,
+      "names": {
+        "en": "Capital Core Defense Operational Solidifier II",
+        "zh": "旗舰级核心防御操控稳定装置 II"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 26086,
+      "names": {
+        "en": "Large Core Defense Operational Solidifier I",
+        "zh": "大型核心防御操控稳定装置 I"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 26452,
+      "names": {
+        "en": "Large Core Defense Operational Solidifier II",
+        "zh": "大型核心防御操控稳定装置 II"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31818,
+      "names": {
+        "en": "Medium Core Defense Operational Solidifier I",
+        "zh": "中型核心防御操控稳定装置 I"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31824,
+      "names": {
+        "en": "Medium Core Defense Operational Solidifier II",
+        "zh": "中型核心防御操控稳定装置 II"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31816,
+      "names": {
+        "en": "Small Core Defense Operational Solidifier I",
+        "zh": "小型核心防御操控稳定装置 I"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -15.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 31822,
+      "names": {
+        "en": "Small Core Defense Operational Solidifier II",
+        "zh": "小型核心防御操控稳定装置 II"
+      },
+      "kind": "repair-rig",
+      "shieldBoostDurationPct": -20.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41504,
+      "names": {
+        "en": "Capital Ancillary Shield Booster",
+        "zh": "旗舰级辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 6800.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 4391,
+      "names": {
+        "en": "Large Ancillary Shield Booster",
+        "zh": "大型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 390.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 32772,
+      "names": {
+        "en": "Medium Ancillary Shield Booster",
+        "zh": "中型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 146.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 32774,
+      "names": {
+        "en": "Small Ancillary Shield Booster",
+        "zh": "小型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 52.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 32780,
+      "names": {
+        "en": "X-Large Ancillary Shield Booster",
+        "zh": "超大型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 980.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88713,
+      "names": {
+        "en": "Xarasier Capital Ancillary Shield Booster",
+        "zh": "扎拉希旗舰级辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 8160.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88715,
+      "names": {
+        "en": "Xarasier Large Ancillary Shield Booster",
+        "zh": "扎拉希大型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 468.0,
+      "cycleTimeSec": 4.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88716,
+      "names": {
+        "en": "Xarasier Medium Ancillary Shield Booster",
+        "zh": "扎拉希中型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 175.0,
+      "cycleTimeSec": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88717,
+      "names": {
+        "en": "Xarasier Small Ancillary Shield Booster",
+        "zh": "扎拉希小型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 62.0,
+      "cycleTimeSec": 2.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88714,
+      "names": {
+        "en": "Xarasier X-Large Ancillary Shield Booster",
+        "zh": "扎拉希超大型辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 1176.0,
+      "cycleTimeSec": 5.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 41503,
+      "names": {
+        "en": "Capital Ancillary Armor Repairer",
+        "zh": "旗舰级辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 4800.0,
+      "cycleTimeSec": 20.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 33103,
+      "names": {
+        "en": "Large Ancillary Armor Repairer",
+        "zh": "大型辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 518.0,
+      "cycleTimeSec": 15.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 33101,
+      "names": {
+        "en": "Medium Ancillary Armor Repairer",
+        "zh": "中型辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 207.0,
+      "cycleTimeSec": 12.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 33076,
+      "names": {
+        "en": "Small Ancillary Armor Repairer",
+        "zh": "小型辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 52.0,
+      "cycleTimeSec": 6.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88718,
+      "names": {
+        "en": "Xarasier Capital Ancillary Armor Repairer",
+        "zh": "扎拉希旗舰级辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 5760.0,
+      "cycleTimeSec": 20.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88719,
+      "names": {
+        "en": "Xarasier Large Ancillary Armor Repairer",
+        "zh": "扎拉希大型辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 621.0,
+      "cycleTimeSec": 15.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88720,
+      "names": {
+        "en": "Xarasier Medium Ancillary Armor Repairer",
+        "zh": "扎拉希中型辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 248.0,
+      "cycleTimeSec": 12.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 88721,
+      "names": {
+        "en": "Xarasier Small Ancillary Armor Repairer",
+        "zh": "扎拉希小型辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 62.0,
+      "cycleTimeSec": 6.0,
+      "chargedMultiplier": 3.0,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 56309,
+      "names": {
+        "en": "Capital Abyssal Shield Booster",
+        "zh": "旗舰级深渊护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 8640.0,
+      "cycleTimeSec": 10.0,
+      "statsFrom": 41507,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47789,
+      "names": {
+        "en": "Large Abyssal Shield Booster",
+        "zh": "大型深渊护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 276.0,
+      "cycleTimeSec": 4.0,
+      "statsFrom": 10858,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47785,
+      "names": {
+        "en": "Medium Abyssal Shield Booster",
+        "zh": "中型深渊护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 104.0,
+      "cycleTimeSec": 3.0,
+      "statsFrom": 10850,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47781,
+      "names": {
+        "en": "Small Abyssal Shield Booster",
+        "zh": "小型深渊护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 35.0,
+      "cycleTimeSec": 2.0,
+      "statsFrom": 400,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47793,
+      "names": {
+        "en": "X-Large Abyssal Shield Booster",
+        "zh": "超大型深渊护盾回充增量器"
+      },
+      "kind": "shield-booster",
+      "hpPerCycle": 690.0,
+      "cycleTimeSec": 5.0,
+      "statsFrom": 10842,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 56307,
+      "names": {
+        "en": "Capital Abyssal Armor Repairer",
+        "zh": "旗舰级深渊装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 11520.0,
+      "cycleTimeSec": 30.0,
+      "statsFrom": 41500,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47777,
+      "names": {
+        "en": "Large Abyssal Armor Repairer",
+        "zh": "大型深渊装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 920.0,
+      "cycleTimeSec": 15.0,
+      "statsFrom": 3540,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47773,
+      "names": {
+        "en": "Medium Abyssal Armor Repairer",
+        "zh": "中型深渊装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 368.0,
+      "cycleTimeSec": 12.0,
+      "statsFrom": 3530,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47769,
+      "names": {
+        "en": "Small Abyssal Armor Repairer",
+        "zh": "小型深渊装甲维修器"
+      },
+      "kind": "armor-repairer",
+      "hpPerCycle": 92.0,
+      "cycleTimeSec": 6.0,
+      "statsFrom": 1183,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 56310,
+      "names": {
+        "en": "Capital Abyssal Ancillary Shield Booster",
+        "zh": "旗舰级深渊辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 6800.0,
+      "cycleTimeSec": 5.0,
+      "statsFrom": 41504,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47838,
+      "names": {
+        "en": "Large Abyssal Ancillary Shield Booster",
+        "zh": "大型深渊辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 390.0,
+      "cycleTimeSec": 4.0,
+      "statsFrom": 4391,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47836,
+      "names": {
+        "en": "Medium Abyssal Ancillary Shield Booster",
+        "zh": "中型深渊辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 146.0,
+      "cycleTimeSec": 3.0,
+      "statsFrom": 32772,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47840,
+      "names": {
+        "en": "X-Large Abyssal Ancillary Shield Booster",
+        "zh": "超大型深渊辅助护盾回充增量器"
+      },
+      "kind": "ancillary-shield-booster",
+      "hpPerCycle": 980.0,
+      "cycleTimeSec": 5.0,
+      "statsFrom": 32780,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 56308,
+      "names": {
+        "en": "Capital Abyssal Ancillary Armor Repairer",
+        "zh": "旗舰级深渊辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 4800.0,
+      "cycleTimeSec": 20.0,
+      "chargedMultiplier": 3.0,
+      "statsFrom": 41503,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47846,
+      "names": {
+        "en": "Large Abyssal Ancillary Armor Repairer",
+        "zh": "大型深渊辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 518.0,
+      "cycleTimeSec": 15.0,
+      "chargedMultiplier": 3.0,
+      "statsFrom": 33103,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47844,
+      "names": {
+        "en": "Medium Abyssal Ancillary Armor Repairer",
+        "zh": "中型深渊辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 207.0,
+      "cycleTimeSec": 12.0,
+      "chargedMultiplier": 3.0,
+      "statsFrom": 33101,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 47842,
+      "names": {
+        "en": "Small Abyssal Ancillary Armor Repairer",
+        "zh": "小型深渊辅助装甲维修器"
+      },
+      "kind": "ancillary-armor-repairer",
+      "hpPerCycle": 52.0,
+      "cycleTimeSec": 6.0,
+      "chargedMultiplier": 3.0,
+      "statsFrom": 33076,
+      "sdeVerified": false
+    }
+  ]
+}

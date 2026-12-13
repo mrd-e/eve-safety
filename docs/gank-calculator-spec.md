@@ -47,9 +47,9 @@ And the **total profile-specific EHP** is:
 
 $$\text{EHP}_{\text{total}}(\mathbf{p}) = \text{EHP}_{\text{shield}}(\mathbf{p}) + \text{EHP}_{\text{armor}}(\mathbf{p}) + \text{EHP}_{\text{hull}}(\mathbf{p})$$
 
-### 2.2 Reference Worked Example: Coated Ark
+### 2.2 Reference Worked Example: Synthetic Coated Ark
 
-Using a typical Armor-Coated Ark (`方舟级`):
+Benchmark 1 uses the following synthetic profile for regression tests. Ark Max armor rounds to 159,011 HP from 55,200 base × 1.25 (Hull Upgrades V) × 1.5 (Jump Freighters V) × the full HG Amulet multiplier. Coatings change resistances only.
 - **Shield:** $H_S = 15,000$, base Ark shield resistances `(0.0%, 20.0%, 47.5%, 62.5%)`
 - **Armor:** $H_A = 201,000$, fitted resistances `(80.6%, 74.8%, 74.6%, 76.8%)`
 - **Hull:** $H_H = 225,000$, uniform resistances `(33.0%, 33.0%, 33.0%, 33.0%)`
@@ -59,10 +59,10 @@ Using a typical Armor-Coated Ark (`方舟级`):
 | **Catalyst / Talos (Void)** | 0 / 50 / 50 / 0 | 22,642 | 794,466 | 335,821 | **1,152,929** | 1.00× (Best) |
 | **Catalyst / Talos (Antimatter)** | 0 / 41.7 / 58.3 / 0 | 23,453 | 793,943 | 335,821 | **1,153,217** | 1.00× |
 | **Hound (Nova Torpedo)** | 0 / 0 / 0 / 100 | 40,000 | 866,379 | 335,821 | **1,242,200** | 1.08× |
-| **Coercer (Conflagration)** | 50 / 50 / 0 / 0 | 16,667 | 901,345 | 335,821 | **1,253,833** | 1.09× |
+| **Coercer / Oracle (Conflagration)** | 50 / 50 / 0 / 0 | 16,667 | 901,345 | 335,821 | **1,253,833** | 1.09× |
 | **Purifier (Mjolnir Torpedo)** | 100 / 0 / 0 / 0 | 15,000 | 1,036,082 | 335,821 | **1,386,903** | 1.20× (Worst) |
 
-This single table demonstrates why damage-type-aware calculation is essential: choosing EM (`Purifier`) over Kinetic/Thermal (`Talos`/`Catalyst`) against a Coated Ark increases effective EHP by **~234,000 EHP (+20.3%)**.
+This single table demonstrates why damage-type-aware calculation is essential: choosing EM (`Purifier`) over Kinetic/Thermal (`Talos`/`Catalyst`) against this fixture increases effective EHP by **~234,000 EHP (+20.3%)**.
 
 ### 2.3 Target Equipment Paste-In EHP & Resistance Calculator (`src/engine/fitter.ts`)
 
@@ -191,7 +191,7 @@ Where:
 
 ## 5. Standard Suicide Gank Ship Catalog
 
-The calculator ships with baseline presets covering the 11 core suicide gank archetypes (plus extensible slots such as `Tornado` for high-sec alpha ganking):
+The calculator ships with baseline presets covering the 12 core suicide gank archetypes (plus extensible slots such as `Tornado` for high-sec alpha ganking):
 
 | Preset ID | English Name (SDE) | 中文名 (SDE) | `typeId` | Weapon Platform | Default Gank Ammo | Damage Split (EM / TH / KI / EX) | Notes |
 | :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -202,6 +202,7 @@ The calculator ships with baseline presets covering the 11 core suicide gank arc
 | `thrasher-t1` | Thrasher (T1) | 长尾鲛级 (T1) | 16242 | Small Autocannons / Artillery (T1/Meta) | Selectable (EMP / Phased Plasma / Fusion) | Selectable by ammo | Flexible damage type; artillery variant for alpha |
 | `purifier-t2` | Purifier (T2) | 净化级 (T2) | 12038 | Torpedo Launchers (T2) | Mjolnir Rage Torpedo | 100 / 0 / 0 / 0 | Pure EM torpedo bomber; model flight time & application |
 | `hound-t2` | Hound (T2) | 猎犬级 (T2) | 12034 | Torpedo Launchers (T2) | Nova Rage Torpedo | 0 / 0 / 0 / 100 | Pure Explosive torpedo bomber; strong vs armor explosive holes |
+| `oracle-t2` | Oracle (T2) | 预言级 (T2) | 4302 | Mega Pulse Laser II | Conflagration L | 50 / 50 / 0 / 0 | ~18.8 km optimal allows direct gate or bookmark warp-ins when in range |
 | `talos-t2` | Talos (T2) | 塔洛斯级 (T2) | 4308 | Large Neutron Blasters (T2) | Void L | 0 / 50.0 / 50.0 / 0 | Heavy DPS platform for Freighters/JFs/Orcas |
 | `purifier-t2-pol` | Polarized Purifier (T2) | 极化净化级 (T2) | 12038 | Polarized Torpedo Launchers | Mjolnir Rage Torpedo | 100 / 0 / 0 / 0 | Max EM DPS; 0% ship resists; higher hull+fit cost |
 | `hound-t2-pol` | Polarized Hound (T2) | 极化猎犬级 (T2) | 12034 | Polarized Torpedo Launchers | Nova Rage Torpedo | 0 / 0 / 0 / 100 | Max Explosive DPS; 0% ship resists; higher hull+fit cost |
@@ -211,7 +212,8 @@ The calculator ships with baseline presets covering the 11 core suicide gank arc
 > - **T1 Hybrid turrets (`T1 Catalyst`)**: default to **Caldari Navy Antimatter Charge S** (faction ammo).
 > - **T1 Energy turrets (`T1 Coercer`)**: default to standard T1 **Multifrequency S** crystal.
 > - **T1 Projectile turrets (`T1 Thrasher`)**: default to **Republic Fleet Phased Plasma S**.
-> - **All T2 & Polarized weapons**: strictly use **T2 ammunition** (`Void S/L`, `Conflagration S`, `Mjolnir/Nova Rage Torpedo`, `Quake L`) with no exceptions.
+> - **All T2 & Polarized weapons**: use **T2 ammunition** (`Void S/L`, `Conflagration S`, `Mjolnir/Nova Rage Torpedo`).
+> - **Exception: T2 Tornado alpha (`tornado-t2-alpha`)**: defaults to **Domination EMP L** (pirate faction). A gank fires only one 8-round volley, so faction ammo cost is negligible; it carries slightly more raw damage than `Quake L` (57.6 vs 56) with no `-25%` tracking penalty, and its EM-heavy split (`75 / 0 / 8 / 17`) hits the 0% shield EM hole of Caldari/Minmatar haulers.
 >
 > **Standard Attacker Skill Baseline (`gank-standard`):** Unless explicitly tagged otherwise, all bundled attacker presets are calibrated assuming:
 > - **All relevant combat, hull, and fitting skills at Level 5**, EXCEPT:
@@ -219,9 +221,9 @@ The calculator ships with baseline presets covering the 11 core suicide gank arc
 >   - **Surgical Strike**: **Level 3**
 >   - **Rigging skills** (e.g., Hybrid/Energy Weapon Rigging, Launcher Rigging): **Level 4**
 > - **Implants:** `0%` (none) by default
-> - **Overheat:** Explicit boolean flag per preset (`overheated: true | false`)
+> - **Overheat:** **All weapons overheated** on every bundled preset (`overheated: true`); no preset number comes from a non-overheated weapon.
 >
-> Initial preset numbers will be generated from Pyfa fits under this exact `gank-standard` profile and tagged with full provenance so every value can be audited and corrected in isolation.
+> Preset volley, cycle time and DPS are computed from CCP SDE dogma by `scripts/build_attacker_presets.py` for the fit stored in each preset's `eftFitText`, under this exact `gank-standard` profile, and tagged with full provenance (see `docs/calibration-benchmarks.md`, *Attacker Preset Derivation*).
 
 ---
 
@@ -273,7 +275,7 @@ Each attacker preset declares an explicit, calibratable sentry-gun survival time
 | **Fragile Frigate** | T2 Purifier, T2 Hound | `5.0 s` | Up to 4 bombers killed early |
 | **Glass Destroyer** | T1/T2 Catalyst, Coercer, Thrasher | `7.0 s` | Up to 2–3 destroyers killed early |
 | **Polarized Battlecruiser** | Polarized Talos (`0%` resists) | `12.0 s` | 1 ship killed around `15 s` |
-| **Standard Battlecruiser** | T2 Talos, T2 Tornado | `26.0 s` | Survives standard high-sec windows (`0` gate-gun kills before CONCORD) |
+| **Standard Battlecruiser** | T2 Oracle, T2 Talos, T2 Tornado | `26.0 s` | Survives standard high-sec windows (`0` gate-gun kills before CONCORD) |
 
 Under the sequential sentry-gun model over window $T$:
 - The $k$-th ship targeted by gate guns dies at $t_k = t_{\text{gate\_lock}} + k \cdot t_{\text{kill},i}$.
@@ -281,6 +283,43 @@ Under the sequential sentry-gun model over window $T$:
 - Total damage of $N$ homogeneous ships on a stargate is:
   $$D_{\text{fleet}}^{\text{gate}}(N, T) = \sum_{k=1}^{K} D_i(t_k) + (N - K) \cdot D_i(T), \qquad K = \min\!\left(N,\; \max\!\left(0,\; \left\lfloor \frac{T - t_{\text{gate\_lock}}}{t_{\text{kill},i}} \right\rfloor\right)\right)$$
 - In mixed fleets on a stargate, gate guns are evaluated conservatively against the most fragile hulls first (lowest $t_{\text{kill},i}$).
+
+### 6.4 Target Local Repair (`src/engine/repair.ts`)
+
+A target may carry a local-repair profile (`LocalRepairProfile`) with these fields:
+- `layer`: shield or armor;
+- `hpPerCycle`: raw HP after hull, skill, amplifier, rig and Bastion bonuses;
+- `cycleTimeSec`;
+- `reactionDelaySec` $t_0$.
+
+Bundled presets use $t_0 = 0$ (already cycling). The calculator always applies a target's profile; there is no off switch.
+
+Repairs are a continuous raw rate $r = \text{hpPerCycle} / \text{cycleTimeSec}$. Under the repaired layer's transmission $\tau_L$ (§2.1) they are worth $k = r / \tau_L$ EHP/s.
+
+**Single attacker (matrix cells, §6.1).** The pilot solve assumes the kill lands exactly at the effective window end $T$. Repairs therefore add extra EHP $x$ before solving: $N = \lceil (\text{EHP}_{\text{total}} + x) / D_i(T) \rceil$.
+- **Shield repairs:** $x = k \cdot \max(0,\, T - t_0)$.
+- **Armor repairs** only start once the shield is gone, at $\max(t_0, t_S)$. Under the constant damage rate that kills at $T$, the shield breaks at $t_S = T \cdot S / (B + x)$, where $S$ is the shield EHP and $B$ the buffer total. When $t_S \ge t_0$, $x$ is the positive root of
+  $$x^2 + (B - kT)\,x - kT\,(B - S) = 0,$$
+  otherwise $x = k\,(T - t_0)$.
+
+Worked examples (in `tests/engine/local-repair.test.ts`):
+
+| Case | Inputs | Result |
+| :--- | :--- | :--- |
+| Shield, already cycling | 500 HP / 4 s (125 HP/s), $\tau = 0.25$, $T = 19$ s | $x = 125 / 0.25 \times 19 = 9{,}500$ EHP |
+| Shield, delayed | same, $t_0 = 5$ s | repairs count for 14 s: $7{,}000$ EHP |
+| Armor | $B = 100{,}000$, $S = 20{,}000$, $k = 500$ EHP/s, $T = 20$ s | $x \approx 8{,}151$ EHP, shield breaks at $\approx 3.70$ s, repairs count for $\approx 16.30$ s |
+
+**Mixed fleet (§6.2).** Layer timings walk shield → armor → hull, with at most one rate change per phase, at $t_0$:
+- During the repaired layer's own phase the net removal rate is $\text{DPS}_L - r$.
+- During every later phase a fraction $w = r / \text{DPS}_{L_{\text{rep}}}$ of fire re-strips the repaired layer, because damage always lands on the outermost layer first. The rate becomes $\text{DPS}_L \cdot (1 - w)$.
+- If $r \ge \text{DPS}_{L_{\text{rep}}}$ once repairs run, the result reports **tank holds**: no finite TTK and `canKill = false`. Adding filler pilots raises $\text{DPS}$ until the solver (§6.2) finds a kill.
+
+Without a profile, both paths reduce exactly to the buffer formulas above.
+
+**Approximations.**
+- Shield boosters apply HP at cycle start and armor repairers at cycle end. The cycle phase relative to the first volley is unknown, so the continuous rate (the expected value) is used under every damage model, including `discrete-volley`. The error is at most one cycle's HP.
+- Remote reps, logistics, capacitor warfare and booster cap-out are out of scope: repairs are assumed to run for the whole window.
 
 ---
 
@@ -305,7 +344,7 @@ The analytical v1 engine handles static buffer targets accurately and instantane
 | Mechanic | Formula / Behavior in v2 | Operational Impact |
 | :--- | :--- | :--- |
 | **Passive Shield Recharge** | $\dfrac{dS}{dt} = \dfrac{10 \cdot S_{\max}}{\tau_S}\!\left(\sqrt{\dfrac{S}{S_{\max}}} - \dfrac{S}{S_{\max}}\right)$ (peak at 25% shield) | Matters for Orcas, Mackinaws, Procurers, and shield-regen barges in `0.5` Pulled (`24 s`) |
-| **Active Local Reps / ASB / AAR** | Periodic HP restoration per rep cycle $c_{\text{rep}}$ starting after reaction delay $t_{\text{react}}$ | Critical for Marauders, DSTs, and active-tanked haulers |
+| **Active Local Reps / ASB / AAR** | v1 models reps as a continuous rate (§6.4). v2 would apply periodic HP restoration per rep cycle $c_{\text{rep}}$ starting after reaction delay $t_{\text{react}}$ | Critical for Marauders, DSTs, and active-tanked haulers |
 | **Assault Damage Control (ADC)** | Temporarily overrides resists to high ADC profile for duration $d_{\text{ADC}}$ if activated before death | Relevant for Heavy Assault Cruisers / Assault Frigates |
 | **Reactive Armor Hardener (RAH)** | Shifts 6% resistance every 6 s cycle toward dominant incoming damage types | Shifts resists up to 3–4 times during a `24 s` `0.5` Pulled gank |
 | **Torpedo Application Formula** | EVE missile formula using target signature radius $R_{\text{sig}}$, velocity $v_t$, explosion radius $E_r$, explosion velocity $E_v$, DRF | Accurately penalizes Purifier/Hound DPS against cruisers/barges vs. full damage against Freighters/JFs |
@@ -319,4 +358,9 @@ The analytical v1 engine handles static buffer targets accurately and instantane
 All calculator results must clearly display active assumptions to the FC:
 1. **Perfect vs. Practical Execution:** Default calculations assume zero ECM jam loss, no logistics/anti-ganker remote reps, and optimal range unless attrition/application modifiers are enabled.
 2. **CONCORD Mechanics:** CONCORD spawn jitter (±1 server tick) exists in live Tranquility gameplay; FCs should prefer the `Conservative` timing preset or add `+1`–`+2` spare DPS pilots on high-value targets.
-3. **Target Fit Uncertainty:** A ship scanner reveals fitted modules and cargo, not pilot skills or implants (e.g., Mechanics V, Hull Upgrades V, High-Grade Amulet/Nirvana implants). Target presets should offer skill/implant tiers (`Standard All-V`, `HG Amulet`, `HG Nirvana`) so FCs can bound worst-case EHP.
+3. **Target Fit Uncertainty.** The scanner cannot reveal pilot skills or implants. Presets assume All V, active modules and overheated hardeners. Compensation skills increase the resistance bonuses of coatings, energized membranes and shield amplifiers by 5% per level. Freighters and jump freighters use HG Nirvana when shield HP exceeds armor HP after hull bonuses, otherwise HG Amulet. Active-tank battleships and cruisers use HG Crystal for shield or HG Asklepian for armor. Auto follows these rules in the fit inspector. Battleships use p50 / p90 and cruisers use p75 / p95. On battleships only X-Large shield boosters and Large armor repairers, including ancillary variants, are replaced with Pith X-Type X-Large Shield Boosters and Corpus X-Type Large Armor Repairers respectively.
+4. **Local Repair Always On:** A target's local repair (§6.4) is assumed to run for the whole window. A cap-dry or AFK target that isn't repairing needs fewer pilots than shown; to model it, paste the fit without its repair module.
+5. **Passive Shield Regeneration Not Modeled:** Shield regeneration during the gank is ignored. Integrating EVE's passive shield recharge curve $\frac{dS}{dt} = \frac{10\,S_{\max}}{\tau_S}(\sqrt{s} - s)$ over linear shield depletion $s: 1 \to 0$ gives an average raw rate of $\bar{r} = \frac{5}{3}\frac{S_{\max}}{\tau_S}$ (peak $2.5\,\frac{S_{\max}}{\tau_S}$ at 25% shield). Evaluated over the shield-break phase of a 19 s (`0.5` Unpulled / `0.6` Pulled) window against Void (Shield Operation V):
+   - Worked examples from the 2026-12-13 catalog (Typical = p50 fits then):
+   - **Gila Typical** (3× Medium Core Defense Field Purger II + 1× Shield Power Relay I; $S_{\max} = 13{,}375\text{ HP}$, $\tau_S = 316.4\text{ s}$): $\bar{r} \approx 70.5\text{ HP/s}$ (peak $105.7\text{ HP/s}$), adding **~2,831 EHP** (**+6.4%** of 44,261 EHP) over its 15.2 s shield phase (up to ~4,247 EHP / +9.6% at peak).
+   - **Rattlesnake Typical** (active-booster median fit without purgers; $S_{\max} = 21{,}038\text{ HP}$, $\tau_S = 1{,}875\text{ s}$): $\bar{r} \approx 18.7\text{ HP/s}$ (peak $28.1\text{ HP/s}$), adding **~1,045 EHP** (**+0.8%** of 128,524 EHP) over its 13.2 s shield phase. (Pure passive 3× Large Purger II Rattlesnakes sit higher, roughly 4–6% over a 19 s window.)

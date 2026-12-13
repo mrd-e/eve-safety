@@ -18,7 +18,7 @@ export function AikoPage() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-200">
             <Crown className="h-3.5 w-3.5" />
-            {isZh ? "高安新秩序与 Safety. 联盟致敬" : "High-Sec New Order & Safety. Alliance Citation"}
+            {isZh ? "高安新秩序与 Safety. 联盟" : "High-Sec New Order & Safety. Alliance"}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
             {isZh ? "Aiko Danuja 与 Safety. 联盟" : "Aiko Danuja & Safety. Alliance"}
@@ -116,7 +116,7 @@ export function AikoPage() {
           <>
             <p>
               在 EVE Online 中，高安并不是绝对安全的“挂机避风港”。从早期的 <strong>CODE.</strong> 到如今的{" "}
-              <strong>Safety.</strong>，高安强暴组织以鲜明的角色扮演风格、严密的统合部时间计算与舰队协同，持续提醒每一位飞行员：在新伊甸，出站即意味着进入 PvP 沙盒。
+              <strong>Safety.</strong>，高安强暴组织以鲜明的角色扮演风格、严密的统合部时间计算与舰队协同，持续提醒每一位飞行员：在新伊甸，离站即意味着进入 PvP 沙盒。
             </p>
             <p>
               如果你想深入了解高安强暴背后的社区文化、历史典故与每日战报，强烈推荐阅读 Aiko Danuja 的{" "}

@@ -1,3 +1,4 @@
+import { resolveTargetId } from "../data";
 import type {
   AttackerPreset,
   DamageModel,
@@ -23,6 +24,7 @@ export interface ClientStorageState {
   attackerOverrides: Record<string, Partial<Pick<AttackerPreset, "dps" | "volley" | "cycleTimeSec" | "flightTimeSec" | "estimatedCostIsk">>>;
   hiddenAttackerIds: string[];
   customTargets: TargetPreset[];
+  selectedTargetId?: string;
 }
 
 export function detectBrowserLocale(): Locale {
@@ -102,6 +104,11 @@ export function migrateState(raw: unknown): ClientStorageState {
     ? obj.hiddenAttackerIds.filter((id): id is string => typeof id === "string")
     : [];
 
+  const selectedTargetId =
+    typeof obj.selectedTargetId === "string" && obj.selectedTargetId.trim().length > 0
+      ? resolveTargetId(obj.selectedTargetId.trim())
+      : undefined;
+
   return {
     schemaVersion: 1,
     locale,
@@ -118,6 +125,7 @@ export function migrateState(raw: unknown): ClientStorageState {
     attackerOverrides,
     hiddenAttackerIds,
     customTargets,
+    ...(selectedTargetId ? { selectedTargetId } : {}),
   };
 }
 

@@ -88,7 +88,10 @@ function loadAllGuides(): GuideArticle[] {
         typeof meta.calculatorPresetLink === "string" && meta.calculatorPresetLink.length > 0
           ? meta.calculatorPresetLink
           : undefined,
-      html: marked.parse(body, { async: false }) as string,
+      html: (marked.parse(body, { async: false }) as string).replace(
+        /<a href="(https?:\/\/[^"]+)"/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer"',
+      ),
     });
   }
 

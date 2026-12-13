@@ -59,4 +59,19 @@ describe("Client Storage Migration & Fit Overrides", () => {
     expect(migrated.preferences.defaultOnStargate).toBe(false);
     expect(migrated.attackerOverrides["talos-t2"]?.volley).toBe(6000);
   });
+
+  it("maps legacy selectedTargetId values through resolveTargetId during state migration", () => {
+    const migrated = migrateState({
+      schemaVersion: 1,
+      locale: "en",
+      selectedTargetId: "golem-mission-buffer",
+    });
+    expect(migrated.selectedTargetId).toBe("golem-typical");
+
+    const migratedFbs = migrateState({
+      schemaVersion: 1,
+      selectedTargetId: "faction-bs-shield-mission",
+    });
+    expect(migratedFbs.selectedTargetId).toBe("machariel-typical");
+  });
 });

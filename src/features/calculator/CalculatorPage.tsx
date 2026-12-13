@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
+  Check,
   ChevronDown,
   ChevronUp,
   ClipboardPaste,
@@ -8,127 +9,205 @@ import {
   Grid3X3,
   Info,
   Layers,
+  Link2,
+  ListFilter,
   SlidersHorizontal,
   Wrench,
 } from "lucide-react";
-import { HIGH_SEC_RATINGS } from "../../engine";
 import type {
   DamageModel,
-  HighSecRating,
+  LocalizedText,
   TargetDefense,
   TargetPreset,
-  TargetTankTier,
 } from "../../engine/types";
-import { attackerPresets, shipByTypeId, targetPresets } from "../../data";
+import { resolveResponseWindow } from "../../engine";
+import {
+  attackerPresets,
+  concordTimingPresets,
+  resolveTargetId,
+  shipByTypeId,
+  TARGET_GROUP_ORDER,
+  targetPresets,
+} from "../../data";
 import { useAppState } from "../../i18n/context";
+import { MESSAGES } from "../../i18n/messages";
 import {
   getTargetBadge,
   resolveTargetIconTypeId,
   ShipIcon,
 } from "../../components/ShipIcon";
+import { Segmented } from "../../components/Segmented";
+import {
+  buildScenarioSearch,
+  hasScenarioParams,
+  parseScenarioParams,
+  type ScenarioLink,
+} from "../../storage/scenarioLink";
 import { SecurityMatrixTab } from "./SecurityMatrixTab";
 import { TargetFitTab } from "./TargetFitTab";
 import { MixedFleetTab } from "./MixedFleetTab";
 import { GankFitsTab } from "./GankFitsTab";
 import { TargetDefenseAuditCard } from "./TargetDefenseAuditCard";
+import { TargetSidebar } from "./TargetSidebar";
+import {
+  createFleetGroup,
+  LIVE_TARGET_ID,
+  type CalcTab,
+  type LiveTarget,
+  type MatrixSec,
+  type MixedFleetGroup,
+  type TargetFitMode,
+} from "./types";
 
-type CalcTab = "matrix" | "target-fit" | "mixed" | "gank-fits";
-type TargetGroupMode = "freighters" | "other";
+const DEFAULT_TARGET_ID = "ark-coated-standard";
 
-const FREIGHTER_HULLS: Array<{
-  typeId: number;
-  group: "jf" | "freighter" | "bowhead";
-}> = [
-  { typeId: 28850, group: "jf" }, // Ark
-  { typeId: 28844, group: "jf" }, // Rhea
-  { typeId: 28848, group: "jf" }, // Anshar
-  { typeId: 28846, group: "jf" }, // Nomad
-  { typeId: 20185, group: "freighter" }, // Charon
-  { typeId: 20187, group: "freighter" }, // Obelisk
-  { typeId: 20183, group: "freighter" }, // Providence
-  { typeId: 20189, group: "freighter" }, // Fenrir
-  { typeId: 34328, group: "bowhead" }, // Bowhead
-];
-
-const FREIGHTER_TYPE_ID_SET = new Set(FREIGHTER_HULLS.map((h) => h.typeId));
-
-function isFreighterPreset(preset: TargetPreset): boolean {
-  return Boolean(
-    preset.provenance.source !== "custom" &&
-      preset.shipTypeId &&
-      FREIGHTER_TYPE_ID_SET.has(preset.shipTypeId) &&
-      preset.tankTier,
-  );
+function withSuffix(label: LocalizedText, suffix: LocalizedText): LocalizedText {
+  const strip = (text: string, s: string) => (text.endsWith(s) ? text.slice(0, -s.length) : text);
+  return {
+    en: `${strip(label.en, suffix.en)}${suffix.en}`,
+    zh: `${strip(label.zh, suffix.zh)}${suffix.zh}`,
+  };
 }
 
 export function CalculatorPage() {
   const { state, locale, t, updateState } = useAppState();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const prefs = state.preferences;
 
   const allTargets = useMemo<TargetPreset[]>(
     () => [...state.customTargets, ...targetPresets],
     [state.customTargets],
   );
 
+  // ── Scenario state (kept here so it survives tab switches) ──────────────────────────
   const [activeTab, setActiveTab] = useState<CalcTab>("matrix");
-  const [targetGroupMode, setTargetGroupMode] = useState<TargetGroupMode>("freighters");
-  const [selectedFreighterTypeId, setSelectedFreighterTypeId] = useState<number>(28850);
-  const [selectedFreighterTier, setSelectedFreighterTier] = useState<TargetTankTier>("max");
-  const [selectedTargetId, setSelectedTargetId] = useState<string>("ark-coated-standard");
-  const [activeDefense, setActiveDefense] = useState<TargetDefense>(
-    () => targetPresets[0].defense,
-  );
-  const [activeTargetLabel, setActiveTargetLabel] = useState<string>(
-    () => targetPresets[0].label[locale],
-  );
-
+  const [targetFitMode, setTargetFitMode] = useState<TargetFitMode>("paste");
+  const [selectedTargetId, setSelectedTargetId] = useState<string>(() => {
+    const stored = state.selectedTargetId ? resolveTargetId(state.selectedTargetId) : undefined;
+    if (stored && (state.customTargets.some((c) => c.id === stored) || targetPresets.some((p) => p.id === stored))) {
+      return stored;
+    }
+    return DEFAULT_TARGET_ID;
+  });
+  const [liveTarget, setLiveTarget] = useState<LiveTarget | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  /** Last variant picked per hull, so clicking a hull row returns to it (e.g. Charon Low). */
+  const [variantByHull, setVariantByHull] = useState<Readonly<Record<number, string>>>({});
+  const [selectedSec, setSelectedSec] = useState<MatrixSec>("0.5");
+  const [selectedAttackerId, setSelectedAttackerId] = useState<string>("talos-t2-pol");
+  const [fleetGroups, setFleetGroups] = useState<MixedFleetGroup[]>(() => [
+    createFleetGroup("talos-t2-pol", 6),
+    createFleetGroup("hound-t2-pol", 4),
+  ]);
+  const [fillerId, setFillerId] = useState<string>("catalyst-t2");
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
-  const [deepLinkSec, setDeepLinkSec] = useState<HighSecRating>("0.5");
-
-  const concordState = state.preferences.defaultConcordState;
-  const onStargate = state.preferences.defaultOnStargate;
-  const safetyMarginSec = state.preferences.defaultSafetyMarginSec;
-  const attritionPercent = state.preferences.defaultAttritionPercent;
-
-  useEffect(() => {
-    const qTarget = searchParams.get("target");
-    const qSec = searchParams.get("sec") as HighSecRating | null;
-    const qState = searchParams.get("state");
-
-    if (qTarget) {
-      const match = allTargets.find((item) => item.id === qTarget);
-      if (match) {
-        setSelectedTargetId(match.id);
-        setActiveDefense(match.defense);
-        setActiveTargetLabel(match.label[locale]);
-        if (isFreighterPreset(match) && match.shipTypeId && match.tankTier) {
-          setTargetGroupMode("freighters");
-          setSelectedFreighterTypeId(match.shipTypeId);
-          setSelectedFreighterTier(match.tankTier);
-        } else {
-          setTargetGroupMode("other");
-        }
-      }
-    }
-    if (qSec && HIGH_SEC_RATINGS.includes(qSec)) {
-      setDeepLinkSec(qSec);
-    }
-    if (qState === "pulled" || qState === "unpulled") {
-      updateState((prev) =>
-        prev.preferences.defaultConcordState === qState
-          ? prev
-          : { ...prev, preferences: { ...prev.preferences, defaultConcordState: qState } },
-      );
-    }
-  }, [searchParams, allTargets, locale, updateState]);
+  const [shareState, setShareState] = useState<{ status: "idle" | "copied" } | { status: "manual"; url: string }>({
+    status: "idle",
+  });
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  const drawerRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
-    const preset = allTargets.find((item) => item.id === selectedTargetId);
-    if (preset) {
-      setActiveTargetLabel(preset.label[locale]);
+    const dialog = drawerRef.current;
+    if (!dialog) return;
+    if (drawerOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
     }
-  }, [locale, selectedTargetId, allTargets]);
+  }, [drawerOpen]);
 
+  // ── Active target: one source of truth (preset / saved id, or the unsaved live target) ──
+  const liveTargetPreset = useMemo<TargetPreset | null>(
+    () =>
+      liveTarget
+        ? {
+            id: LIVE_TARGET_ID,
+            shipTypeId: liveTarget.shipTypeId,
+            category: liveTarget.category,
+            label: liveTarget.label,
+            tankStyle: liveTarget.activeRep ? liveTarget.activeRep.layer : "mixed",
+            defense: liveTarget.defense,
+            ...(liveTarget.activeRep ? { activeRep: liveTarget.activeRep } : {}),
+            provenance: {
+              source: "custom",
+              verifiedAt: "",
+              assumptions: liveTarget.assumptions,
+            },
+          }
+        : null,
+    [liveTarget],
+  );
+
+  const activeTarget: TargetPreset =
+    (selectedTargetId === LIVE_TARGET_ID
+      ? liveTargetPreset
+      : allTargets.find((item) => item.id === selectedTargetId)) ??
+    targetPresets.find((p) => p.id === DEFAULT_TARGET_ID) ??
+    targetPresets[0];
+  const activeDefense = activeTarget.defense;
+  const activeTargetLabel = activeTarget.label[locale];
+
+  useEffect(() => {
+    const { id, group, shipTypeId } = activeTarget;
+    if (!group || !shipTypeId) return;
+    setVariantByHull((prev) => (prev[shipTypeId] === id ? prev : { ...prev, [shipTypeId]: id }));
+  }, [activeTarget]);
+
+  const selectTarget = (id: string) => {
+    if (id === LIVE_TARGET_ID) {
+      if (liveTarget) setSelectedTargetId(LIVE_TARGET_ID);
+      return;
+    }
+    const resolved = resolveTargetId(id);
+    const preset = allTargets.find((item) => item.id === resolved);
+    if (!preset) return;
+    setSelectedTargetId(resolved);
+    updateState((prev) =>
+      prev.selectedTargetId === resolved ? prev : { ...prev, selectedTargetId: resolved },
+    );
+  };
+
+  const applyLiveTarget = (target: LiveTarget) => {
+    setLiveTarget(target);
+    setSelectedTargetId(LIVE_TARGET_ID);
+  };
+
+  // ── Deep links: apply ?target=&sec=&state=… once, then strip them from the URL so later
+  //    in-page changes (hull, variant, CONCORD toggle) are never overridden by stale params. ──
+  useEffect(() => {
+    if (!hasScenarioParams(searchParams)) return;
+    const link = parseScenarioParams(searchParams);
+
+    if (link.customTarget) {
+      applyLiveTarget({
+        label: { en: link.customTarget.name, zh: link.customTarget.name },
+        defense: link.customTarget.defense,
+        activeRep: link.customTarget.activeRep,
+        category: "custom",
+      });
+    } else if (link.targetId) {
+      selectTarget(link.targetId);
+    }
+    if (link.sec) setSelectedSec(link.sec === "1.0" ? "0.9" : link.sec);
+    if (link.concordState || link.onStargate !== undefined || link.damageModel) {
+      updateState((prev) => ({
+        ...prev,
+        preferences: {
+          ...prev.preferences,
+          defaultConcordState: link.concordState ?? prev.preferences.defaultConcordState,
+          defaultOnStargate: link.onStargate ?? prev.preferences.defaultOnStargate,
+          defaultDamageModel: link.damageModel ?? prev.preferences.defaultDamageModel,
+        },
+      }));
+    }
+    setActiveTab("matrix");
+    setSearchParams({}, { replace: true });
+    // Intentionally keyed on the URL only: re-running on state changes caused the old
+    // "hull / CONCORD toggle snaps back" bug.
+  }, [searchParams]);
+
+  // ── Attackers with local DPH / ROF / cost overrides ──
   const effectiveAttackers = useMemo(
     () =>
       attackerPresets.map((preset) => {
@@ -172,478 +251,267 @@ export function CalculatorPage() {
     [state.attackerOverrides],
   );
 
-  const handleSelectTargetPreset = (id: string) => {
-    setSelectedTargetId(id);
-    const preset = allTargets.find((item) => item.id === id);
-    if (preset) {
-      setActiveDefense(preset.defense);
-      setActiveTargetLabel(preset.label[locale]);
-      if (isFreighterPreset(preset) && preset.shipTypeId && preset.tankTier) {
-        setTargetGroupMode("freighters");
-        setSelectedFreighterTypeId(preset.shipTypeId);
-        setSelectedFreighterTier(preset.tankTier);
-      } else {
-        setTargetGroupMode("other");
-      }
-    }
-  };
-
-  const handleSelectFreighter = (shipTypeId: number, tier: TargetTankTier) => {
-    setTargetGroupMode("freighters");
-    setSelectedFreighterTypeId(shipTypeId);
-    setSelectedFreighterTier(tier);
-    const match = targetPresets.find(
-      (p) => p.shipTypeId === shipTypeId && p.tankTier === tier,
-    );
-    if (match) {
-      setSelectedTargetId(match.id);
-      setActiveDefense(match.defense);
-      setActiveTargetLabel(match.label[locale]);
-    }
-  };
-
-  const subcapAndCustomTargets = useMemo(
-    () => allTargets.filter((p) => !isFreighterPreset(p)),
-    [allTargets],
-  );
+  const concordState = prefs.defaultConcordState;
+  const onStargate = prefs.defaultOnStargate;
+  const safetyMarginSec = prefs.defaultSafetyMarginSec;
+  const attritionPercent = prefs.defaultAttritionPercent;
+  const timingPresetId = prefs.defaultTimingPresetId;
 
   const baseOptions = useMemo(
     () => ({
-      timingPresetId: "conservative" as const,
+      timingPresetId,
       concordState,
       safetyMarginSec,
-      damageModel: state.preferences.defaultDamageModel,
+      damageModel: prefs.defaultDamageModel,
       onStargate,
       attritionPercent,
-      lootDropProbability: state.preferences.defaultLootDropProbability,
+      lootDropProbability: prefs.defaultLootDropProbability,
       supportCostIsk: 0,
+      targetRepair: activeTarget.activeRep,
     }),
     [
+      timingPresetId,
       concordState,
-      state.preferences.defaultDamageModel,
-      state.preferences.defaultLootDropProbability,
+      prefs.defaultDamageModel,
+      prefs.defaultLootDropProbability,
       onStargate,
       safetyMarginSec,
       attritionPercent,
+      activeTarget.activeRep,
     ],
   );
 
-  const hasNonZeroMargins = safetyMarginSec > 0 || attritionPercent > 0;
-  const activeTargetPreset = allTargets.find((item) => item.id === selectedTargetId);
-  const activeTargetIconId = resolveTargetIconTypeId(
-    activeTargetPreset?.shipTypeId,
-    activeTargetPreset?.category ?? "jump-freighter",
-  );
-  const activeTargetBadge = getTargetBadge(
-    activeTargetPreset?.category ?? "jump-freighter",
-    activeTargetPreset?.tankTier,
-  );
+  const setPreference = <K extends keyof typeof prefs>(key: K, value: (typeof prefs)[K]) =>
+    updateState((prev) =>
+      prev.preferences[key] === value
+        ? prev
+        : { ...prev, preferences: { ...prev.preferences, [key]: value } },
+    );
 
-  const quickPickSubcapIds = [
-    "orca-shield-tank",
-    "orca-hull-brick",
-    "paladin-mission-buffer",
-    "golem-mission-buffer",
-    "vargur-mission-buffer",
-    "kronos-mission-buffer",
-    "faction-bs-shield-mission",
-    "nestor-armor-tank",
-    "procurer-brick",
-    "skiff-brick",
-    "bustard-shield-dst",
+  const timingPreset =
+    concordTimingPresets.find((p) => p.id === timingPresetId) ?? concordTimingPresets[0];
+  const { effectiveWindowSec: activeWindowSec } = useMemo(
+    () =>
+      resolveResponseWindow(concordTimingPresets, {
+        security: selectedSec,
+        concordState,
+        timingPresetId,
+        safetyMarginSec,
+      }),
+    [selectedSec, concordState, timingPresetId, safetyMarginSec],
+  );
+  const hasNonZeroMargins =
+    safetyMarginSec > 0 || attritionPercent > 0 || timingPresetId !== "conservative";
+
+  const activeTargetIconId = resolveTargetIconTypeId(activeTarget.shipTypeId, activeTarget.category);
+  const activeTargetBadge = getTargetBadge(activeTarget.category, activeTarget.variant);
+  const activeTargetInitialsFrom =
+    (activeTarget.shipTypeId ? shipByTypeId.get(activeTarget.shipTypeId)?.names.en : undefined) ??
+    activeTarget.label.en;
+
+  const handleCopyLink = async () => {
+    const link: ScenarioLink = {
+      sec: selectedSec,
+      concordState,
+      onStargate,
+      damageModel: prefs.defaultDamageModel,
+    };
+    if (activeTarget.provenance.source === "custom") {
+      link.customTarget = {
+        name: activeTargetLabel,
+        defense: activeDefense,
+        activeRep: activeTarget.activeRep,
+      };
+    } else {
+      link.targetId = activeTarget.id;
+    }
+    const url = `${window.location.origin}${window.location.pathname}#/calculator?${buildScenarioSearch(link)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareState({ status: "copied" });
+      window.setTimeout(() => setShareState({ status: "idle" }), 2200);
+    } catch {
+      setShareState({ status: "manual", url });
+    }
+  };
+
+  const openTargetEditor = () => {
+    setTargetFitMode("manual");
+    setActiveTab("target-fit");
+    tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const tabs: Array<{ id: CalcTab; label: string; icon: typeof Grid3X3; badge?: string }> = [
+    { id: "matrix", label: t.calc.tabMatrix, icon: Grid3X3 },
+    { id: "target-fit", label: t.calc.tabTargetFit, icon: ClipboardPaste },
+    { id: "mixed", label: t.calc.tabMixedFleet, icon: Layers },
+    {
+      id: "gank-fits",
+      label: t.calc.tabGankFits,
+      icon: Wrench,
+      badge:
+        editedAttackerIds.size > 0 || hiddenAttackerSet.size > 0
+          ? `${visibleAttackers.length}/${effectiveAttackers.length}`
+          : undefined,
+    },
   ];
-  const quickPickSubcaps = quickPickSubcapIds
-    .map((id) => subcapAndCustomTargets.find((item) => item.id === id))
-    .filter((item): item is TargetPreset => Boolean(item));
+
+  const sidebarProps = {
+    presets: targetPresets,
+    groups: TARGET_GROUP_ORDER,
+    customTargets: state.customTargets,
+    liveTarget: liveTargetPreset,
+    activeTargetId: activeTarget.id,
+    variantByHull,
+    onSelect: selectTarget,
+  };
 
   return (
     <div className="space-y-5">
-      {/* Header + Tabs */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">{t.calc.title}</h1>
-          <p className="text-sm text-slate-400 mt-1">{t.calc.subtitle}</p>
-        </div>
-
-        <div className="inline-flex rounded-lg border border-slate-800 bg-[#0f1623] p-1 text-xs self-start">
-          <button
-            type="button"
-            onClick={() => setActiveTab("matrix")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-medium transition-colors ${
-              activeTab === "matrix"
-                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            <Grid3X3 className="h-3.5 w-3.5" />
-            {t.calc.tabMatrix}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("target-fit")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-medium transition-colors ${
-              activeTab === "target-fit"
-                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            <ClipboardPaste className="h-3.5 w-3.5" />
-            {t.calc.tabTargetFit}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("mixed")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-medium transition-colors ${
-              activeTab === "mixed"
-                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            {t.calc.tabMixedFleet}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("gank-fits")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-medium transition-colors ${
-              activeTab === "gank-fits"
-                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            <Wrench className="h-3.5 w-3.5" />
-            {t.calc.tabGankFits}
-            {(editedAttackerIds.size > 0 || hiddenAttackerSet.size > 0) && (
-              <span className="rounded bg-cyan-500/25 px-1 text-[10px] num-mono text-cyan-200">
-                {visibleAttackers.length}/{effectiveAttackers.length}
-              </span>
-            )}
-          </button>
-        </div>
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-100">{t.calc.title}</h1>
+        <p className="text-sm text-slate-400 mt-1">{t.calc.subtitle}</p>
       </div>
 
-      {/* Streamlined Target & Model Bar */}
-      <section className="rounded-xl border border-slate-800 bg-[#0f1623] p-4 space-y-3.5">
-        {/* Target Group Switcher: Freighters/JF/Bowhead vs Other Ships */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
-          <div className="inline-flex rounded-lg border border-slate-700 bg-[#090d14] p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => handleSelectFreighter(selectedFreighterTypeId, selectedFreighterTier)}
-              className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-                targetGroupMode === "freighters"
-                  ? "bg-cyan-500/20 text-cyan-200"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              {t.calc.targetGroupFreighters}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTargetGroupMode("other");
-                if (isFreighterPreset(activeTargetPreset ?? targetPresets[0]) && subcapAndCustomTargets[0]) {
-                  handleSelectTargetPreset(subcapAndCustomTargets[0].id);
-                }
-              }}
-              className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-                targetGroupMode === "other"
-                  ? "bg-cyan-500/20 text-cyan-200"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              {t.calc.targetGroupOther}
-            </button>
-          </div>
-
-          <div className="text-xs text-slate-400 truncate">
-            {t.calc.targetInspector.activeTargetBadge}:{" "}
-            <span className="font-semibold text-cyan-200">{activeTargetLabel}</span>
-          </div>
-        </div>
-
-        {/* Dedicated Freighter / JF / Bowhead Selector OR Subcap Strip */}
-        {targetGroupMode === "freighters" ? (
-          <div className="flex flex-col md:flex-row md:items-end gap-3">
-            <div className="flex items-end gap-2.5 flex-1 min-w-[260px]">
-              <ShipIcon
-                shipTypeId={activeTargetIconId}
-                alt={activeTargetLabel}
-                badge={activeTargetBadge}
-                size="md"
-              />
-              <div className="flex-1 min-w-0">
-                <label className="block text-xs font-medium text-slate-400 mb-1">
-                  {t.calc.freighterHullLabel}
-                </label>
-                <select
-                  value={selectedFreighterTypeId}
-                  onChange={(e) =>
-                    handleSelectFreighter(Number(e.target.value), selectedFreighterTier)
-                  }
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-cyan-500 focus:outline-none"
-                >
-                  <optgroup label={t.calc.optGroupJf}>
-                    {FREIGHTER_HULLS.filter((h) => h.group === "jf").map((h) => {
-                      const ship = shipByTypeId.get(h.typeId);
-                      const name = ship
-                        ? state.showDualNames
-                          ? `${ship.names[locale]} (${ship.names[locale === "zh" ? "en" : "zh"]})`
-                          : ship.names[locale]
-                        : String(h.typeId);
-                      return (
-                        <option key={h.typeId} value={h.typeId}>
-                          {name}
-                        </option>
-                      );
-                    })}
-                  </optgroup>
-                  <optgroup label={t.calc.optGroupFreighter}>
-                    {FREIGHTER_HULLS.filter((h) => h.group === "freighter").map((h) => {
-                      const ship = shipByTypeId.get(h.typeId);
-                      const name = ship
-                        ? state.showDualNames
-                          ? `${ship.names[locale]} (${ship.names[locale === "zh" ? "en" : "zh"]})`
-                          : ship.names[locale]
-                        : String(h.typeId);
-                      return (
-                        <option key={h.typeId} value={h.typeId}>
-                          {name}
-                        </option>
-                      );
-                    })}
-                  </optgroup>
-                  <optgroup label={t.calc.optGroupBowhead}>
-                    {FREIGHTER_HULLS.filter((h) => h.group === "bowhead").map((h) => {
-                      const ship = shipByTypeId.get(h.typeId);
-                      const name = ship
-                        ? state.showDualNames
-                          ? `${ship.names[locale]} (${ship.names[locale === "zh" ? "en" : "zh"]})`
-                          : ship.names[locale]
-                        : String(h.typeId);
-                      return (
-                        <option key={h.typeId} value={h.typeId}>
-                          {name}
-                        </option>
-                      );
-                    })}
-                  </optgroup>
-                </select>
-              </div>
-            </div>
-
-            {/* 1-Click Max / Mid / Low Tank Tier Switcher */}
-            <div>
-              <div className="text-xs font-medium text-slate-400 mb-1">
-                {t.calc.freighterTierLabel}
-              </div>
-              <div className="inline-flex rounded-lg border border-slate-700 bg-[#090d14] p-0.5 text-xs">
-                {(
-                  [
-                    ["max", t.calc.tierMax, "bg-rose-500/25 text-rose-200 border border-rose-500/40"],
-                    ["mid", t.calc.tierMid, "bg-sky-500/25 text-sky-200 border border-sky-500/40"],
-                    [
-                      "low",
-                      t.calc.tierLow,
-                      "bg-emerald-500/25 text-emerald-200 border border-emerald-500/40",
-                    ],
-                  ] as const
-                ).map(([tier, label, activeClass]) => (
-                  <button
-                    key={tier}
-                    type="button"
-                    onClick={() => handleSelectFreighter(selectedFreighterTypeId, tier)}
-                    className={`rounded-md px-3 py-1.5 font-semibold transition-colors ${
-                      selectedFreighterTier === tier
-                        ? activeClass
-                        : "text-slate-400 hover:text-slate-200 border border-transparent"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {/* Subcap Quick-Pick Icon Strip */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {quickPickSubcaps.map((preset) => {
-                const isSelected = preset.id === selectedTargetId;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => handleSelectTargetPreset(preset.id)}
-                    className={`group flex items-center gap-2 shrink-0 rounded-lg border px-2 py-1.5 text-left transition-all ${
-                      isSelected
-                        ? "border-cyan-400 bg-cyan-500/15 ring-1 ring-cyan-400/50"
-                        : "border-slate-800 bg-[#090d14] hover:border-slate-600"
-                    }`}
-                    title={preset.label[locale]}
-                  >
-                    <ShipIcon
-                      shipTypeId={resolveTargetIconTypeId(preset.shipTypeId, preset.category)}
-                      alt={preset.label[locale]}
-                      badge={getTargetBadge(preset.category, preset.tankTier)}
-                      size="sm"
-                    />
-                    <span className="max-w-[115px] truncate text-xs font-medium text-slate-200 group-hover:text-white">
-                      {preset.label[locale].split("—")[0].trim()}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-end gap-2.5 max-w-xl">
-              <ShipIcon
-                shipTypeId={activeTargetIconId}
-                alt={activeTargetLabel}
-                badge={activeTargetBadge}
-                size="md"
-              />
-              <div className="flex-1 min-w-0">
-                <label className="block text-xs font-medium text-slate-400 mb-1">
-                  {t.calc.targetSelect}
-                </label>
-                <select
-                  value={selectedTargetId}
-                  onChange={(e) => handleSelectTargetPreset(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-cyan-500 focus:outline-none"
-                >
-                  {selectedTargetId === "__custom_live__" && (
-                    <option value="__custom_live__">★ {activeTargetLabel}</option>
-                  )}
-                  {subcapAndCustomTargets.map((preset) => (
-                    <option key={preset.id} value={preset.id}>
-                      {preset.provenance.source === "custom" ? "★ " : ""}
-                      {preset.label[locale]}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+      {/* Narrow-screen modal target picker */}
+      <dialog
+        ref={drawerRef}
+        onClose={() => setDrawerOpen(false)}
+        onClick={(e) => {
+          if (e.target === drawerRef.current) setDrawerOpen(false);
+        }}
+        aria-label={t.calc.sidebar.heading}
+        className="w-[min(22rem,calc(100vw-1.5rem))] h-[min(85vh,680px)] m-auto p-0 bg-transparent text-slate-100 backdrop:bg-slate-950/75"
+      >
+        {drawerOpen && (
+          <div className="h-full w-full">
+            <TargetSidebar {...sidebarProps} onClose={() => setDrawerOpen(false)} />
           </div>
         )}
+      </dialog>
 
-        {/* Compact Global Scenario Toggles Row */}
-        <div className="flex flex-wrap items-end gap-3 pt-2 border-t border-slate-800/70">
+      <div className="grid grid-cols-1 lg:grid-cols-[13rem_minmax(0,1fr)] gap-5 items-start">
+        {/* Desktop persistent target sidebar */}
+        <aside className="hidden lg:block lg:sticky lg:top-32 xl:top-20 lg:h-[calc(100vh-9rem)] xl:h-[calc(100vh-6rem)]">
+          <TargetSidebar {...sidebarProps} />
+        </aside>
 
-          {/* CONCORD Pulled / Unpulled Toggle */}
-          <div>
-            <div className="text-xs text-slate-400 mb-1">{t.calc.concordState}</div>
-            <div className="inline-flex rounded-lg border border-slate-700 bg-[#090d14] p-0.5 text-xs">
-              {(
-                [
-                  ["pulled", t.calc.pulled],
-                  ["unpulled", t.calc.unpulled],
-                ] as const
-              ).map(([st, label]) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() =>
-                    updateState((prev) => ({
-                      ...prev,
-                      preferences: { ...prev.preferences, defaultConcordState: st },
-                    }))
-                  }
-                  className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
-                    concordState === st
-                      ? "bg-cyan-500/20 text-cyan-200"
-                      : "text-slate-400 hover:text-slate-200"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Stargate Sentry Gun Toggle */}
-          <div>
-            <div className="text-xs text-slate-400 mb-1">{t.calc.stargateLabel}</div>
-            <div className="inline-flex rounded-lg border border-slate-700 bg-[#090d14] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() =>
-                  updateState((prev) => ({
-                    ...prev,
-                    preferences: { ...prev.preferences, defaultOnStargate: false },
-                  }))
-                }
-                className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
-                  !onStargate
-                    ? "bg-cyan-500/20 text-cyan-200"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {t.calc.stargateOff}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  updateState((prev) => ({
-                    ...prev,
-                    preferences: { ...prev.preferences, defaultOnStargate: true },
-                  }))
-                }
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-medium transition-colors ${
-                  onStargate
-                    ? "bg-orange-500/25 text-orange-200 border border-orange-500/40"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                <Flame className="h-3.5 w-3.5" />
-                {t.calc.stargateOn}
-              </button>
-            </div>
-          </div>
-
-          {/* Damage Model Pill Toggle */}
-          <div>
-            <div className="text-xs text-slate-400 mb-1">{t.calc.damageModel}</div>
-            <div className="inline-flex rounded-lg border border-slate-700 bg-[#090d14] p-0.5 text-xs">
-              {(
-                [
-                  ["discrete-volley", t.calc.modelDiscrete],
-                  ["continuous-dps", t.calc.modelContinuous],
-                ] as const
-              ).map(([model, label]) => {
-                const active = state.preferences.defaultDamageModel === model;
-                return (
-                  <button
-                    key={model}
-                    type="button"
-                    onClick={() =>
-                      updateState((prev) => ({
-                        ...prev,
-                        preferences: {
-                          ...prev.preferences,
-                          defaultDamageModel: model as DamageModel,
-                        },
-                      }))
-                    }
-                    className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
-                      active
-                        ? "bg-cyan-500/20 text-cyan-200"
-                        : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Collapsible Margins Toggle */}
+        {/* Main calculator column */}
+        <div className="min-w-0 space-y-5">
+          {/* Narrow-screen target trigger above the scenario bar */}
           <button
             type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="flex lg:hidden w-full items-center justify-between gap-3 rounded-xl border border-slate-700 bg-[#0f1623] px-3.5 py-2.5 text-left hover:border-cyan-500/60 transition-colors"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <ShipIcon
+                shipTypeId={activeTargetIconId}
+                alt={activeTargetLabel}
+                initialsFrom={activeTargetInitialsFrom}
+                badge={activeTargetBadge}
+                size="sm"
+              />
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                  {t.calc.targetInspector.activeTargetBadge}
+                </div>
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="truncate text-sm font-semibold text-cyan-200">
+                    {activeTargetLabel}
+                  </span>
+                  {selectedTargetId === LIVE_TARGET_ID && (
+                    <span className="shrink-0 rounded border border-amber-500/40 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-medium text-amber-200">
+                      {t.calc.unsavedTag}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-medium text-cyan-200">
+              <ListFilter className="h-3.5 w-3.5" />
+              {t.calc.sidebar.changeTarget}
+            </span>
+          </button>
+
+          {/* Scenario Bar */}
+          <section className="rounded-xl border border-slate-800 bg-[#0f1623] p-4 space-y-3.5">
+            {shareState.status === "manual" && (
+              <div className="flex items-center gap-2 text-xs">
+                <span className="text-slate-400 shrink-0">{t.calc.linkCopyFailed}</span>
+                <input
+                  readOnly
+                  value={shareState.url}
+                  onFocus={(e) => e.currentTarget.select()}
+                  autoFocus
+                  className="flex-1 min-w-0 rounded border border-slate-700 bg-[#090d14] px-2 py-1 num-mono text-slate-200"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShareState({ status: "idle" })}
+                  className="rounded px-2 py-1 text-slate-400 hover:text-slate-200"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+
+            {/* Global scenario toggles */}
+            <div className="flex flex-wrap items-end gap-3">
+          <div>
+            <div className="text-xs text-slate-400 mb-1">{t.calc.concordState}</div>
+            <Segmented
+              value={concordState}
+              ariaLabel={t.calc.concordState}
+              onChange={(st) => setPreference("defaultConcordState", st)}
+              options={[
+                { value: "pulled", label: t.calc.pulled },
+                { value: "unpulled", label: t.calc.unpulled },
+              ]}
+            />
+          </div>
+
+          <div>
+            <div className="text-xs text-slate-400 mb-1">{t.calc.stargateLabel}</div>
+            <Segmented
+              value={onStargate ? "gate" : "off"}
+              ariaLabel={t.calc.stargateLabel}
+              onChange={(v) => setPreference("defaultOnStargate", v === "gate")}
+              options={[
+                { value: "off", label: t.calc.stargateOff },
+                {
+                  value: "gate",
+                  label: (
+                    <>
+                      <Flame className="h-3.5 w-3.5" />
+                      {t.calc.stargateOn}
+                    </>
+                  ),
+                  activeClass: "bg-orange-500/25 text-orange-200 border-orange-500/40",
+                },
+              ]}
+            />
+          </div>
+
+          <div>
+            <div className="text-xs text-slate-400 mb-1">{t.calc.damageModel}</div>
+            <Segmented<DamageModel>
+              value={prefs.defaultDamageModel}
+              ariaLabel={t.calc.damageModel}
+              onChange={(model) => setPreference("defaultDamageModel", model)}
+              options={[
+                { value: "discrete-volley", label: t.calc.modelDiscrete },
+                { value: "continuous-dps", label: t.calc.modelContinuous },
+              ]}
+            />
+          </div>
+
+          <button
+            type="button"
+            aria-expanded={showAdvanced}
             onClick={() => setShowAdvanced((v) => !v)}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
               hasNonZeroMargins || showAdvanced
                 ? "border-amber-500/40 bg-amber-950/30 text-amber-200"
                 : "border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500"
@@ -653,75 +521,172 @@ export function CalculatorPage() {
             <span>{t.calc.advancedMargins}</span>
             {hasNonZeroMargins && (
               <span className="num-mono text-[10px] text-amber-300">
-                ({safetyMarginSec > 0 ? `-${safetyMarginSec}s` : ""}
-                {safetyMarginSec > 0 && attritionPercent > 0 ? " " : ""}
-                {attritionPercent > 0 ? `-${attritionPercent}%` : ""})
+                (
+                {[
+                  timingPresetId !== "conservative" ? "+6s" : "",
+                  safetyMarginSec > 0 ? `-${safetyMarginSec}s` : "",
+                  attritionPercent > 0 ? `-${attritionPercent}%` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                )
               </span>
             )}
-            {showAdvanced ? (
-              <ChevronUp className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" />
-            )}
+            {showAdvanced ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
+
+          <div className="ml-auto flex min-w-0 items-center gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="min-w-0 text-right">
+                <div className="text-[11px] text-slate-400">
+                  {t.calc.targetInspector.activeTargetBadge}
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
+                  {selectedTargetId === LIVE_TARGET_ID && (
+                    <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-medium text-amber-200">
+                      {t.calc.unsavedTag}
+                    </span>
+                  )}
+                  <span className="truncate text-sm font-semibold text-cyan-200">
+                    {activeTargetLabel}
+                  </span>
+                </div>
+              </div>
+              <ShipIcon
+                shipTypeId={activeTargetIconId}
+                alt={activeTargetLabel}
+                initialsFrom={activeTargetInitialsFrom}
+                badge={activeTargetBadge}
+                size="sm"
+              />
+            </div>
+
+            <div className="group relative">
+              <button
+                type="button"
+                aria-label={`${timingPreset.label[locale]} • ${onStargate ? t.calc.stargateHint : t.calc.skillBaselineBanner}`}
+                className="flex rounded-full p-1 text-slate-500 hover:text-cyan-400 focus:text-cyan-400 focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-500/60"
+              >
+                <Info className="h-4 w-4" />
+              </button>
+              <div
+                role="tooltip"
+                className="pointer-events-none invisible absolute right-0 top-full z-20 mt-1 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-slate-800/80 bg-[#090d14] px-3 py-2 text-xs text-slate-400 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <span className="text-slate-300">{timingPreset.label[locale]}</span>
+                {" • "}
+                {onStargate ? t.calc.stargateHint : t.calc.skillBaselineBanner}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              title={t.calc.copyLinkHint}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                shareState.status === "copied"
+                  ? "border-emerald-500/50 bg-emerald-950/40 text-emerald-200"
+                  : "border-slate-700 bg-[#090d14] text-slate-300 hover:border-cyan-500/50 hover:text-cyan-200"
+              }`}
+            >
+              {shareState.status === "copied" ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <Link2 className="h-3.5 w-3.5" />
+              )}
+              {shareState.status === "copied" ? t.calc.linkCopied : t.calc.copyLink}
+            </button>
+          </div>
         </div>
 
-        {/* Collapsible Safety Buffer & Attrition Sliders */}
         {showAdvanced && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-800/80">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-800/80">
             <div>
-              <label className="flex justify-between text-xs text-slate-400 mb-1">
+              <div className="text-xs text-slate-400 mb-1">{t.calc.timingPreset}</div>
+              <Segmented<"conservative" | "theoretical">
+                value={timingPresetId}
+                ariaLabel={t.calc.timingPreset}
+                onChange={(id) => setPreference("defaultTimingPresetId", id)}
+                options={concordTimingPresets
+                  .filter((p) => p.id === "conservative" || p.id === "theoretical")
+                  .map((p) => ({
+                    value: p.id as "conservative" | "theoretical",
+                    label: p.label[locale],
+                    title: p.description[locale],
+                  }))}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="safety-margin" className="flex justify-between text-xs text-slate-400 mb-1">
                 <span>{t.calc.safetyMargin}</span>
                 <span className="num-mono text-slate-200">{safetyMarginSec}s</span>
               </label>
               <input
+                id="safety-margin"
                 type="range"
                 min={0}
                 max={5}
                 step={0.5}
                 value={safetyMarginSec}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  updateState((prev) => ({
-                    ...prev,
-                    preferences: { ...prev.preferences, defaultSafetyMarginSec: val },
-                  }));
-                }}
+                onChange={(e) => setPreference("defaultSafetyMarginSec", Number(e.target.value))}
                 className="w-full accent-cyan-400"
               />
             </div>
 
             <div>
-              <label className="flex justify-between text-xs text-slate-400 mb-1">
+              <label htmlFor="attrition" className="flex justify-between text-xs text-slate-400 mb-1">
                 <span>{t.calc.attrition}</span>
                 <span className="num-mono text-slate-200">{attritionPercent}%</span>
               </label>
               <input
+                id="attrition"
                 type="range"
                 min={0}
                 max={40}
                 step={5}
                 value={attritionPercent}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  updateState((prev) => ({
-                    ...prev,
-                    preferences: { ...prev.preferences, defaultAttritionPercent: val },
-                  }));
-                }}
+                onChange={(e) => setPreference("defaultAttritionPercent", Number(e.target.value))}
                 className="w-full accent-cyan-400"
               />
             </div>
           </div>
         )}
 
-        <div className="flex items-start gap-2 rounded-lg border border-slate-800/80 bg-[#090d14] px-3 py-2 text-xs text-slate-400">
-          <Info className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
-          <span>{onStargate ? t.calc.stargateHint : t.calc.skillBaselineBanner}</span>
-        </div>
       </section>
 
-      {/* Active Tab Content */}
+      {/* Tabs */}
+      <div ref={tabsRef} className="scroll-mt-24 overflow-x-auto">
+        <div
+          role="tablist"
+          aria-label={t.calc.title}
+          className="inline-flex min-w-max rounded-lg border border-slate-800 bg-[#0f1623] p-1 text-xs"
+        >
+          {tabs.map(({ id, label, icon: Icon, badge }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === id}
+              onClick={() => setActiveTab(id)}
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-2 font-medium transition-colors ${
+                activeTab === id
+                  ? "bg-cyan-500/20 text-cyan-200 border-cyan-500/40"
+                  : "border-transparent text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+              {badge && (
+                <span className="rounded bg-cyan-500/25 px-1 text-[10px] num-mono text-cyan-200">
+                  {badge}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {activeTab === "matrix" && (
         <SecurityMatrixTab
           targetDefense={activeDefense}
@@ -729,35 +694,72 @@ export function CalculatorPage() {
           totalAttackerCount={effectiveAttackers.length}
           editedAttackerIds={editedAttackerIds}
           baseOptions={baseOptions}
-          initialSec={deepLinkSec}
+          selectedSec={selectedSec}
+          selectedAttackerId={selectedAttackerId}
+          onSelectCell={(attackerId, sec) => {
+            setSelectedAttackerId(attackerId);
+            setSelectedSec(sec);
+          }}
           onOpenCustomizeFits={() => setActiveTab("gank-fits")}
         />
       )}
 
       {activeTab === "target-fit" && (
         <TargetFitTab
-          activeDefense={activeDefense}
-          activeTargetLabel={activeTargetLabel}
+          mode={targetFitMode}
+          onModeChange={setTargetFitMode}
+          activeTarget={activeTarget}
           customTargets={state.customTargets}
-          onApplyDefense={(defense, label) => {
-            setTargetGroupMode("other");
-            setActiveDefense(defense);
-            setActiveTargetLabel(label);
-            setSelectedTargetId("__custom_live__");
+          onUseFit={(target) => {
+            applyLiveTarget(target);
             setActiveTab("matrix");
+          }}
+          onEditDefense={(defense: TargetDefense) => {
+            const base = activeTarget;
+            applyLiveTarget({
+              label:
+                selectedTargetId === LIVE_TARGET_ID && liveTarget
+                  ? liveTarget.label
+                  : withSuffix(base.label, {
+                      en: MESSAGES.en.calc.editedSuffix,
+                      zh: MESSAGES.zh.calc.editedSuffix,
+                    }),
+              defense,
+              shipTypeId: base.shipTypeId,
+              category: base.category,
+              activeRep: base.activeRep,
+              assumptions: MESSAGES.en.calc.manualEditAssumption,
+            });
           }}
           onSaveCustomTarget={(preset) => {
             updateState((prev) => ({
               ...prev,
               customTargets: [preset, ...prev.customTargets],
+              selectedTargetId: preset.id,
             }));
-            setTargetGroupMode("other");
             setSelectedTargetId(preset.id);
+            if (selectedTargetId === LIVE_TARGET_ID) setLiveTarget(null);
+          }}
+          onSelectSavedTarget={(id) => {
+            selectTarget(id);
+            setActiveTab("matrix");
           }}
           onDeleteCustomTarget={(id) => {
+            if (selectedTargetId === id) {
+              // Keep the numbers on screen instead of jumping to another target.
+              applyLiveTarget({
+                label: activeTarget.label,
+                defense: activeTarget.defense,
+                shipTypeId: activeTarget.shipTypeId,
+                category: activeTarget.category,
+                activeRep: activeTarget.activeRep,
+                assumptions: activeTarget.provenance.assumptions,
+              });
+            }
             updateState((prev) => ({
               ...prev,
               customTargets: prev.customTargets.filter((item) => item.id !== id),
+              selectedTargetId: prev.selectedTargetId === id ? undefined : prev.selectedTargetId,
             }));
           }}
         />
@@ -769,6 +771,12 @@ export function CalculatorPage() {
           attackers={visibleAttackers.length > 0 ? visibleAttackers : effectiveAttackers}
           allAttackers={effectiveAttackers}
           baseOptions={baseOptions}
+          selectedSec={selectedSec}
+          onSelectSec={setSelectedSec}
+          groups={fleetGroups}
+          onGroupsChange={setFleetGroups}
+          fillerId={fillerId}
+          onFillerChange={setFillerId}
         />
       )}
 
@@ -788,12 +796,7 @@ export function CalculatorPage() {
               };
             })
           }
-          onShowAll={() =>
-            updateState((prev) => ({
-              ...prev,
-              hiddenAttackerIds: [],
-            }))
-          }
+          onShowAll={() => updateState((prev) => ({ ...prev, hiddenAttackerIds: [] }))}
           onUpdateFit={(id, patch) =>
             updateState((prev) => ({
               ...prev,
@@ -813,22 +816,20 @@ export function CalculatorPage() {
               return { ...prev, attackerOverrides: next };
             })
           }
-          onResetAllFits={() =>
-            updateState((prev) => ({
-              ...prev,
-              attackerOverrides: {},
-            }))
-          }
+          onResetAllFits={() => updateState((prev) => ({ ...prev, attackerOverrides: {} }))}
         />
       )}
 
-      {/* Always-visible Target Stats & EHP Audit Table at bottom of page */}
-      <TargetDefenseAuditCard
-        defense={activeDefense}
-        targetLabel={activeTargetLabel}
-        targetPreset={activeTargetPreset}
-        onEditTarget={() => setActiveTab("target-fit")}
-      />
+          {/* Always-visible target stats audit */}
+          <TargetDefenseAuditCard
+            defense={activeDefense}
+            targetLabel={activeTargetLabel}
+            targetPreset={activeTarget}
+            windowSec={activeWindowSec}
+            onEditTarget={openTargetEditor}
+          />
+        </div>
+      </div>
     </div>
   );
 }

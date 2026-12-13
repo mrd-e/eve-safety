@@ -50,11 +50,25 @@ export interface DefenseLayer {
 }
 
 export interface Provenance {
-  source: "sde-base" | "pyfa" | "community-benchmark" | "custom";
+  source: "sde-base" | "sde-dogma" | "pyfa" | "community-benchmark" | "custom" | "zkill-sample"; // sde-dogma: computed from SDE dogma by a repo script
   sdeBuild?: number;
   verifiedAt: string; // ISO date YYYY-MM-DD
   assumptions?: string;
   notes?: string;
+  sample?: SampleProvenance; // present when source = "zkill-sample"
+}
+
+/** Evidence for a preset derived from real ganked-victim killmails (no names or raw killmails stored). */
+export interface SampleProvenance {
+  windowStart: string; // YYYY-MM-DD of the oldest killmail in the hull's sample
+  windowEnd: string; // YYYY-MM-DD of the newest
+  size: number; // killmails after exclusions and the subset rule
+  subsetRule: string; // e.g. "all", "rep-fitted", "bastion+rep-fitted"
+  percentile: number; // Typical / Tanked: 50 / 90 (Barges, Industrial), 75 / 95 (Battleships, Cruisers)
+  ehpVsVoid: number; // ranking score at that percentile: EHP vs Void + local-repair EHP over repairWindowSec
+  repairWindowSec?: number; // window used to value local repair in the score (24 s = 0.5 pulled, conservative)
+  killmailId: number; // public zKillboard id of the representative fit
+  medianAttackers: number; // median player attackers on the sampled killmails
 }
 ```
 
@@ -129,13 +143,16 @@ export interface AttackerPreset {
   /** Explicit damage split override when ammo isn't linked or custom fit is entered. */
   damageProfileOverride?: DamageProfile;
 
-  /** Core combat parameters (including skills, modules, rigs, overheat as noted in provenance). */
-  dps: number; // Sustained sheet DPS (excluding reload)
+  /**
+   * Core combat parameters. Bundled presets are computed by scripts/build_attacker_presets.py from
+   * SDE dogma for the fit in eftFitText, gank-standard skills and ALL weapons overheated.
+   */
+  dps: number; // Sustained sheet DPS (excluding reload) = volley / cycleTimeSec
   volley: number; // Single-cycle alpha damage
   cycleTimeSec: number; // Effective weapon cycle time in seconds
   flightTimeSec: number; // 0 for turrets; >0 for torpedoes (e.g. 2.0-3.5s)
   defaultApplication: number; // 0..1 (default 1.0)
-  overheated: boolean;
+  overheated: boolean; // true on every bundled preset
 
   /** Optional reload parameters for long windows / Phase 4 tick simulation. */
   clipSize?: number;
@@ -149,7 +166,7 @@ export interface AttackerPreset {
   /** Default bundled baseline: "gank-standard" = All V except Weapon Spec III, Surgical Strike III, Rigging IV. */
   skillProfile: "gank-standard" | "alpha" | "all-v" | "custom";
   implantTier: "none" | "3-percent" | "5-percent" | "custom";
-  eftFitText?: string; // Optional EFT/Pyfa text block for display & copy-to-clipboard
+  eftFitText?: string; // Damage-relevant fit (lows, weapons + ammo, rigs) the numbers are computed from
   provenance: Provenance;
 }
 ```
@@ -172,10 +189,35 @@ export type TargetCategory =
   | "cruiser-bc"
   | "custom";
 
+/** Sidebar groups; display order lives in src/data/target-groups.ts. */
+export type TargetCatalogGroupId =
+  | "freighters" // freighters, jump freighters and the Bowhead
+  | "barges" // mining barges & exhumers
+  | "industrial" // Orca, Porpoise, Deep Space Transports
+  | "battleships" // Marauders, faction battleships, Rattlesnake, Nestor, Leshak
+  | "cruisers"; // Gila, Tengu, Loki
+
+/**
+ * Max/Mid/Low for freighters; otherwise Typical / Tanked at p50 / p90 (Barges, Industrial, Battleships) or
+ * p75 / p95 (Cruisers) of the sample's ranking score (see SampleProvenance).
+ */
+export type TargetVariantId = "max" | "mid" | "low" | "typical" | "tanked";
+
+/** A target's local self-repair: the strongest layer's boosters or repairers, rates summed. */
+export interface LocalRepairProfile {
+  layer: "shield" | "armor";
+  hpPerCycle: number; // raw HP after hull, skill, amplifier, rig and Bastion bonuses
+  cycleTimeSec: number;
+  reactionDelaySec: number; // seconds after the first shot before repairs start; 0 = already cycling
+}
+
 export interface TargetPreset {
-  id: string; // e.g. "ark-coated-standard", "procurer-brick"
+  id: string; // e.g. "ark-coated-standard", "golem-typical"
   shipTypeId?: number; // Links to SdeShipBase when based on a known hull
   category: TargetCategory;
+  group?: TargetCatalogGroupId; // required on bundled presets; absent on saved custom targets
+  variant?: TargetVariantId; // localized variant chip label comes from messages.ts
+  defaultVariant?: boolean; // the variant a hull row selects when clicked (Max or Typical)
   label: LocalizedText; // e.g. { en: "Ark — Coated Armor Tank", zh: "方舟级 — 抗性涂层甲抗" }
   tankStyle: "shield" | "armor" | "hull" | "mixed" | "unfitted";
 
@@ -185,17 +227,20 @@ export interface TargetPreset {
     hull: DefenseLayer;
   };
 
-  /** Optional Phase 4 active/passive tank parameters. */
+  /** Sample-derived presets: the representative fit's tank- and repair-relevant modules (EFT). */
+  eftFitText?: string;
+  /** Re-running eftFitText through calculateFittedTarget with these options reproduces `defense`. */
+  fitOptions?: FitParseOptions;
+
   passiveShieldRechargeMs?: number;
-  activeRep?: {
-    layer: "shield" | "armor";
-    hpPerCycle: number;
-    cycleTimeSec: number;
-    reactionDelaySec: number;
-  };
+  /** Always applied by the calculator (there is no off switch); see gank-calculator-spec §6.4. */
+  activeRep?: LocalRepairProfile;
   signatureRadiusM?: number;
   provenance: Provenance;
 }
+```
+
+Bundled presets carry `group` and `variant`; the data-integrity tests check that every bundled preset has a group and that each hull has exactly one `defaultVariant`. The former `tankTier` field was replaced by `variant` (freighters keep Max/Mid/Low). Removed preset ids resolve through `LEGACY_TARGET_IDS` / `resolveTargetId()` in `src/data/index.ts`.
 
 ### 2.4b Tank Module Catalog & Equipment Paste-In Fit Schemas
 
@@ -214,13 +259,14 @@ export type TankModuleCategory =
   | "bulkhead"
   | "hull-rig"
   | "hybrid-tank"
-  | "t3-defensive-subsystem";
+  | "t3-defensive-subsystem"
+  | "siege-module"; // Bastion: active, resists stacking-penalized with hardeners, not overheatable
 
 export interface SdeTankModule {
   typeId: number;
   names: LocalizedText;
   category: TankModuleCategory;
-  slot: "mid" | "low" | "rig" | "subsystem";
+  slot: "high" | "mid" | "low" | "rig" | "subsystem";
   /** True for active modules affected by the Active/Overheated/OFF toggle (e.g. Shield/Armor Hardeners). */
   isActive: boolean;
   /** True for Damage Controls & Assault Damage Controls (exempt from EVE stacking penalty). */
@@ -244,8 +290,35 @@ export interface SdeTankModule {
     armor?: Partial<ResistProfile>;
     hull?: Partial<ResistProfile>;
   };
-  /** Optional overheat bonus multiplier on resistBonus when Active Hardeners = Overheated. */
+  /** Optional overheat bonus multiplier on resistBonus when Active Hardeners = Overheated (1 = no bonus). */
   overheatResistMultiplier?: number;
+  /** false = added from ESI before the next SDE sync; scripts/sync_sde.py must regenerate it. */
+  sdeVerified?: boolean;
+}
+
+/** Local-repair catalog (`src/data/sde-repair-modules.json`, `{ meta: Provenance, modules: SdeRepairModule[] }`). */
+export type RepairModuleKind =
+  | "shield-booster" // group 40
+  | "ancillary-shield-booster" // group 1156 (assumed not to reload inside the window)
+  | "armor-repairer" // group 62
+  | "ancillary-armor-repairer" // group 1199 (assumed loaded with nanite paste)
+  | "shield-boost-amplifier" // group 338
+  | "repair-rig" // Core Defense Operational Solidifier, Auxiliary Nano Pump, Nanobot Accelerator
+  | "bastion"; // group 515 (its resists live in sde-tank-modules.json as "siege-module")
+
+export interface SdeRepairModule {
+  typeId: number;
+  names: LocalizedText;
+  kind: RepairModuleKind;
+  hpPerCycle?: number; // boosters/repairers: raw HP per cycle before bonuses (shieldBonus / armorDamageAmount)
+  cycleTimeSec?: number; // boosters/repairers: duration / 1000
+  chargedMultiplier?: number; // ancillary armor repairers: chargedArmorDamageMultiplier (3)
+  shieldBoostAmountPct?: number; // amplifiers, Bastion: % to booster amount (stacking-penalized chain)
+  armorRepairAmountPct?: number; // Auxiliary Nano Pump, Bastion: % to repair amount (stacking-penalized chain)
+  shieldBoostDurationPct?: number; // CDOS rig, Bastion: % to booster cycle time (not penalized)
+  armorRepairDurationPct?: number; // Nanobot Accelerator, Bastion: % to repairer cycle time (not penalized)
+  statsFrom?: number; // mutated (Abyssal) modules copy the fixed stats of this T2/T1 type id
+  sdeVerified?: boolean;
 }
 
 /** Selectable target hull archetype for the Equipment Paste-In EHP Calculator dropdown. */
@@ -266,13 +339,23 @@ export interface TargetHullArchetype {
     hullHpMultiplier?: number;
     shieldResistBonus?: Partial<ResistProfile>;
     armorResistBonus?: Partial<ResistProfile>;
+    plateHpBonusMultiplier?: number; // Battleship role: 1.5 = +50% armor plate HP
+    extenderHpBonusMultiplier?: number; // Battleship role: 2.0 = +100% shield extender HP
+    bulkheadExtraBonus?: number; // Battleship role: +5% bulkhead HP
+    shieldBoostBonusPerLevel?: number; // e.g. Golem 0.075 (booster amount per hull skill level)
+    armorRepairBonusPerLevel?: number; // e.g. Paladin 0.075 (repair amount per hull skill level)
   };
-  /** Selectable defensive subsystems (populated for T3 Cruisers: Tengu, Loki, Proteus, Legion). */
+  /**
+   * Selectable defensive subsystems (T3 Cruisers: Tengu, Loki, Proteus, Legion). A defensive
+   * subsystem pasted in the fit wins over FitParseOptions.subsystemTypeId and is applied once.
+   */
   subsystems?: Array<{
     typeId: number;
     names: LocalizedText;
     flatHpBonus?: { shield?: number; armor?: number; hull?: number };
-    hpMultiplier?: { shield?: number; armor?: number; hull?: number };
+    hpMultiplier?: { shield?: number; armor?: number; hull?: number }; // per-level HP bonus at subsystem skill V
+    shieldBoostBonusPerLevel?: number; // e.g. Tengu Amplification Node 0.1
+    armorRepairBonusPerLevel?: number; // e.g. Loki Adaptive Defense Node 0.1
     resistBonus?: {
       shield?: Partial<ResistProfile>;
       armor?: Partial<ResistProfile>;
@@ -287,6 +370,16 @@ export interface FitParseOptions {
   targetSkillLevel: 4 | 5; // Default 5 (Shield Mgmt / Hull Upgrades / Mechanics)
   activeHardeners: "on" | "overheated" | "off";
   assumedRigPresetId?: "none" | "3x-cdfe-t2" | "3x-trimark-t2" | "3x-bulkhead-t2" | "custom";
+  implants?: TargetImplantEffects; // full-set multipliers, e.g. from implantEffectsById("hg-crystal")
+}
+
+/** Final multipliers of a full implant set (set bonus included; not stacking-penalized). */
+export interface TargetImplantEffects {
+  setId: string; // "hg-amulet" | "hg-nirvana" | "hg-crystal" | "hg-asklepian"
+  armorHpMultiplier?: number;
+  shieldHpMultiplier?: number;
+  shieldBoostAmountMultiplier?: number;
+  armorRepairAmountMultiplier?: number;
 }
 
 export interface FitParseResult {
@@ -300,8 +393,46 @@ export interface FitParseResult {
   unrecognizedLines: string[];
   warnings: LocalizedText[]; // e.g. "No rigs detected (Ship Scanner omits rigs)"
 }
+
+/** Repair profile of the same pasted fit (src/engine/repair.ts). */
+declare function computeRepairProfile(
+  rawText: string,
+  hull: TargetHullArchetype,
+  repairCatalog: readonly SdeRepairModule[],
+  options: Pick<FitParseOptions, "targetSkillLevel" | "activeHardeners"> &
+    Partial<Pick<FitParseOptions, "implants" | "subsystemTypeId">>,
+): LocalRepairProfile | undefined;
 ```
+
+### 2.4b High-Grade Implant Sets (`src/data/implant-sets.json`)
+
+Raw SDE dogma for the three full sets the target catalog assumes; multipliers are computed in
+`src/engine/implants.ts`, never stored as magic numbers.
+
+```ts
+export interface ImplantSet {
+  id: "hg-amulet" | "hg-nirvana" | "hg-crystal" | "hg-asklepian";
+  names: LocalizedText; // SDE set name, e.g. High-grade Amulet set / 高级辟邪套装
+  formerNames?: LocalizedText; // pre-rename name (Amulet was "Slave")
+  affects: "armorHp" | "shieldHp" | "shieldBoostAmount" | "armorRepairAmount";
+  bonusAttribute: string; // armorHpBonus | shieldHpBonus | shieldBoostMultiplier | armorRepairBonus
+  setBonusAttribute: string; // implantSetAmulet | ImplantSetNirvana | implantSetGuristas | implantSetSerpentis2
+  implants: Array<{
+    typeId: number;
+    names: LocalizedText;
+    slot: number; // 1-6
+    bonusPct: number; // the implant's own bonus (1..5; Omega 0)
+    setMultiplier: number; // 1.15 (Alpha-Epsilon) or 1.5 (Omega)
+  }>;
+}
 ```
+
+- **Set strength** `S = Π setMultiplier = 1.15^5 × 1.5 = 3.0170`: every implant's set attribute scales
+  (PreMul) the bonus of every implant in the set.
+- **Ship multiplier** `M = Π (1 + bonusPct × S / 100) = 1.5363` for each of the four sets.
+- **Catalog rule**. `defaultImplantSetId(category, repairLayer, hull)` compares `baseDefense` HP after `hullBonuses` for freighters and jump freighters. Jump Freighters V multiplies hull HP by 1.5 and applies the same multiplier to armor on Ark and Anshar or shield on Rhea and Nomad. Freighters use HG Nirvana when shield HP exceeds armor HP after hull bonuses, otherwise HG Amulet. Without hull data the fallback is HG Amulet.
+  Active-tank battleships and cruisers wear HG Crystal (shield booster amount) or HG Asklepian
+  (armor repair amount) by the layer they repair; other targets wear none.
 
 ### 2.5 CONCORD Timing Table (`src/data/concord-timings.json`)
 
@@ -451,6 +582,7 @@ The following official CCP SDE `typeId` and bilingual names have been verified a
 | Gank Destroyer | `16242` | Thrasher | 长尾鲛级 |
 | Stealth Bomber | `12038` | Purifier | 净化级 |
 | Stealth Bomber | `12034` | Hound | 猎犬级 |
+| Attack Battlecruiser | `4302` | Oracle | 预言级 |
 | Attack Battlecruiser | `4308` | Talos | 塔洛斯级 |
 | Attack Battlecruiser (Alpha) | `4310` | Tornado | 龙卷风级 |
 | Jump Freighter | `28850` | Ark | 方舟级 |

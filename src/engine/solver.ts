@@ -1,5 +1,6 @@
 import { resolveResponseWindow, HIGH_SEC_RATINGS } from "./concord";
 import { computeTargetEhp, computeTransmissionFactor, normalizeDamageProfile } from "./damage";
+import { layeredTimeToKill, repairEhpForWindow, repairRate } from "./repair";
 import {
   computeAttackerDamage,
   DEFAULT_GATE_GUN_TTK_SEC,
@@ -176,6 +177,17 @@ export function evaluateSingleAttacker(
   const damageProfile = resolveAttackerDamageProfile(attacker, ammoMap, ammoTypeIdOverride);
   const { responseWindowSec, effectiveWindowSec } = resolveResponseWindow(concordPresets, options);
   const ehp = computeTargetEhp(targetDefense, damageProfile);
+  const repair =
+    options.targetRepair && repairRate(options.targetRepair) > 0
+      ? repairEhpForWindow({
+          repair: options.targetRepair,
+          windowSec: effectiveWindowSec,
+          transmission: ehp[options.targetRepair.layer].transmissionFactor,
+          shieldEhp: ehp.shield.ehp,
+          baseTotalEhp: ehp.totalEhp,
+        })
+      : undefined;
+  const ehpToKill = ehp.totalEhp + (repair?.ehp ?? 0);
 
   const dmgOut = computeAttackerDamage({
     attacker,
@@ -187,7 +199,7 @@ export function evaluateSingleAttacker(
   });
 
   const solved = solveHomogeneousWithStargate(
-    ehp.totalEhp,
+    ehpToKill,
     dmgOut.damagePerShip,
     attacker,
     effectiveWindowSec,
@@ -197,8 +209,8 @@ export function evaluateSingleAttacker(
   );
 
   const overkillPercent =
-    Number.isFinite(solved.pilotsRequired) && ehp.totalEhp > 0 && solved.pilotsRequired > 0
-      ? (solved.totalDamageAtRequired / ehp.totalEhp - 1) * 100
+    Number.isFinite(solved.pilotsRequired) && ehpToKill > 0 && solved.pilotsRequired > 0
+      ? (solved.totalDamageAtRequired / ehpToKill - 1) * 100
       : 0;
 
   const totalFleetCostIsk = Number.isFinite(solved.pilotsRequired)
@@ -206,8 +218,8 @@ export function evaluateSingleAttacker(
     : Number.POSITIVE_INFINITY;
 
   const iskPerMillionEhp =
-    Number.isFinite(totalFleetCostIsk) && ehp.totalEhp > 0
-      ? totalFleetCostIsk / (ehp.totalEhp / 1_000_000)
+    Number.isFinite(totalFleetCostIsk) && ehpToKill > 0
+      ? totalFleetCostIsk / (ehpToKill / 1_000_000)
       : Number.POSITIVE_INFINITY;
 
   const dropProb = options.lootDropProbability > 0 ? options.lootDropProbability : 0.5;
@@ -226,6 +238,7 @@ export function evaluateSingleAttacker(
     armor: ehp.armor,
     hull: ehp.hull,
     totalEhp: ehp.totalEhp,
+    ...(repair ? { repair } : {}),
     pilotsExact: solved.pilotsExact,
     pilotsRequired: solved.pilotsRequired,
     overkillPercent,
@@ -408,26 +421,32 @@ function evaluateTotalsAgainstDefense(
 
   const ehp = computeTargetEhp(targetDefense, combinedDamageProfile);
 
-  const shieldTime =
-    targetDefense.shield.hp <= 0
-      ? 0
-      : effShieldDps > 0
-        ? targetDefense.shield.hp / effShieldDps
-        : Number.POSITIVE_INFINITY;
-  const armorTime =
-    targetDefense.armor.hp <= 0
-      ? 0
-      : effArmorDps > 0
-        ? targetDefense.armor.hp / effArmorDps
-        : Number.POSITIVE_INFINITY;
-  const hullTime =
-    targetDefense.hull.hp <= 0
-      ? 0
-      : effHullDps > 0
-        ? targetDefense.hull.hp / effHullDps
-        : Number.POSITIVE_INFINITY;
+  const targetRepair =
+    options.targetRepair && repairRate(options.targetRepair) > 0 ? options.targetRepair : undefined;
+  const timing = layeredTimeToKill(
+    {
+      shield: { hp: targetDefense.shield.hp, effDps: effShieldDps },
+      armor: { hp: targetDefense.armor.hp, effDps: effArmorDps },
+      hull: { hp: targetDefense.hull.hp, effDps: effHullDps },
+    },
+    targetRepair,
+    effectiveWindowSec,
+  );
+  const shieldTime = timing.shieldTimeSec;
+  const armorTime = timing.armorTimeSec;
+  const hullTime = timing.hullTimeSec;
+  const repair = targetRepair
+    ? {
+        layer: targetRepair.layer,
+        rateHpS: repairRate(targetRepair),
+        activeSec: timing.repairActiveSec,
+        ehp:
+          (repairRate(targetRepair) * timing.repairActiveSec) /
+          ehp[targetRepair.layer].transmissionFactor,
+      }
+    : undefined;
 
-  const ttkSec = shieldTime + armorTime + hullTime;
+  const ttkSec = timing.ttkSec;
   const canKill = Number.isFinite(ttkSec) && ttkSec <= effectiveWindowSec + EPSILON;
   const timeMarginSec = Number.isFinite(ttkSec) ? effectiveWindowSec - ttkSec : Number.NEGATIVE_INFINITY;
 
@@ -446,6 +465,8 @@ function evaluateTotalsAgainstDefense(
     ttkSec,
     canKill,
     timeMarginSec,
+    tankHolds: timing.tankHolds,
+    ...(repair ? { repair } : {}),
     gateGunShipsKilled,
     totalFleetCostIsk,
     breakevenLootIsk,

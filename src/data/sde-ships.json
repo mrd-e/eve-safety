@@ -6,6 +6,46 @@
   },
   "ships": [
     {
+      "typeId": 4302,
+      "groupId": 1201,
+      "names": {
+        "en": "Oracle",
+        "zh": "预言级"
+      },
+      "roleClass": "attack-battlecruiser",
+      "baseDefense": {
+        "shield": {
+          "hp": 1575.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2160.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.2
+          }
+        },
+        "hull": {
+          "hp": 1980.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 210.0,
+      "shieldRechargeRateMs": 1400000.0
+    },
+    {
       "typeId": 4308,
       "groupId": 1201,
       "names": {
@@ -767,6 +807,47 @@
       "battleshipPlateHPBonus": 50.0,
       "battleshipExtenderHPBonus": 100.0,
       "battleshipBulkheadHPModifierBonus": 0.05
+    },
+    {
+      "typeId": 17715,
+      "groupId": 26,
+      "names": {
+        "en": "Gila",
+        "zh": "毒蜥级"
+      },
+      "roleClass": "cruiser",
+      "baseDefense": {
+        "shield": {
+          "hp": 3200.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2200.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 2490.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 145.0,
+      "shieldRechargeRateMs": 1250000.0,
+      "sdeVerified": false
     },
     {
       "typeId": 17726,
@@ -2077,6 +2158,49 @@
       },
       "signatureRadiusM": 300.0,
       "shieldRechargeRateMs": 1800000.0
+    },
+    {
+      "typeId": 47271,
+      "groupId": 27,
+      "names": {
+        "en": "Leshak",
+        "zh": "勒沙克级"
+      },
+      "roleClass": "faction-battleship",
+      "baseDefense": {
+        "shield": {
+          "hp": 3850.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 11550.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.2
+          }
+        },
+        "hull": {
+          "hp": 8800.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 370.0,
+      "shieldRechargeRateMs": 2500000.0,
+      "battleshipPlateHPBonus": 50.0,
+      "battleshipExtenderHPBonus": 100.0,
+      "battleshipBulkheadHPModifierBonus": 0.05
     }
   ]
 }

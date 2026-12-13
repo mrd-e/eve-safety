@@ -19,7 +19,7 @@ This roadmap sequences implementation into small, independently verifiable phase
 - [x] Implement `scripts/sync_sde.py` (CLI/env-configured) to export curated `src/data/sde-ships.json`, `src/data/sde-ammo.json`, and `src/data/sde-tank-modules.json` with official EN/ZH names and base defense/damage/tank attributes
 - [x] Populate initial curated datasets:
   - `src/data/concord-timings.json` (`conservative`, `theoretical`, `on_grid`)
-  - `src/data/attacker-presets.json` (11 core gank ships + Tornado) calibrated to the confirmed **`gank-standard`** skill baseline (`All V` except `Weapon Specialization III`, `Surgical Strike III`, `Rigging IV`)
+  - `src/data/attacker-presets.json` (12 core gank fits + Tornado) calibrated to the confirmed **`gank-standard`** skill baseline (`All V` except `Weapon Specialization III`, `Surgical Strike III`, `Rigging IV`)
   - `src/data/target-presets.json` prioritizing **Coated Ark & JFs**, **Orcas**, **Marauders** (`Paladin`/`Kronos`/`Vargur`/`Golem`), **Faction Battleships** (grouped baseline + dedicated **Nestor**), **Freighters**, **Mining Barges/Exhumers**, and **DSTs**
   - `src/data/target-hull-archetypes.json` for the Equipment Paste-In dropdown (`Orca`, `T3 Cruisers` with Defensive Subsystems, `Mining Barges/Exhumers`, `Marauders`, grouped `Faction Battleship`, dedicated `Nestor`, plus Freighters/JFs/DSTs)
 - [x] Implement pure `src/engine/` modules (`types.ts`, `damage.ts`, `fitter.ts`, `concord.ts`, `volley.ts`, `solver.ts`)
@@ -32,9 +32,9 @@ This roadmap sequences implementation into small, independently verifiable phase
 - [x] App shell (`HashRouter`) & responsive dark tactical layout with top navigation for the 4 sections and instant `EN / 简体中文` switcher
 - [x] GitHub Actions workflow (`.github/workflows/deploy.yml`) running `vitest run` + `vite build` and deploying to GitHub Pages
 - [x] `localStorage` persistence layer (`src/storage/`) with schema migration (`schemaVersion: 1`) and optional dual-name display toggle (`方舟级 / Ark`)
-- [x] **Calculator — Quick Security Matrix:** Target selector, 0.5–1.0 Pulled/Unpulled pilot-count heatmap, side-by-side comparison of all 11+ gank ships, ISK cost & 50% loot breakeven
+- [x] **Calculator — Quick Security Matrix:** Target selector, 0.5–1.0 Pulled/Unpulled pilot-count heatmap, side-by-side comparison of all gank fits, ISK cost & 50% loot breakeven
 - [x] **Calculator — Target Fit Paste-In & EHP Inspector:** Select target hull from dropdown (`Orca`, `T3 Cruisers`, `Mining Barges/Exhumers`, `Marauders`, grouped `Faction Battleship`, `Nestor`, etc.), paste Ship Scanner / EFT equipment list (EN or ZH), toggle Active Hardeners (`ON / Overheated / OFF`) & assumed rigs, inspect fitted HP/resists and damage-type weakness
-- [x] **Guides Reader (Sections 2–4):** Markdown loader, bilingual slug switching, fallback banner for partial translations, tag display, and starter bilingual guides for `强暴教程`, `诈骗教程`, and `骗权限洗机库教程`
+- [x] **Guides Reader (Sections 2–4):** Markdown loader, bilingual slug switching, fallback banner for partial translations, tag display, and starter bilingual guides for `强暴教程`, `诈骗教程`, and `洗机库教程`
 
 ## Phase 3 — Mixed-Fleet Composer, Fit Workbench & Shareable Links
 

@@ -14310,6 +14310,39 @@
       }
     },
     {
+      "typeId": 33400,
+      "names": {
+        "en": "Bastion Module I",
+        "zh": "堡垒装备 I"
+      },
+      "category": "siege-module",
+      "slot": "high",
+      "isActive": true,
+      "stackingExempt": false,
+      "resistBonus": {
+        "shield": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        },
+        "armor": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        },
+        "hull": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        }
+      },
+      "overheatResistMultiplier": 1,
+      "sdeVerified": false
+    },
+    {
       "typeId": 33890,
       "names": {
         "en": "Small Transverse Bulkhead I",
@@ -15134,8 +15167,10 @@
       "isActive": false,
       "stackingExempt": true,
       "flatHpBonus": {
-        "shield": 300.0
-      }
+        "shield": 300.0,
+        "hull": 600.0
+      },
+      "armorRepairBonusPerLevel": 0.075
     },
     {
       "typeId": 45587,
@@ -15149,6 +15184,9 @@
       "stackingExempt": true,
       "flatHpBonus": {
         "armor": 1500.0
+      },
+      "hpMultiplier": {
+        "armor": 1.25
       }
     },
     {
@@ -15164,7 +15202,8 @@
       "flatHpBonus": {
         "shield": 100.0,
         "armor": 500.0
-      }
+      },
+      "armorRepairBonusPerLevel": 0.1
     },
     {
       "typeId": 45589,
@@ -15177,8 +15216,10 @@
       "isActive": false,
       "stackingExempt": true,
       "flatHpBonus": {
-        "armor": 300.0
-      }
+        "armor": 300.0,
+        "hull": 600.0
+      },
+      "shieldBoostBonusPerLevel": 0.075
     },
     {
       "typeId": 45590,
@@ -15192,6 +15233,9 @@
       "stackingExempt": true,
       "flatHpBonus": {
         "shield": 1000.0
+      },
+      "hpMultiplier": {
+        "shield": 1.25
       }
     },
     {
@@ -15207,7 +15251,8 @@
       "flatHpBonus": {
         "shield": 500.0,
         "armor": 100.0
-      }
+      },
+      "shieldBoostBonusPerLevel": 0.1
     },
     {
       "typeId": 45592,
@@ -15220,8 +15265,10 @@
       "isActive": false,
       "stackingExempt": true,
       "flatHpBonus": {
-        "shield": 500.0
-      }
+        "shield": 500.0,
+        "hull": 600.0
+      },
+      "armorRepairBonusPerLevel": 0.075
     },
     {
       "typeId": 45593,
@@ -15235,6 +15282,9 @@
       "stackingExempt": true,
       "flatHpBonus": {
         "armor": 1000.0
+      },
+      "hpMultiplier": {
+        "armor": 1.25
       }
     },
     {
@@ -15250,7 +15300,24 @@
       "flatHpBonus": {
         "shield": 100.0,
         "armor": 500.0
-      }
+      },
+      "armorRepairBonusPerLevel": 0.1
+    },
+    {
+      "typeId": 45595,
+      "names": {
+        "en": "Loki Defensive - Covert Reconfiguration",
+        "zh": "洛基防御 - 隐形优化器"
+      },
+      "category": "t3-defensive-subsystem",
+      "slot": "subsystem",
+      "isActive": false,
+      "stackingExempt": true,
+      "flatHpBonus": {
+        "hull": 1000.0
+      },
+      "shieldBoostBonusPerLevel": 0.075,
+      "armorRepairBonusPerLevel": 0.075
     },
     {
       "typeId": 45596,
@@ -15265,6 +15332,10 @@
       "flatHpBonus": {
         "shield": 600.0,
         "armor": 600.0
+      },
+      "hpMultiplier": {
+        "shield": 1.25,
+        "armor": 1.25
       }
     },
     {
@@ -15279,8 +15350,11 @@
       "stackingExempt": true,
       "flatHpBonus": {
         "shield": 300.0,
-        "armor": 300.0
-      }
+        "armor": 300.0,
+        "hull": 100.0
+      },
+      "shieldBoostBonusPerLevel": 0.1,
+      "armorRepairBonusPerLevel": 0.1
     },
     {
       "typeId": 47254,
@@ -15640,6 +15714,138 @@
       "hpMultiplier": {
         "hull": 0.85
       }
+    },
+    {
+      "typeId": 93999,
+      "names": {
+        "en": "Imperial Navy Bastion Module",
+        "zh": "帝国海军堡垒装备"
+      },
+      "category": "siege-module",
+      "slot": "high",
+      "isActive": true,
+      "stackingExempt": false,
+      "resistBonus": {
+        "shield": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        },
+        "armor": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        },
+        "hull": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        }
+      },
+      "overheatResistMultiplier": 1,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 94008,
+      "names": {
+        "en": "Republic Fleet Bastion Module",
+        "zh": "共和舰队堡垒装备"
+      },
+      "category": "siege-module",
+      "slot": "high",
+      "isActive": true,
+      "stackingExempt": false,
+      "resistBonus": {
+        "shield": {
+          "em": 0.4,
+          "thermal": 0.4,
+          "kinetic": 0.4,
+          "explosive": 0.4
+        },
+        "armor": {
+          "em": 0.4,
+          "thermal": 0.4,
+          "kinetic": 0.4,
+          "explosive": 0.4
+        },
+        "hull": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        }
+      },
+      "overheatResistMultiplier": 1,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 94009,
+      "names": {
+        "en": "Federation Navy Bastion Module",
+        "zh": "联邦海军堡垒装备"
+      },
+      "category": "siege-module",
+      "slot": "high",
+      "isActive": true,
+      "stackingExempt": false,
+      "resistBonus": {
+        "shield": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        },
+        "armor": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        },
+        "hull": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        }
+      },
+      "overheatResistMultiplier": 1,
+      "sdeVerified": false
+    },
+    {
+      "typeId": 94010,
+      "names": {
+        "en": "Caldari Navy Bastion Module",
+        "zh": "加达里海军堡垒装备"
+      },
+      "category": "siege-module",
+      "slot": "high",
+      "isActive": true,
+      "stackingExempt": false,
+      "resistBonus": {
+        "shield": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        },
+        "armor": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        },
+        "hull": {
+          "em": 0.3,
+          "thermal": 0.3,
+          "kinetic": 0.3,
+          "explosive": 0.3
+        }
+      },
+      "overheatResistMultiplier": 1,
+      "sdeVerified": false
     },
     {
       "typeId": 95414,

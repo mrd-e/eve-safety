@@ -3,6 +3,7 @@ import type { AttackerPreset } from "../../engine/types";
 import { ammoByTypeId, attackerPresets } from "../../data";
 import { useAppState } from "../../i18n/context";
 import { getAttackerBadge, ShipIcon } from "../../components/ShipIcon";
+import { NumberInput } from "../../components/NumberInput";
 import { formatNumber } from "../../utils/format";
 
 interface Props {
@@ -95,9 +96,8 @@ export function GankFitsTab({
               const fitOverride = overrides[attacker.id];
               const isEdited = Boolean(fitOverride && Object.keys(fitOverride).length > 0);
 
-              const handleDphChange = (raw: string) => {
-                const nextVolley = Number(raw);
-                if (!Number.isFinite(nextVolley) || nextVolley <= 0) return;
+              // NumberInput only commits finite values inside each field's [min, max].
+              const handleDphChange = (nextVolley: number) => {
                 const rof = attacker.cycleTimeSec > 0 ? attacker.cycleTimeSec : 1;
                 onUpdateFit(attacker.id, {
                   volley: nextVolley,
@@ -105,18 +105,14 @@ export function GankFitsTab({
                 });
               };
 
-              const handleRofChange = (raw: string) => {
-                const nextRof = Number(raw);
-                if (!Number.isFinite(nextRof) || nextRof < 0.2) return;
+              const handleRofChange = (nextRof: number) => {
                 onUpdateFit(attacker.id, {
                   cycleTimeSec: nextRof,
                   dps: Math.round((attacker.volley / nextRof) * 10) / 10,
                 });
               };
 
-              const handleCostMChange = (raw: string) => {
-                const nextCostM = Number(raw);
-                if (!Number.isFinite(nextCostM) || nextCostM < 0) return;
+              const handleCostMChange = (nextCostM: number) => {
                 onUpdateFit(attacker.id, {
                   estimatedCostIsk: Math.round(nextCostM * 1_000_000),
                 });
@@ -138,7 +134,7 @@ export function GankFitsTab({
                           ? "border-slate-700 bg-slate-900 text-slate-500 hover:text-slate-200"
                           : "border-cyan-500/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25"
                       }`}
-                      title={isHidden ? "Show in matrix" : "Hide from matrix"}
+                      title={isHidden ? tf.showInMatrix : tf.hideFromMatrix}
                     >
                       {isHidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -173,12 +169,11 @@ export function GankFitsTab({
                   </td>
 
                   <td className="py-2.5 px-2 text-right">
-                    <input
-                      type="number"
+                    <NumberInput
                       min={1}
                       step={10}
                       value={attacker.volley}
-                      onChange={(e) => handleDphChange(e.target.value)}
+                      onCommit={handleDphChange}
                       aria-label={`${attacker.label[locale]} DPH`}
                       className={`w-28 rounded-md border px-2 py-1.5 text-right num-mono text-xs text-slate-100 focus:border-cyan-400 focus:outline-none ${
                         fitOverride?.volley !== undefined
@@ -188,19 +183,18 @@ export function GankFitsTab({
                     />
                     {base && fitOverride?.volley !== undefined && (
                       <div className="text-[10px] text-slate-500 num-mono mt-0.5">
-                        def: {formatNumber(base.volley)}
+                        {tf.defaultPrefix}: {formatNumber(base.volley)}
                       </div>
                     )}
                   </td>
 
                   <td className="py-2.5 px-2 text-right">
-                    <input
-                      type="number"
+                    <NumberInput
                       min={0.2}
                       max={60}
                       step={0.05}
                       value={attacker.cycleTimeSec}
-                      onChange={(e) => handleRofChange(e.target.value)}
+                      onCommit={handleRofChange}
                       aria-label={`${attacker.label[locale]} ROF`}
                       className={`w-24 rounded-md border px-2 py-1.5 text-right num-mono text-xs text-slate-100 focus:border-cyan-400 focus:outline-none ${
                         fitOverride?.cycleTimeSec !== undefined
@@ -210,7 +204,7 @@ export function GankFitsTab({
                     />
                     {base && fitOverride?.cycleTimeSec !== undefined && (
                       <div className="text-[10px] text-slate-500 num-mono mt-0.5">
-                        def: {base.cycleTimeSec}s
+                        {tf.defaultPrefix}: {base.cycleTimeSec}s
                       </div>
                     )}
                   </td>
@@ -220,12 +214,11 @@ export function GankFitsTab({
                   </td>
 
                   <td className="py-2.5 px-2 text-right">
-                    <input
-                      type="number"
+                    <NumberInput
                       min={0}
                       step={0.5}
                       value={Number((attacker.estimatedCostIsk / 1_000_000).toFixed(2))}
-                      onChange={(e) => handleCostMChange(e.target.value)}
+                      onCommit={handleCostMChange}
                       aria-label={`${attacker.label[locale]} Cost M ISK`}
                       className={`w-24 rounded-md border px-2 py-1.5 text-right num-mono text-xs text-slate-100 focus:border-cyan-400 focus:outline-none ${
                         fitOverride?.estimatedCostIsk !== undefined

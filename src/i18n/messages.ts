@@ -1,4 +1,4 @@
-import type { Locale } from "../engine/types";
+import type { Locale, TargetCatalogGroupId, TargetVariantId } from "../engine/types";
 
 export interface UiMessages {
   brandSub: string;
@@ -10,10 +10,17 @@ export interface UiMessages {
     aiko: string;
   };
   dualNamesToggle: string;
+  dualNamesTitle: string;
   storageNotice: string;
+  ccpDisclaimer: string;
+  /** Footer invitation to the community channel that helps improve the site. */
+  communityInvite: string;
   exportConfig: string;
   importConfig: string;
   resetConfig: string;
+  resetConfirm: string;
+  importSuccess: string;
+  importInvalid: string;
   calc: {
     title: string;
     subtitle: string;
@@ -22,6 +29,35 @@ export interface UiMessages {
     tabMixedFleet: string;
     tabGankFits: string;
     targetSelect: string;
+    targetGroups: Record<TargetCatalogGroupId, string>;
+    variants: Record<TargetVariantId, string>;
+    sidebar: {
+      heading: string;
+      searchLabel: string;
+      searchPlaceholder: string;
+      clearSearch: string;
+      noMatches: string;
+      savedGroup: string;
+      changeTarget: string;
+      closeDrawer: string;
+      variantGroupLabel: string;
+    };
+    repair: {
+      heading: string;
+      rateLabel: string;
+      addedEhpLabel: string;
+      baseEhpLabel: string;
+      activeSecSuffix: string;
+      shieldRep: string;
+      armorRep: string;
+      hpPerSec: string;
+      cycleFormat: string;
+      tankHolds: string;
+      tankHoldsHint: string;
+      sampleWindowLabel: string;
+      sampleKillsSuffix: string;
+      pastedRepairBadge: string;
+    };
     targetGroupFreighters: string;
     targetGroupOther: string;
     freighterHullLabel: string;
@@ -32,6 +68,15 @@ export interface UiMessages {
     optGroupJf: string;
     optGroupFreighter: string;
     optGroupBowhead: string;
+    optGroupPresets: string;
+    unsavedTag: string;
+    editedSuffix: string;
+    manualEditAssumption: string;
+    copyLink: string;
+    copyLinkHint: string;
+    linkCopied: string;
+    linkCopyFailed: string;
+    colHeaderHint: string;
     attackerSelect: string;
     ammoSelect: string;
     securitySelect: string;
@@ -77,10 +122,14 @@ export interface UiMessages {
       resetOne: string;
       editedBadge: string;
       hiddenCount: string;
+      defaultPrefix: string;
+      showInMatrix: string;
+      hideFromMatrix: string;
     };
     audit: {
       heading: string;
       subheading: string;
+      assumptionsLabel: string;
       colLayer: string;
       colRawHp: string;
       colOmniEhp: string;
@@ -108,6 +157,19 @@ export interface UiMessages {
     colBreakeven: string;
     shotsSuffix: string;
     pilotsSuffix: string;
+    flightSuffix: string;
+    perShipSuffix: string;
+    layerShort: {
+      shield: string;
+      armor: string;
+      hull: string;
+    };
+    damageShort: {
+      em: string;
+      thermal: string;
+      kinetic: string;
+      explosive: string;
+    };
     impossibleFlight: string;
     targetInspector: {
       modePaste: string;
@@ -123,6 +185,9 @@ export interface UiMessages {
       hardenerOff: string;
       assumedRigs: string;
       rigNone: string;
+      implants: string;
+      implantAuto: string;
+      implantNone: string;
       rigCdfe: string;
       rigTrimark: string;
       rigBulkhead: string;
@@ -145,6 +210,10 @@ export interface UiMessages {
       savedTargets: string;
       deleteTarget: string;
       activeTargetBadge: string;
+      voidLabel: string;
+      savedFlash: string;
+      manualHint: string;
+      confirmDelete: string;
     };
     mixed: {
       fixedGroupsHeading: string;
@@ -159,6 +228,8 @@ export interface UiMessages {
       fleetCost: string;
       breakevenLoot: string;
       remove: string;
+      totalPilots: string;
+      timeMargin: string;
     };
   };
   guides: {
@@ -185,19 +256,26 @@ export interface UiMessages {
 
 export const MESSAGES: Record<Locale, UiMessages> = {
   en: {
-    brandSub: "High-Sec Mechanics & Sandbox Reference",
+    brandSub: "High-Sec Mechanics & New Eden Sandbox Guide",
     nav: {
       calculator: "Gank Calculator",
       ganking: "Suicide Ganking Guides",
       scamming: "Scamming Guides",
-      espionage: "Corp Espionage Guides",
+      espionage: "Corp Heist Guides",
       aiko: "Aiko & Safety.",
     },
     dualNamesToggle: "EN + 中文",
-    storageNotice: "Zero-DB static app • Settings & custom targets saved in browser localStorage",
+    dualNamesTitle: "Show both English and Simplified Chinese official SDE names",
+    storageNotice: "Your preferences and custom fits stay saved in this browser.",
+    communityInvite: "Help improve this site: join the Safety. Discord.",
+    ccpDisclaimer:
+      "EVE Online, the EVE logo, and all associated ship icons, game data, and trademarks are the intellectual property of CCP hf. All rights reserved worldwide. This is an independent fan site with no official affiliation or endorsement by CCP Games.",
     exportConfig: "Export JSON",
     importConfig: "Import JSON",
     resetConfig: "Reset",
+    resetConfirm: "Click again to reset all",
+    importSuccess: "Configuration imported",
+    importInvalid: "Invalid configuration JSON file",
     calc: {
       title: "Suicide Gank Calculator",
       subtitle: "Layer-by-layer resistance EHP, discrete volley cycles, CONCORD windows, and Ship Scanner fit estimation.",
@@ -206,6 +284,47 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       tabMixedFleet: "Mixed-Fleet Composer",
       tabGankFits: "Gank Fits (DPH / ROF)",
       targetSelect: "Target Profile",
+      targetGroups: {
+        freighters: "Freighters",
+        barges: "Barges",
+        industrial: "Industrial",
+        battleships: "Battleships",
+        cruisers: "Cruisers",
+      },
+      variants: {
+        max: "Max",
+        mid: "Mid",
+        low: "Low",
+        typical: "Typical",
+        tanked: "Tanked",
+      },
+      sidebar: {
+        heading: "Targets",
+        searchLabel: "Search targets",
+        searchPlaceholder: "Search EN / 中文…",
+        clearSearch: "Clear search",
+        noMatches: "No targets match your search.",
+        savedGroup: "Saved Targets",
+        changeTarget: "Change target",
+        closeDrawer: "Close target picker",
+        variantGroupLabel: "Fit variant",
+      },
+      repair: {
+        heading: "Local Repair",
+        rateLabel: "Repair Rate",
+        addedEhpLabel: "Repair EHP",
+        baseEhpLabel: "Buffer EHP",
+        activeSecSuffix: "active",
+        shieldRep: "Shield Booster",
+        armorRep: "Armor Repairer",
+        hpPerSec: "HP/s",
+        cycleFormat: "cycle",
+        tankHolds: "TANK HOLDS",
+        tankHoldsHint: "Target's local repair outpaces this fleet's DPS on the repaired layer.",
+        sampleWindowLabel: "zKillboard sample:",
+        sampleKillsSuffix: "kills",
+        pastedRepairBadge: "Detected Local Repair",
+      },
       targetGroupFreighters: "Freighters / JF / Bowhead",
       targetGroupOther: "Other Ships & Custom",
       freighterHullLabel: "Freighter / JF Hull",
@@ -216,6 +335,15 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       optGroupJf: "Jump Freighters",
       optGroupFreighter: "Standard Freighters",
       optGroupBowhead: "Ship Hauler",
+      optGroupPresets: "Preset Targets",
+      unsavedTag: "unsaved",
+      editedSuffix: " (edited)",
+      manualEditAssumption: "Manually edited target defense profile.",
+      copyLink: "Copy Link",
+      copyLinkHint: "Copy a shareable link to this target, security level, and CONCORD setup",
+      linkCopied: "Link Copied",
+      linkCopyFailed: "Copy this link:",
+      colHeaderHint: "Focus this security level",
       attackerSelect: "Primary Attacker Ship",
       ammoSelect: "Loaded Ammo",
       securitySelect: "System Security",
@@ -225,11 +353,11 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       onGrid: "On-Grid",
       timingPreset: "CONCORD Timing Model",
       damageModel: "Damage Model",
-      modelDiscrete: "Discrete Volley (Recommended)",
-      modelContinuous: "Continuous DPS",
+      modelDiscrete: "Volley",
+      modelContinuous: "DPS",
       safetyMargin: "Safety Buffer (s)",
       attrition: "ECM / Attrition Loss (%)",
-      advancedMargins: "Margins & Attrition",
+      advancedMargins: "Margins",
       matrixViewPilots: "Pilots",
       matrixViewCost: "Fleet ISK",
       matrixViewBreakeven: "50% Breakeven",
@@ -239,9 +367,9 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       pulledShort: "P",
       unpulledShort: "NP",
       windowSelect: "CONCORD Window",
-      stargateLabel: "Engagement Location",
-      stargateOff: "Off-Gate (Belt / Undock)",
-      stargateOn: "On Stargate (Sentry Guns)",
+      stargateLabel: "Location",
+      stargateOff: "Off-Gate",
+      stargateOn: "On Gate",
       stargateHint:
         "Gate sentry guns kill fragile hulls sequentially (~3.5s Polarized Bomber, ~5s T2 Bomber, ~7s Destroyer, ~12s Polarized Talos, ~26s T2 Talos), reducing fleet DPS.",
       gateGunLossLabel: "Gate Gun Attrition",
@@ -263,10 +391,14 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         resetOne: "Reset",
         editedBadge: "Edited",
         hiddenCount: "visible",
+        defaultPrefix: "default",
+        showInMatrix: "Show in matrix",
+        hideFromMatrix: "Hide from matrix",
       },
       audit: {
         heading: "Active Target Stats Audit — HP, Resistances & EHP",
         subheading: "Review raw HP, all 12 resistances, and exact calculated EHP by damage profile for the active target.",
+        assumptionsLabel: "Preset assumptions:",
         colLayer: "Layer",
         colRawHp: "Raw HP",
         colOmniEhp: "Omni EHP",
@@ -277,7 +409,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         editTargetBtn: "Edit Target Stats",
       },
       skillBaselineBanner:
-        "Conservative CONCORD timers (Pulled +5s) • Default attacker skills: All V except Weapon Spec III, Surgical Strike III, Rigging IV (0% implants, overheated).",
+        "Default attacker skills: All V except Weapon Spec III, Surgical Strike III, Rigging IV (0% implants, overheated).",
       matrixHeading: "Security Status × CONCORD State Matrix",
       matrixSubheading: "Required pilots (ceiling & exact) for the selected attacker ship across 0.5–1.0 high-sec.",
       allShipsHeading: "All Gank Ships Comparison",
@@ -295,6 +427,19 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       colBreakeven: "50% Drop Breakeven",
       shotsSuffix: "shots",
       pilotsSuffix: "pilots",
+      flightSuffix: "flight",
+      perShipSuffix: "/ ship",
+      layerShort: {
+        shield: "S",
+        armor: "A",
+        hull: "H",
+      },
+      damageShort: {
+        em: "EM",
+        thermal: "TH",
+        kinetic: "KI",
+        explosive: "EX",
+      },
       impossibleFlight: "Flight > Window",
       targetInspector: {
         modePaste: "Ship Scanner / EFT Paste-In",
@@ -310,6 +455,9 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         hardenerOff: "Inactive (OFF / AFK)",
         assumedRigs: "Assumed Rigs (if none scanned)",
         rigNone: "None (0 Rigs)",
+        implants: "Target Implants",
+        implantAuto: "Auto (catalog rule)",
+        implantNone: "None",
         rigCdfe: "3× CDFE II (+15% Shield)",
         rigTrimark: "3× Trimark II (+15% Armor)",
         rigBulkhead: "3× Bulkhead II (+15% Hull)",
@@ -333,6 +481,11 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         savedTargets: "Saved Local Targets",
         deleteTarget: "Delete",
         activeTargetBadge: "Active Target",
+        voidLabel: "Void",
+        savedFlash: "Saved",
+        manualHint:
+          "Edits apply live to the active target and every tab. Save to Local Targets to keep them after reload.",
+        confirmDelete: "Delete?",
       },
       mixed: {
         fixedGroupsHeading: "Fixed Fleet Groups",
@@ -347,12 +500,14 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         fleetCost: "Total Fleet Cost",
         breakevenLoot: "50% Drop Breakeven",
         remove: "Remove",
+        totalPilots: "Total pilots",
+        timeMargin: "Spare time",
       },
     },
     guides: {
-      eulaBannerTitle: "EVE Online Sandbox & EULA Boundary",
+      eulaBannerTitle: "Official EVE Online Sandbox Playstyles & EULA Boundaries",
       eulaBannerBody:
-        "Suicide ganking, in-game scams, and corporation espionage are officially supported New Eden gameplay. Out-of-game harassment, RMT, impersonating CCP staff, account sharing, and CONCORD-delay exploits are strictly prohibited by CCP's EULA.",
+        "Suicide ganking, in-game scams, and corporation heists are officially supported EVE Online playstyles—in-game strategy and roleplay, never a reflection of real-world character. Always stay strictly within CCP's EULA: no out-of-game harassment, RMT, CCP impersonation, account sharing, rookie starter-system griefing, or CONCORD-delay exploits.",
       allTopics: "Guides",
       readingList: "Articles in Section",
       updatedLabel: "Updated",
@@ -362,37 +517,85 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         advanced: "Advanced",
       },
       openInCalculator: "Open Scenario in Gank Calculator",
-      fallbackEnOnly: "Currently available in English — Simplified Chinese translation pending.",
-      fallbackZhOnly: "当前仅提供简体中文版本 — 英文翻译整理中。",
+      fallbackEnOnly: "Available in English only.",
+      fallbackZhOnly: "Currently available in Simplified Chinese only — English translation pending.",
       sectionDesc: {
-        ganking: "High-sec CONCORD timers, pulling, scanning, bumping, fleet execution, looting, and counterplay.",
-        scamming: "Contract traps, trade-window mechanics, market valuation illusions, and defensive checklists.",
-        espionage: "Corporation role trees, hangar/wallet permissions, operational security, and director defense audits.",
+        ganking: "Official sandbox philosophy, CONCORD timers, pulling, scanning, bumping, fleet execution, looting, and security status recovery.",
+        scamming: "Sanctioned economic mind games, contract traps, trade-window setups, market valuation illusions, and conversational rhetoric.",
+        espionage: "Corp heist culture, role trees, hangar/wallet permissions, share takeovers, infiltration playbooks, and operational security.",
       },
     },
   },
   zh: {
-    brandSub: "高安机制与沙盒玩法参考工具",
+    brandSub: "高安机制与新伊甸沙盒玩法指南",
     nav: {
       calculator: "强暴计算器",
       ganking: "强暴教程",
       scamming: "诈骗教程",
-      espionage: "骗权限洗机库教程",
+      espionage: "洗机库教程",
       aiko: "Aiko 与 Safety.",
     },
     dualNamesToggle: "中英对照",
-    storageNotice: "纯静态零数据库 • 偏好设置与自定义目标保存在浏览器 localStorage",
+    dualNamesTitle: "同时显示中英文官方 SDE 名称",
+    storageNotice: "偏好设置与自定义目标仅保存在本地浏览器，可随时导出备份。",
+    communityInvite: "欢迎加入 QQ 群 1139587684，一起帮助改进本站。",
+    ccpDisclaimer:
+      "EVE Online、EVE 徽标及相关舰船图标、游戏数据与商标均归 CCP hf. 所有并保留全球权利。本站为玩家独立维护的非官方社区站点，与 CCP Games 无官方隶属或背书关系。",
     exportConfig: "导出配置",
     importConfig: "导入配置",
     resetConfig: "重置",
+    resetConfirm: "再次点击确认全部重置",
+    importSuccess: "配置已导入",
+    importInvalid: "配置文件 JSON 格式无效",
     calc: {
       title: "强暴计算器",
-      subtitle: "三层血量抗性伤害分布计算、离散齐射周期、统合部响应窗口与舰船扫描装备粘贴估算。",
-      tabMatrix: "快速安等矩阵",
-      tabTargetFit: "目标装备粘贴与血量分析",
+      subtitle: "三层有效血量与抗性分布、离散齐射周期、统合部响应时间，以及船体扫描配装一键估算。",
+      tabMatrix: "安等速查矩阵",
+      tabTargetFit: "目标配装扫描与 EHP",
       tabMixedFleet: "混合舰队编成",
       tabGankFits: "强暴船配置（DPH / 射速）",
-      targetSelect: "目标船只配置",
+      targetSelect: "选择目标船型",
+      targetGroups: {
+        freighters: "货舰",
+        barges: "采矿船",
+        industrial: "工业舰",
+        battleships: "战列舰",
+        cruisers: "巡洋舰",
+      },
+      variants: {
+        max: "满抗",
+        mid: "裸船",
+        low: "扩容",
+        typical: "常规",
+        tanked: "高抗",
+      },
+      sidebar: {
+        heading: "目标列表",
+        searchLabel: "搜索目标船型",
+        searchPlaceholder: "搜索中英文船名…",
+        clearSearch: "清空搜索",
+        noMatches: "没有匹配的目标船型。",
+        savedGroup: "已保存目标",
+        changeTarget: "切换目标",
+        closeDrawer: "关闭目标列表",
+        variantGroupLabel: "配装档位",
+      },
+      repair: {
+        heading: "本地自修",
+        rateLabel: "自修速率",
+        addedEhpLabel: "自修等效血量",
+        baseEhpLabel: "基础 EHP",
+        activeSecSuffix: "生效",
+        shieldRep: "护盾回充",
+        armorRep: "装甲维修",
+        hpPerSec: "HP/s",
+        cycleFormat: "周期",
+        tankHolds: "自修抗住",
+        tankHoldsHint: "目标本地自修速率已超过当前舰队在该防御层上的有效输出。",
+        sampleWindowLabel: "zKillboard 样本窗口：",
+        sampleKillsSuffix: "条击杀",
+        pastedRepairBadge: "识别到本地自修",
+      },
       targetGroupFreighters: "货舰 / 战略货舰 / 弓头鲸",
       targetGroupOther: "其他舰船 / 自定义",
       freighterHullLabel: "选择货舰 / 战略货舰",
@@ -403,6 +606,15 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       optGroupJf: "战略货舰（JF）",
       optGroupFreighter: "常规货舰",
       optGroupBowhead: "舰船运输舰",
+      optGroupPresets: "预设目标",
+      unsavedTag: "未保存",
+      editedSuffix: "（已修改）",
+      manualEditAssumption: "手动编辑的目标防御属性。",
+      copyLink: "复制链接",
+      copyLinkHint: "复制当前目标、安等与统合部设置的分享链接",
+      linkCopied: "链接已复制",
+      linkCopyFailed: "请手动复制链接：",
+      colHeaderHint: "切换到该安等",
       attackerSelect: "主攻强暴船型",
       ammoSelect: "装填弹药",
       securitySelect: "星系安全等级",
@@ -411,11 +623,11 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       unpulled: "未拉统合部",
       onGrid: "同网格已刷新",
       timingPreset: "统合部时间模型",
-      damageModel: "伤害结算模型",
-      modelDiscrete: "离散齐射周期（推荐）",
-      modelContinuous: "连续 DPS 估算",
+      damageModel: "伤害模型",
+      modelDiscrete: "齐射",
+      modelContinuous: "DPS",
       safetyMargin: "安全冗余（秒）",
-      attrition: "干扰/损耗折减（%）",
+      attrition: "干扰 / 战损折减（%）",
       advancedMargins: "冗余与损耗",
       matrixViewPilots: "所需人数",
       matrixViewCost: "舰队成本",
@@ -426,9 +638,9 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       pulledShort: "拉",
       unpulledShort: "未拉",
       windowSelect: "统合部响应窗口",
-      stargateLabel: "动手位置（星门炮）",
-      stargateOff: "非星门（矿带 / 站口）",
-      stargateOn: "星门强暴（计入星门炮减员）",
+      stargateLabel: "动手位置",
+      stargateOff: "非星门",
+      stargateOn: "星门",
       stargateHint:
         "星门炮会按顺序击毁较脆的强暴船（极化隐轰约 3.5 秒、T2 隐轰约 5 秒、驱逐约 7 秒、极化塔洛斯约 12 秒、T2 塔洛斯约 26 秒），造成有效输出减员。",
       gateGunLossLabel: "星门炮减员",
@@ -438,33 +650,37 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       fits: {
         heading: "强暴船配置管理 — 单轮伤害（DPH）、射速与显示筛选",
         subheading:
-          "可覆盖任意默认强暴船的 DPH（单轮齐射伤害）、射速周期（秒）与单船造价以匹配你的实际 Pyfa 配装，也可隐藏不常用的船型（如龙卷风、塔洛斯或 T1 促进）。DPS 自动按 DPH / 射速 同步更新。",
+          "可自定义任意强暴船的单轮伤害（DPH）、射速周期（秒）与造价以匹配你的 Pyfa 配装，也可隐藏不常用的船型；面板 DPS 会按 DPH / 射速自动更新。",
         colVisible: "显示",
-        colDph: "单轮伤害 (DPH)",
-        colRof: "射速周期 (秒)",
+        colDph: "单轮伤害（DPH）",
+        colRof: "射速周期（秒）",
         colDps: "面板 DPS",
-        colCostM: "造价 (M ISK)",
+        colCostM: "造价（M ISK）",
         colActions: "还原",
         showAll: "全部显示",
         resetAll: "全部恢复默认",
         resetOne: "还原",
         editedBadge: "已改",
         hiddenCount: "已显示",
+        defaultPrefix: "默认",
+        showInMatrix: "在矩阵中显示",
+        hideFromMatrix: "在矩阵中隐藏",
       },
       audit: {
         heading: "当前目标属性核对 — 护盾 / 装甲 / 结构 血量、抗性与有效血量（EHP）",
         subheading: "透明展示当前目标的三层裸血量、全部 12 项抗性及不同伤害属性下的精确 EHP，便于与 Pyfa 或游戏内装配窗口核对。",
+        assumptionsLabel: "预设数据假设（英文原文）：",
         colLayer: "防御层",
-        colRawHp: "裸血量 (HP)",
+        colRawHp: "裸血量（HP）",
         colOmniEhp: "均衡 EHP",
-        colVoidEhp: "涅槃 EHP (动/热)",
+        colVoidEhp: "涅槃 EHP（动/热）",
         colEmEhp: "纯电 EHP",
         colExpEhp: "纯爆 EHP",
         totalRow: "合计",
         editTargetBtn: "编辑目标属性",
       },
       skillBaselineBanner:
-        "默认采用保守统合部时间（拉统合部 +5 秒）• 强暴号默认技能：除武器专精 3 级、外科手术打击 3 级、改装件 4 级外全 5（0% 脑插、超载）。",
+        "强暴号默认技能：除武器专精 3 级、外科手术打击理论 3 级、改装件 4 级外全 5（0% 脑插、超载）。",
       matrixHeading: "安等 × 统合部状态速查矩阵",
       matrixSubheading: "所选强暴船型在 0.5–1.0 高安各响应窗口下所需角色数（向上取整与精确小数）。",
       allShipsHeading: "全强暴船型横向对比",
@@ -482,32 +698,48 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       colBreakeven: "50% 掉落回本线",
       shotsSuffix: "轮",
       pilotsSuffix: "人",
-      impossibleFlight: "飞行时间超窗",
+      flightSuffix: "飞行",
+      perShipSuffix: "/ 船",
+      layerShort: {
+        shield: "盾",
+        armor: "甲",
+        hull: "构",
+      },
+      damageShort: {
+        em: "电",
+        thermal: "热",
+        kinetic: "动",
+        explosive: "爆",
+      },
+      impossibleFlight: "飞行超窗",
       targetInspector: {
-        modePaste: "舰船扫描 / EFT 装备粘贴",
+        modePaste: "船体扫描 / EFT 配装粘贴",
         modeManual: "手动编辑血量与抗性",
         hullSelect: "选择目标船体",
         subsystemSelect: "T3 防御子系统",
-        targetSkillLabel: "目标防御技能假设",
+        targetSkillLabel: "目标防御技能等级",
         skillLvl5: "全 5 级（+25% HP）",
         skillLvl4: "4 级（+20% HP）",
         activeHardeners: "主动抗性装备状态",
         hardenerOn: "开启（ON）",
         hardenerHeated: "超载（Overheated）",
-        hardenerOff: "关闭 / 挂机（OFF）",
-        assumedRigs: "假设改装件（扫描不可见）",
+        hardenerOff: "未开启 / 挂机（OFF）",
+        assumedRigs: "预估改装件（扫描不可见）",
         rigNone: "无（0 改装件）",
-        rigCdfe: "3× 核心防御力场扩张 II（护盾）",
+        implants: "目标植入体",
+        implantAuto: "自动（按目标库规则）",
+        implantNone: "无",
+        rigCdfe: "3× 核心防御力场扩张装置 II（护盾）",
         rigTrimark: "3× 三角装甲聚合器 II（装甲）",
         rigBulkhead: "3× 横贯舱壁 II（结构）",
-        pasteLabel: "粘贴舰船扫描结果或 EFT 配装（支持英文或简体中文）",
+        pasteLabel: "粘贴船体扫描结果或 EFT 配装（支持英文或简体中文）",
         pastePlaceholder:
           "多谱式护盾增强器 II\n多谱式护盾增强器 II\n大型护盾扩展装置 II\n损伤控制 II\n...",
         loadSampleEn: "载入英文示例",
         loadSampleZh: "载入中文示例",
         clearPaste: "清空",
         applyToCalc: "设为当前计算目标",
-        saveCustomTarget: "保存到本地目标库",
+        saveCustomTarget: "保存为自定义目标",
         customNamePlaceholder: "自定义目标名称（如：吉他壕装逆戟鲸）",
         appliedModules: "已识别防御装备",
         ignoredModules: "已忽略非防御装备",
@@ -517,14 +749,18 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         armor: "装甲",
         hull: "结构",
         rawHp: "裸血量",
-        savedTargets: "本地已保存目标",
+        savedTargets: "已保存的自定义目标",
         deleteTarget: "删除",
         activeTargetBadge: "当前计算目标",
+        voidLabel: "涅槃",
+        savedFlash: "已保存",
+        manualHint: "修改会实时作用于当前目标及所有标签页；点击“保存为自定义目标”可在刷新后保留。",
+        confirmDelete: "确认删除？",
       },
       mixed: {
-        fixedGroupsHeading: "已有固定船队编组",
+        fixedGroupsHeading: "固定舰队编组",
         addGroup: "添加船型编组",
-        fillerShip: "用以下船型补足剩余伤害",
+        fillerShip: "补足剩余伤害的船型",
         fillerNeeded: "还需补充角色数",
         ttkVsWindow: "击杀耗时 vs 统合部响应窗口",
         canKill: "可击杀",
@@ -534,12 +770,14 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         fleetCost: "舰队总成本",
         breakevenLoot: "50% 掉落回本货值",
         remove: "移除",
+        totalPilots: "总人数",
+        timeMargin: "剩余时间",
       },
     },
     guides: {
-      eulaBannerTitle: "EVE Online 沙盒玩法与 EULA 合规边界",
+      eulaBannerTitle: "EVE Online 官方沙盒玩法与 EULA 规则边界",
       eulaBannerBody:
-        "高安强暴、游戏内诈骗与军团间谍/洗机库均为 EVE Online 官方允许的沙盒玩法。严禁任何游戏外骚扰、真实货币交易（RMT）、冒充官方人员、共享账号以及恶意卡统合部漏洞等违反 EULA 的行为。",
+        "高安强暴、游戏内诈骗与军团洗机库均为 EVE Online 官方正式允许的沙盒玩法，属于游戏内的策略与博弈而非现实品行问题。请始终严守 CCP 的 EULA 红线：严禁任何游戏外骚扰、真实货币交易（RMT）、冒充官方人员、共享账号、新手出生星系诱导欺诈及恶意卡统合部漏洞。",
       allTopics: "教程目录",
       readingList: "本板块文章",
       updatedLabel: "更新于",
@@ -549,12 +787,12 @@ export const MESSAGES: Record<Locale, UiMessages> = {
         advanced: "高级",
       },
       openInCalculator: "在强暴计算器中打开此场景",
-      fallbackEnOnly: "当前仅提供英文版本 — 简体中文翻译整理中。",
-      fallbackZhOnly: "Currently available in Simplified Chinese — English translation pending.",
+      fallbackEnOnly: "当前仅提供英文版本，简体中文翻译整理中。",
+      fallbackZhOnly: "当前仅提供简体中文版本。",
       sectionDesc: {
-        ganking: "高安统合部响应机制、拉统合部、侦察扫描、撞船、舰队执行、打捞及反强暴指南。",
-        scamming: "合同陷阱、交易窗口机制、市场虚假估值与防骗核对清单。",
-        espionage: "军团权限树、机库与钱包划分、渗透行动安全及军团管理防洗机库审计。",
+        ganking: "高安沙盒玩法导论、统合部响应机制、拉统合部、侦察扫描、撞船、舰队执行、打捞与安等恢复。",
+        scamming: "官方认可的经济博弈导论、合同陷阱、交易窗口手法、市场虚假估值、吉他心理战与口才话术。",
+        espionage: "军团洗机库与卧底艺术导论、权限体系、股份政变、高安与虫洞渗透剧本及行动安全实战。",
       },
     },
   },

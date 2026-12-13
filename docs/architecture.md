@@ -80,7 +80,7 @@ Bilingual support is split into **three clean layers** so game terms remain accu
      - `Gank Calculator` / `强暴计算器`
      - `Suicide Ganking Guides` / `强暴教程`
      - `Scamming Guides` / `诈骗教程`
-     - `Corp Espionage & Heist Guides` / `骗权限洗机库教程`
+     - `Corp Heist Guides` / `洗机库教程`
 2. **SDE Bilingual Entity Catalog (`src/data/sde-entities.json`)**
    - Keyed by CCP `typeId` (e.g., `16240` → `{ en: "Catalyst", zh: "促进级" }`, `28850` → `{ en: "Ark", zh: "方舟级" }`).
    - Guarantees 100% alignment with official international server (Tranquility) Simplified Chinese client names.
@@ -113,7 +113,7 @@ eve-safety/
 │   └── guides/
 │       ├── ganking/                   # Section 2: 强暴教程 (*.en.md, *.zh.md)
 │       ├── scamming/                  # Section 3: 诈骗教程 (*.en.md, *.zh.md)
-│       └── espionage/                 # Section 4: 骗权限洗机库教程 (*.en.md, *.zh.md)
+│       └── espionage/                 # Section 4: 洗机库教程 (*.en.md, *.zh.md)
 ├── src/
 │   ├── engine/                        # Pure TypeScript calculation core (zero UI deps)
 │   │   ├── types.ts                   # Domain interfaces

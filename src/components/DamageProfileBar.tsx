@@ -1,4 +1,5 @@
 import type { DamageProfile } from "../engine/types";
+import { useAppState } from "../i18n/context";
 
 interface Props {
   profile: DamageProfile;
@@ -6,11 +7,13 @@ interface Props {
 }
 
 export function DamageProfileBar({ profile, compact = false }: Props) {
+  const { t } = useAppState();
+  const short = t.calc.damageShort;
   const segments = [
-    { key: "EM", value: profile.em, bg: "bg-sky-400", text: "text-sky-300" },
-    { key: "TH", value: profile.thermal, bg: "bg-rose-400", text: "text-rose-300" },
-    { key: "KI", value: profile.kinetic, bg: "bg-slate-300", text: "text-slate-200" },
-    { key: "EX", value: profile.explosive, bg: "bg-amber-400", text: "text-amber-300" },
+    { key: "em", label: short.em, value: profile.em, bg: "bg-sky-400", text: "text-sky-300" },
+    { key: "thermal", label: short.thermal, value: profile.thermal, bg: "bg-rose-400", text: "text-rose-300" },
+    { key: "kinetic", label: short.kinetic, value: profile.kinetic, bg: "bg-slate-300", text: "text-slate-200" },
+    { key: "explosive", label: short.explosive, value: profile.explosive, bg: "bg-amber-400", text: "text-amber-300" },
   ];
 
   return (
@@ -23,7 +26,7 @@ export function DamageProfileBar({ profile, compact = false }: Props) {
                 key={seg.key}
                 className={seg.bg}
                 style={{ width: `${(seg.value * 100).toFixed(1)}%` }}
-                title={`${seg.key} ${(seg.value * 100).toFixed(1)}%`}
+                title={`${seg.label} ${(seg.value * 100).toFixed(1)}%`}
               />
             ),
         )}
@@ -33,7 +36,7 @@ export function DamageProfileBar({ profile, compact = false }: Props) {
           .filter((s) => s.value > 0.001)
           .map((s) => (
             <span key={s.key} className={s.text}>
-              {s.key} {Math.round(s.value * 100)}%
+              {s.label} {Math.round(s.value * 100)}%
             </span>
           ))}
       </div>

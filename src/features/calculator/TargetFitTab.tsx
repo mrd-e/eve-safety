@@ -1,27 +1,44 @@
-import { useMemo, useState } from "react";
-import { AlertTriangle, Check, ClipboardPaste, Save, Sliders, Trash2 } from "lucide-react";
-import { calculateFittedTarget, computeTargetEhp } from "../../engine";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, Check, ClipboardPaste, Info, Save, Sliders, Trash2 } from "lucide-react";
+import { calculateFittedTarget, computeRepairProfile, computeTargetEhp, repairRate } from "../../engine";
 import type {
   AssumedRigPresetId,
   DefenseLayer,
+  LocalizedText,
   TargetDefense,
   TargetPreset,
 } from "../../engine/types";
-import { sdeTankModules, targetHullArchetypes } from "../../data";
+import {
+  defaultImplantSetId,
+  implantEffectsById,
+  implantSetById,
+  implantSets,
+  sdeRepairModules,
+  sdeTankModules,
+  targetHullArchetypes,
+} from "../../data";
 import { useAppState } from "../../i18n/context";
 import {
   getTargetBadge,
   resolveTargetIconTypeId,
   ShipIcon,
 } from "../../components/ShipIcon";
+import { NumberInput } from "../../components/NumberInput";
+import { Segmented } from "../../components/Segmented";
 import { formatEhp, formatNumber, formatPercent } from "../../utils/format";
+import { LIVE_TARGET_ID, type LiveTarget, type TargetFitMode } from "./types";
 
 interface Props {
-  activeDefense: TargetDefense;
-  activeTargetLabel: string;
+  mode: TargetFitMode;
+  onModeChange: (mode: TargetFitMode) => void;
+  activeTarget: TargetPreset;
   customTargets: readonly TargetPreset[];
-  onApplyDefense: (defense: TargetDefense, label: string) => void;
+  /** Use the parsed paste-in fit as the active (unsaved) target and jump to the matrix. */
+  onUseFit: (target: LiveTarget) => void;
+  /** Live manual edit of the active target's HP / resists (stays on this tab). */
+  onEditDefense: (defense: TargetDefense) => void;
   onSaveCustomTarget: (preset: TargetPreset) => void;
+  onSelectSavedTarget: (id: string) => void;
   onDeleteCustomTarget: (id: string) => void;
 }
 
@@ -44,50 +61,85 @@ const SAMPLE_ZH_SCAN = `多谱式护盾增强器 II
 const WEAKNESS_PROFILES = [
   {
     id: "void",
-    label: { en: "Void (50% Kin / 50% Thm — Catalyst / Talos)", zh: "涅槃 (50% 动 / 50% 热 — 促进 / 塔洛斯)" },
+    label: { en: "Void (50% Kin / 50% Thm — Catalyst / Talos)", zh: "涅槃（50% 动 / 50% 热 — 促进级 / 塔洛斯级）" },
     profile: { em: 0, thermal: 0.5, kinetic: 0.5, explosive: 0 },
   },
   {
     id: "explosive",
-    label: { en: "Explosive (100% Exp — Hound)", zh: "爆炸 (100% 爆 — 猎犬级)" },
+    label: { en: "Explosive (100% Exp — Hound)", zh: "爆炸（100% 爆 — 猎犬级）" },
     profile: { em: 0, thermal: 0, kinetic: 0, explosive: 1 },
   },
   {
     id: "conflag",
-    label: { en: "Conflagration (50% EM / 50% Thm — Coercer)", zh: "爆燃 (50% 电 / 50% 热 — 强制者级)" },
+    label: { en: "Conflagration (50% EM / 50% Thm — Coercer / Oracle)", zh: "爆燃（50% 电 / 50% 热 — 强制者级 / 预言级）" },
     profile: { em: 0.5, thermal: 0.5, kinetic: 0, explosive: 0 },
   },
   {
     id: "em",
-    label: { en: "EM (100% EM — Purifier)", zh: "电磁 (100% 电 — 净化级)" },
+    label: { en: "EM (100% EM — Purifier)", zh: "电磁（100% 电 — 净化级）" },
     profile: { em: 1, thermal: 0, kinetic: 0, explosive: 0 },
   },
 ];
 
 export function TargetFitTab({
-  activeDefense,
-  activeTargetLabel,
+  mode,
+  onModeChange,
+  activeTarget,
   customTargets,
-  onApplyDefense,
+  onUseFit,
+  onEditDefense,
   onSaveCustomTarget,
+  onSelectSavedTarget,
   onDeleteCustomTarget,
 }: Props) {
   const { locale, t, formatEntityName } = useAppState();
   const ti = t.calc.targetInspector;
+  const activeDefense = activeTarget.defense;
+  const activeTargetLabel = activeTarget.label[locale];
 
-  const [mode, setMode] = useState<"paste" | "manual">("paste");
   const [selectedHullId, setSelectedHullId] = useState<string>("orca");
   const [subsystemTypeId, setSubsystemTypeId] = useState<number | undefined>(undefined);
   const [targetSkillLevel, setTargetSkillLevel] = useState<4 | 5>(5);
-  const [activeHardeners, setActiveHardeners] = useState<"on" | "overheated" | "off">("on");
+  // Catalog presets assume every module active with hardeners overheated.
+  const [activeHardeners, setActiveHardeners] = useState<"on" | "overheated" | "off">("overheated");
   const [assumedRigPresetId, setAssumedRigPresetId] = useState<AssumedRigPresetId>("none");
+  const [implantChoice, setImplantChoice] = useState<string>("auto");
   const [pasteText, setPasteText] = useState<string>(SAMPLE_EN_SCAN);
   const [customName, setCustomName] = useState<string>("");
-  const [appliedFlash, setAppliedFlash] = useState<boolean>(false);
+  const [savedFlash, setSavedFlash] = useState<boolean>(false);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const flashTimer = useRef<number | undefined>(undefined);
+  const deleteTimer = useRef<number | undefined>(undefined);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(flashTimer.current);
+      window.clearTimeout(deleteTimer.current);
+    },
+    [],
+  );
 
   const selectedHull = useMemo(
     () => targetHullArchetypes.find((h) => h.id === selectedHullId) ?? targetHullArchetypes[0],
     [selectedHullId],
+  );
+
+  // "Auto" follows the catalog rule, which depends on the layer the pasted fit repairs.
+  const unimplantedRepairLayer = useMemo(
+    () =>
+      computeRepairProfile(pasteText, selectedHull, sdeRepairModules, {
+        targetSkillLevel,
+        activeHardeners,
+        subsystemTypeId,
+      })?.layer,
+    [pasteText, selectedHull, targetSkillLevel, activeHardeners, subsystemTypeId],
+  );
+  const autoImplantSetId = defaultImplantSetId(selectedHull.category, unimplantedRepairLayer, selectedHull);
+  const implantSetId =
+    implantChoice === "auto" ? autoImplantSetId : implantChoice === "none" ? undefined : implantChoice;
+  const implants = useMemo(
+    () => (implantSetId ? implantEffectsById(implantSetId) : undefined),
+    [implantSetId],
   );
 
   const fitResult = useMemo(
@@ -98,8 +150,20 @@ export function TargetFitTab({
         targetSkillLevel,
         activeHardeners,
         assumedRigPresetId,
+        implants,
       }),
-    [pasteText, selectedHull, subsystemTypeId, targetSkillLevel, activeHardeners, assumedRigPresetId],
+    [pasteText, selectedHull, subsystemTypeId, targetSkillLevel, activeHardeners, assumedRigPresetId, implants],
+  );
+
+  const pastedRepair = useMemo(
+    () =>
+      computeRepairProfile(pasteText, selectedHull, sdeRepairModules, {
+        targetSkillLevel,
+        activeHardeners,
+        subsystemTypeId,
+        implants,
+      }),
+    [pasteText, selectedHull, targetSkillLevel, activeHardeners, subsystemTypeId, implants],
   );
 
   const previewDefense = mode === "paste" ? fitResult.defense : activeDefense;
@@ -114,81 +178,122 @@ export function TargetFitTab({
     return { rows, minEhp, maxEhp };
   }, [previewDefense]);
 
+  const pastedFitLabel = (): LocalizedText => {
+    const name = customName.trim();
+    if (name) return { en: name, zh: name };
+    const state = activeHardeners.toUpperCase();
+    return { en: `${selectedHull.names.en} (${state})`, zh: `${selectedHull.names.zh}（${state}）` };
+  };
+
+  const pastedFitAssumptions = () =>
+    `Parsed from pasted equipment on ${selectedHull.names.en} (skills L${targetSkillLevel}, hardeners ${activeHardeners}, rigs ${assumedRigPresetId}, implants ${implantSetId ?? "none"}).`;
+
   const handleApplyFit = () => {
-    const name =
-      customName.trim() ||
-      `${formatEntityName(selectedHull.names)} (${activeHardeners.toUpperCase()})`;
-    onApplyDefense(fitResult.defense, name);
-    setAppliedFlash(true);
-    setTimeout(() => setAppliedFlash(false), 1800);
+    onUseFit({
+      label: pastedFitLabel(),
+      defense: fitResult.defense,
+      shipTypeId: selectedHull.shipTypeId,
+      category: selectedHull.category,
+      activeRep: pastedRepair,
+      assumptions: pastedFitAssumptions(),
+    });
   };
 
   const handleSaveCustom = () => {
-    const labelText =
-      customName.trim() ||
-      `${selectedHull.names.en} (${activeHardeners.toUpperCase()})`;
+    const name = customName.trim();
+    const label: LocalizedText =
+      mode === "paste"
+        ? pastedFitLabel()
+        : name
+          ? { en: name, zh: name }
+          : activeTarget.label;
+    const savedRepair = mode === "paste" ? pastedRepair : activeTarget.activeRep;
     const newPreset: TargetPreset = {
       id: `custom-${Date.now()}`,
-      shipTypeId: selectedHull.shipTypeId,
-      category: selectedHull.category,
-      label: { en: labelText, zh: labelText },
-      tankStyle: "mixed",
+      shipTypeId: mode === "paste" ? selectedHull.shipTypeId : activeTarget.shipTypeId,
+      category: mode === "paste" ? selectedHull.category : activeTarget.category,
+      label,
+      tankStyle: savedRepair ? savedRepair.layer : "mixed",
       defense: previewDefense,
+      ...(savedRepair ? { activeRep: savedRepair } : {}),
       provenance: {
         source: "custom",
         verifiedAt: new Date().toISOString().slice(0, 10),
         assumptions:
-          mode === "paste"
-            ? `Parsed from pasted equipment on ${selectedHull.names.en} (skills L${targetSkillLevel}, hardeners ${activeHardeners}, rigs ${assumedRigPresetId}).`
-            : "Manually edited target defense profile.",
+          mode === "paste" ? pastedFitAssumptions() : "Manually edited target defense profile.",
       },
     };
     onSaveCustomTarget(newPreset);
-    onApplyDefense(newPreset.defense, labelText);
     setCustomName("");
+    setSavedFlash(true);
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setSavedFlash(false), 1800);
+  };
+
+  const handleDeleteClick = (id: string) => {
+    if (pendingDeleteId === id) {
+      setPendingDeleteId(null);
+      onDeleteCustomTarget(id);
+      return;
+    }
+    setPendingDeleteId(id);
+    window.clearTimeout(deleteTimer.current);
+    deleteTimer.current = window.setTimeout(() => setPendingDeleteId(null), 3000);
   };
 
   const updateManualLayer = (
     layerKey: keyof TargetDefense,
     updater: (layer: DefenseLayer) => DefenseLayer,
   ) => {
-    const next: TargetDefense = {
+    onEditDefense({
       ...activeDefense,
       [layerKey]: updater(activeDefense[layerKey]),
-    };
-    onApplyDefense(next, activeTargetLabel);
+    });
   };
+
+  const saveButton = (
+    <button
+      type="button"
+      onClick={handleSaveCustom}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
+        savedFlash
+          ? "border-emerald-500/50 bg-emerald-950/40 text-emerald-200"
+          : "border-cyan-500/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20"
+      }`}
+    >
+      {savedFlash ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
+      {savedFlash ? ti.savedFlash : ti.saveCustomTarget}
+    </button>
+  );
 
   return (
     <div className="space-y-6">
       {/* Mode switch */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-slate-800 bg-[#0f1623] p-1 text-xs">
-          <button
-            type="button"
-            onClick={() => setMode("paste")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors ${
-              mode === "paste"
-                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            <ClipboardPaste className="h-3.5 w-3.5" />
-            {ti.modePaste}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("manual")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors ${
-              mode === "manual"
-                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            <Sliders className="h-3.5 w-3.5" />
-            {ti.modeManual}
-          </button>
-        </div>
+        <Segmented<TargetFitMode>
+          value={mode}
+          onChange={onModeChange}
+          options={[
+            {
+              value: "paste",
+              label: (
+                <>
+                  <ClipboardPaste className="h-3.5 w-3.5" />
+                  {ti.modePaste}
+                </>
+              ),
+            },
+            {
+              value: "manual",
+              label: (
+                <>
+                  <Sliders className="h-3.5 w-3.5" />
+                  {ti.modeManual}
+                </>
+              ),
+            },
+          ]}
+        />
 
         <div className="text-xs text-slate-400">
           {ti.activeTargetBadge}: <span className="text-cyan-300 font-medium">{activeTargetLabel}</span>
@@ -287,6 +392,27 @@ export function TargetFitTab({
                   <option value="3x-bulkhead-t2">{ti.rigBulkhead}</option>
                 </select>
               </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-400 mb-1">
+                  {ti.implants}
+                </label>
+                <select
+                  value={implantChoice}
+                  onChange={(e) => setImplantChoice(e.target.value)}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none"
+                >
+                  <option value="auto">
+                    {ti.implantAuto}: {autoImplantSetId ? formatEntityName(implantSetById.get(autoImplantSetId)!.names) : ti.implantNone}
+                  </option>
+                  <option value="none">{ti.implantNone}</option>
+                  {implantSets.map((set) => (
+                    <option key={set.id} value={set.id}>
+                      {formatEntityName(set.names)}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div>
@@ -349,17 +475,9 @@ export function TargetFitTab({
                 onClick={handleApplyFit}
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400 transition-colors"
               >
-                {appliedFlash ? <Check className="h-4 w-4" /> : null}
                 {ti.applyToCalc}
               </button>
-              <button
-                type="button"
-                onClick={handleSaveCustom}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-sm font-medium text-cyan-200 hover:bg-cyan-500/20 transition-colors"
-              >
-                <Save className="h-4 w-4" />
-                {ti.saveCustomTarget}
-              </button>
+              {saveButton}
             </div>
           </div>
 
@@ -372,6 +490,7 @@ export function TargetFitTab({
                   selectedHull.category,
                 )}
                 alt={formatEntityName(selectedHull.names)}
+                initialsFrom={selectedHull.names.en}
                 badge={getTargetBadge(selectedHull.category)}
                 size="md"
               />
@@ -381,6 +500,27 @@ export function TargetFitTab({
             </div>
 
             <DefenseSummaryTable defense={fitResult.defense} />
+
+            {pastedRepair && (
+              <div className="rounded-lg border border-emerald-500/35 bg-emerald-950/25 px-3 py-2 text-xs space-y-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-emerald-200">
+                    {t.calc.repair.pastedRepairBadge}
+                  </span>
+                  <span className="num-mono font-semibold text-emerald-300">
+                    {repairRate(pastedRepair).toFixed(1)} {t.calc.repair.hpPerSec}
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-400 num-mono">
+                  {pastedRepair.layer === "shield"
+                    ? t.calc.repair.shieldRep
+                    : t.calc.repair.armorRep}
+                  {" • "}
+                  {formatNumber(Math.round(pastedRepair.hpPerCycle))} HP /{" "}
+                  {pastedRepair.cycleTimeSec.toFixed(2)}s
+                </div>
+              </div>
+            )}
 
             <div className="space-y-3 text-xs pt-2 border-t border-slate-800">
               <div>
@@ -441,6 +581,10 @@ export function TargetFitTab({
       ) : (
         /* Manual 3-layer HP & 12-Resist Editor */
         <div className="rounded-xl border border-slate-800 bg-[#0f1623] p-4 sm:p-5 space-y-4">
+          <div className="flex items-start gap-2 text-xs text-slate-400">
+            <Info className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
+            <span>{ti.manualHint}</span>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {(
               [
@@ -458,38 +602,38 @@ export function TargetFitTab({
                   <div className={`text-sm font-semibold ${accent}`}>{label}</div>
                   <div>
                     <label className="block text-[11px] text-slate-400 mb-1">{ti.rawHp}</label>
-                    <input
-                      type="number"
+                    <NumberInput
+                      id={`manual-${key}-hp`}
+                      aria-label={`${label} ${ti.rawHp}`}
                       min={0}
                       step={500}
                       value={Math.round(layer.hp)}
-                      onChange={(e) => {
-                        const hp = Math.max(0, Number(e.target.value) || 0);
-                        updateManualLayer(key, (prev) => ({ ...prev, hp }));
-                      }}
-                      className="w-full rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm num-mono text-slate-100"
+                      onCommit={(hp) => updateManualLayer(key, (prev) => ({ ...prev, hp }))}
+                      className="w-full rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm num-mono text-slate-100 focus:border-cyan-500 focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {(["em", "thermal", "kinetic", "explosive"] as const).map((dmg) => (
                       <div key={dmg}>
-                        <label className="block text-[11px] uppercase text-slate-400 mb-0.5">
-                          {dmg} %
+                        <label
+                          htmlFor={`manual-${key}-${dmg}`}
+                          className="block text-[11px] uppercase text-slate-400 mb-0.5"
+                        >
+                          {t.calc.damageShort[dmg]} %
                         </label>
-                        <input
-                          type="number"
+                        <NumberInput
+                          id={`manual-${key}-${dmg}`}
                           min={0}
-                          max={99}
+                          max={99.9}
                           step={0.5}
                           value={Number((layer.resists[dmg] * 100).toFixed(1))}
-                          onChange={(e) => {
-                            const pct = Math.max(0, Math.min(99.9, Number(e.target.value) || 0));
+                          onCommit={(pct) =>
                             updateManualLayer(key, (prev) => ({
                               ...prev,
                               resists: { ...prev.resists, [dmg]: pct / 100 },
-                            }));
-                          }}
-                          className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs num-mono text-slate-100"
+                            }))
+                          }
+                          className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs num-mono text-slate-100 focus:border-cyan-500 focus:outline-none"
                         />
                       </div>
                     ))}
@@ -505,16 +649,9 @@ export function TargetFitTab({
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
               placeholder={ti.customNamePlaceholder}
-              className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
+              className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
             />
-            <button
-              type="button"
-              onClick={handleSaveCustom}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200 hover:bg-cyan-500/20"
-            >
-              <Save className="h-4 w-4" />
-              {ti.saveCustomTarget}
-            </button>
+            {saveButton}
           </div>
         </div>
       )}
@@ -536,7 +673,8 @@ export function TargetFitTab({
                   <span className="num-mono text-slate-200 font-semibold">
                     {formatEhp(row.ehp.totalEhp)} EHP{" "}
                     <span className="text-slate-500 font-normal">
-                      (S {formatEhp(row.ehp.shield.ehp)} / A {formatEhp(row.ehp.armor.ehp)} / H{" "}
+                      ({t.calc.layerShort.shield} {formatEhp(row.ehp.shield.ehp)} / {t.calc.layerShort.armor}{" "}
+                      {formatEhp(row.ehp.armor.ehp)} / {t.calc.layerShort.hull}{" "}
                       {formatEhp(row.ehp.hull.ehp)})
                     </span>
                   </span>
@@ -567,30 +705,46 @@ export function TargetFitTab({
                 kinetic: 0.5,
                 explosive: 0,
               });
+              const isActive = ct.id === activeTarget.id && activeTarget.id !== LIVE_TARGET_ID;
+              const confirmingDelete = pendingDeleteId === ct.id;
               return (
                 <div
                   key={ct.id}
-                  className="rounded-lg border border-slate-800 bg-[#090d14] p-3 flex items-center justify-between gap-2"
+                  className={`rounded-lg border p-3 flex items-center justify-between gap-2 ${
+                    isActive ? "border-cyan-500/50 bg-cyan-500/10" : "border-slate-800 bg-[#090d14]"
+                  }`}
                 >
                   <button
                     type="button"
-                    onClick={() => onApplyDefense(ct.defense, ct.label[locale])}
+                    aria-pressed={isActive}
+                    onClick={() => onSelectSavedTarget(ct.id)}
                     className="text-left min-w-0 flex-1 hover:text-cyan-300"
                   >
                     <div className="text-sm font-medium text-slate-100 truncate">
                       {ct.label[locale]}
                     </div>
                     <div className="text-xs text-slate-400 num-mono">
-                      {formatEhp(ehpVoid.totalEhp)} EHP (Void)
+                      {formatEhp(ehpVoid.totalEhp)} EHP ({ti.voidLabel})
+                      {ct.activeRep && (
+                        <span className="ml-1.5 text-emerald-300">
+                          • {repairRate(ct.activeRep).toFixed(0)} {t.calc.repair.hpPerSec}
+                        </span>
+                      )}
                     </div>
                   </button>
                   <button
                     type="button"
-                    onClick={() => onDeleteCustomTarget(ct.id)}
-                    className="rounded p-1.5 text-slate-500 hover:bg-rose-950/60 hover:text-rose-300"
+                    onClick={() => handleDeleteClick(ct.id)}
+                    className={`inline-flex items-center gap-1 rounded p-1.5 text-xs transition-colors ${
+                      confirmingDelete
+                        ? "bg-rose-950/70 text-rose-200 border border-rose-500/50 px-2"
+                        : "text-slate-500 hover:bg-rose-950/60 hover:text-rose-300"
+                    }`}
                     title={ti.deleteTarget}
+                    aria-label={`${ti.deleteTarget}: ${ct.label[locale]}`}
                   >
                     <Trash2 className="h-4 w-4" />
+                    {confirmingDelete && <span>{ti.confirmDelete}</span>}
                   </button>
                 </div>
               );
@@ -615,12 +769,12 @@ function DefenseSummaryTable({ defense }: { defense: TargetDefense }) {
     <table className="w-full text-xs border-collapse">
       <thead>
         <tr className="border-b border-slate-800 text-slate-400">
-          <th className="py-1.5 text-left">Layer</th>
+          <th className="py-1.5 text-left">{t.calc.audit.colLayer}</th>
           <th className="py-1.5 text-right">HP</th>
-          <th className="py-1.5 text-right text-sky-400">EM</th>
-          <th className="py-1.5 text-right text-rose-400">TH</th>
-          <th className="py-1.5 text-right text-slate-300">KI</th>
-          <th className="py-1.5 text-right text-amber-400">EX</th>
+          <th className="py-1.5 text-right text-sky-400">{t.calc.damageShort.em}</th>
+          <th className="py-1.5 text-right text-rose-400">{t.calc.damageShort.thermal}</th>
+          <th className="py-1.5 text-right text-slate-300">{t.calc.damageShort.kinetic}</th>
+          <th className="py-1.5 text-right text-amber-400">{t.calc.damageShort.explosive}</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-slate-800/70 num-mono">

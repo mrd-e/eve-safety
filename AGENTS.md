@@ -31,6 +31,13 @@ This document defines the engineering boundaries, data rules, and verification h
    - Any change to calculation formulas, CONCORD timers, or baseline presets must be verified against `docs/calibration-benchmarks.md` (and, once implemented, the automated benchmark test suite in `tests/benchmarks/`).
    - If a benchmark expectation itself was outdated due to an EVE balance patch, update both the preset provenance and the benchmark doc in the same commit with a short changelog note.
 
+6. **Strict Guide Editorial Scope — Practitioner Guides Only (NO Anti-Gank / Anti-Scam / Anti-Heist Content)**
+   - The three guide sections (`ganking`, `scamming`, `espionage`) are strictly **practitioner / offensive playstyle guides** within CCP's EULA (`强暴教程` / `诈骗教程` / `洗机库教程`).
+   - **NEVER** create standalone defensive/counterplay articles (such as hauler anti-gank survival guides, anti-scam buyer checklists, or corporate anti-heist defense guides).
+   - **NEVER** append defensive "countermeasures", "defensive checklists", "how to spot/avoid scams", "survival rules for CEOs", "anti-hijacking red flags", or "给受害者/矿工/CEO 的防骗/防洗机库/反强暴建议" sections to any guide article.
+   - CCP EULA compliance boundaries (legal in-game sandbox rules vs. bannable exploits/out-of-game harassment/rookie griefing) are **required** and stay written from the **practitioner's** perspective (so gankers, scammers, and operatives stay safely inside CCP rules).
+   - Every change under `content/guides/` MUST pass the automated policy test (`tests/engine/guides-policy.test.ts`).
+
 ## Privacy & Hygiene
 
 - Do not commit personal identifiers, local absolute machine paths, API tokens, or character/account credentials into source code, scripts, fixtures, or documentation.

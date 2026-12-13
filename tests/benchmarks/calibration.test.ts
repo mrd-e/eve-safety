@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   calculateFittedTarget,
   computeAttackerDamage,
+  computeRepairProfile,
   computeTargetEhp,
   evaluateMixedFleet,
   evaluateSecurityMatrix,
   evaluateSingleAttacker,
   normalizeDamageProfile,
+  repairRate,
   solveMixedFleetFiller,
   stackingPenalty,
 } from "../../src/engine";
@@ -16,20 +18,46 @@ import type {
   ConcordState,
   HighSecRating,
   SdeTankModule,
+  TargetDefense,
   TargetHullArchetype,
 } from "../../src/engine/types";
 import {
   ammoByTypeId,
   attackerById,
   concordTimingPresets,
+  sdeRepairModules,
   sdeTankModules,
   targetHullArchetypeById,
   targetPresetById,
 } from "../../src/data";
 
 describe("Calibration Benchmarks (docs/calibration-benchmarks.md)", () => {
+  it("models the T2 Oracle with eight pulse lasers and instant EM/thermal volleys", () => {
+    const oracle = attackerById.get("oracle-t2")!;
+    expect(oracle).toMatchObject({ dps: 1392.6, volley: 5501.5, cycleTimeSec: 3.951, flightTimeSec: 0 });
+    expect(oracle.eftFitText?.match(/Mega Pulse Laser II, Conflagration L/g)).toHaveLength(8);
+    expect(ammoByTypeId.get(oracle.defaultAmmoTypeId)?.damageProfile).toEqual({
+      em: 0.5, thermal: 0.5, kinetic: 0, explosive: 0,
+    });
+  });
+
   describe("Benchmark 1: Multi-Profile Layered EHP — Coated Ark", () => {
-    const coatedArk = targetPresetById.get("ark-coated-standard")!;
+    // Frozen synthetic `ark-coated-benchmark` target from the doc: a fixed armor-heavy profile for
+    // the layered-EHP math only. The bundled `ark-coated-standard` preset is built from its own fit
+    // (3x A-Type coatings, HG Amulet) and shares only the shield and hull layers.
+    const coatedArk: { defense: TargetDefense } = {
+      defense: {
+        shield: { hp: 15_000, resists: { em: 0, thermal: 0.2, kinetic: 0.475, explosive: 0.625 } },
+        armor: { hp: 201_000, resists: { em: 0.806, thermal: 0.748, kinetic: 0.746, explosive: 0.768 } },
+        hull: { hp: 225_000, resists: { em: 0.33, thermal: 0.33, kinetic: 0.33, explosive: 0.33 } },
+      },
+    };
+
+    it("shares its shield and hull layers with the bundled Ark Max preset", () => {
+      const preset = targetPresetById.get("ark-coated-standard")!;
+      expect(preset.defense.shield).toEqual(coatedArk.defense.shield);
+      expect(preset.defense.hull).toEqual(coatedArk.defense.hull);
+    });
 
     const cases = [
       {
@@ -505,6 +533,38 @@ describe("Calibration Benchmarks (docs/calibration-benchmarks.md)", () => {
       );
       // Nestor has +20% Amarr BS armor resist bonus on top of base 50% EM -> 60% EM
       expect(nestorPlate.defense.armor.resists.em).toBeCloseTo(0.6, 4);
+    });
+  });
+
+  describe("Benchmark 6: Local Self-Repair Profile — Golem + Bastion (Pyfa Cross-Check)", () => {
+    const golem = targetHullArchetypeById.get("golem")!;
+
+    it("matches Pyfa for Golem + Bastion Module I + Pith X-Type X-Large Shield Booster (all skills V)", () => {
+      const profile = computeRepairProfile(
+        "Bastion Module I\nPith X-Type X-Large Shield Booster",
+        golem,
+        sdeRepairModules,
+        { targetSkillLevel: 5, activeHardeners: "on" },
+      );
+      expect(profile).toBeDefined();
+      expect(profile!.layer).toBe("shield");
+      expect(profile!.hpPerCycle).toBeCloseTo(2032.8, 2);
+      expect(profile!.cycleTimeSec).toBeCloseTo(3.2, 4);
+      expect(repairRate(profile)).toBeCloseTo(635.25, 2);
+    });
+
+    it("stacking-penalizes Shield Boost Amplifier II with Bastion Module I matching Pyfa", () => {
+      const profile = computeRepairProfile(
+        "Bastion Module I\nPith X-Type X-Large Shield Booster\nShield Boost Amplifier II",
+        golem,
+        sdeRepairModules,
+        { targetSkillLevel: 5, activeHardeners: "on" },
+      );
+      expect(profile).toBeDefined();
+      expect(profile!.layer).toBe("shield");
+      expect(profile!.hpPerCycle).toBeCloseTo(2668.83, 2);
+      expect(profile!.cycleTimeSec).toBeCloseTo(3.2, 4);
+      expect(repairRate(profile)).toBeCloseTo(834.01, 2);
     });
   });
 });

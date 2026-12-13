@@ -5,7 +5,9 @@ Reads an official CCP Static Data Export (JSONL zip archive) and generates compa
 versioned JSON datasets in src/data/:
   - sde-ships.json
   - sde-ammo.json
-  - sde-tank-modules.json
+  - sde-tank-modules.json (including Bastion modules as "siege-module")
+  - sde-repair-modules.json (shield boosters, armor repairers, amplifiers, repair rigs, Bastion)
+  - target-hull-archetypes.json
 
 Usage:
   python scripts/sync_sde.py --sde-zip path/to/eve-online-static-data-jsonl.zip --out-dir src/data
@@ -30,6 +32,7 @@ CURATED_SHIPS: dict[int, str] = {
     16242: "destroyer",  # Thrasher
     12038: "stealth-bomber",  # Purifier
     12034: "stealth-bomber",  # Hound
+    4302: "attack-battlecruiser",  # Oracle
     4308: "attack-battlecruiser",  # Talos
     4310: "attack-battlecruiser",  # Tornado
     # Jump Freighters
@@ -84,6 +87,9 @@ CURATED_SHIPS: dict[int, str] = {
     32311: "faction-battleship",  # Typhoon Fleet Issue
     17726: "faction-battleship",  # Apocalypse Navy Issue
     17728: "faction-battleship",  # Megathron Navy Issue
+    47271: "faction-battleship",  # Leshak (Triglavian; excluded from the grouped mean below)
+    # Catalog targets added for the target sidebar (ganked-victim research)
+    17715: "cruiser",  # Gila
 }
 
 CURATED_AMMO: dict[int, tuple[str, str]] = {
@@ -98,6 +104,7 @@ CURATED_AMMO: dict[int, tuple[str, str]] = {
     246: ("energy", "S"),  # Multifrequency S
     23071: ("energy", "S"),  # Imperial Navy Multifrequency S
     12565: ("energy", "S"),  # Conflagration S
+    12816: ("energy", "L"),  # Conflagration L
     # Projectile S / L
     185: ("projectile", "S"),  # EMP S
     184: ("projectile", "S"),  # Phased Plasma S
@@ -111,6 +118,7 @@ CURATED_AMMO: dict[int, tuple[str, str]] = {
     199: ("projectile", "L"),  # Fusion L
     12761: ("projectile", "L"),  # Quake L
     21894: ("projectile", "L"),  # Republic Fleet EMP L
+    20799: ("projectile", "L"),  # Domination EMP L (Tornado gank default)
     21918: ("projectile", "L"),  # Republic Fleet Phased Plasma L
     21902: ("projectile", "L"),  # Republic Fleet Fusion L
     # Torpedoes
@@ -142,7 +150,196 @@ TANK_GROUP_META: dict[int, tuple[str, str, bool, bool]] = {
     765: ("hybrid-tank", "low", False, False),  # Expanded Cargohold (hull HP penalty)
     770: ("hybrid-tank", "low", False, False),  # Shield Flux Coil (shield HP penalty)
     954: ("t3-defensive-subsystem", "subsystem", False, True),
+    515: ("siege-module", "high", True, False),  # Bastion modules only (see is_bastion)
 }
+
+SIEGE_MODULE_GROUP = 515
+
+# Local-repair module groups -> SdeRepairModule.kind (sde-repair-modules.json)
+REPAIR_GROUP_KIND: dict[int, str] = {
+    40: "shield-booster",
+    1156: "ancillary-shield-booster",
+    62: "armor-repairer",
+    1199: "ancillary-armor-repairer",
+    338: "shield-boost-amplifier",
+}
+
+# Repair rigs (groups 773/774): (name fragment, dogma attribute, SdeRepairModule field).
+# Effects verified via ESI dogma on 2026-12-13: CDOS and Nanobot Accelerator change the
+# (stackable) duration; Auxiliary Nano Pump changes the armor repair amount.
+REPAIR_RIG_RULES: list[tuple[str, str, str]] = [
+    ("Core Defense Operational Solidifier", "durationSkillBonus", "shieldBoostDurationPct"),
+    ("Auxiliary Nano Pump", "repairBonus", "armorRepairAmountPct"),
+    ("Nanobot Accelerator", "durationSkillBonus", "armorRepairDurationPct"),
+]
+
+# Hull bonus attributes per archetype, verified against ESI dogma effects on 2026-12-13.
+# (dogma attribute, hullBonuses field). Values are per-level percentages, applied at skill V:
+#   *ResistBonus: -4 -> 0.20 on every damage type; *BonusPerLevel: 7.5 -> 0.075;
+#   shieldHpMultiplier: 6 -> 1.30.
+HULL_SKILL_LEVEL = 5
+HULL_BONUS_ATTRS: dict[str, list[tuple[str, str]]] = {
+    "procurer": [("miningBargeBonusShieldCapacity", "shieldHpMultiplier")],
+    "skiff": [("miningBargeBonusShieldCapacity", "shieldHpMultiplier")],
+    "golem": [("eliteBonusViolators2", "shieldBoostBonusPerLevel")],
+    "paladin": [("eliteBonusViolators2", "armorRepairBonusPerLevel")],
+    "kronos": [("eliteBonusViolators2", "armorRepairBonusPerLevel")],
+    "vargur": [
+        ("eliteBonusViolators2", "shieldBoostBonusPerLevel"),
+        ("eliteBonusViolators2", "armorRepairBonusPerLevel"),
+    ],
+    "bustard": [
+        ("eliteBonusIndustrial2", "shieldResistBonus"),
+        ("shipBonusCI2", "shieldBoostBonusPerLevel"),
+    ],
+    "impel": [
+        ("eliteBonusIndustrial2", "armorResistBonus"),
+        ("shipBonusAI2", "armorRepairBonusPerLevel"),
+    ],
+    "occator": [
+        ("eliteBonusIndustrial2", "armorResistBonus"),
+        ("shipBonusGI2", "armorRepairBonusPerLevel"),
+    ],
+    "gila": [("shipBonusCC2", "shieldResistBonus")],
+    "rattlesnake": [("shipBonus2CB", "shieldResistBonus")],
+    # Jump Freighters skill: +10% armor (Amarr/Gallente) or shield (Caldari/Minmatar) HP and hull HP per level.
+    "ark": [
+        ("eliteBonusJumpFreighter1", "armorHpMultiplier"),
+        ("eliteBonusJumpFreighter1", "hullHpMultiplier"),
+    ],
+    "anshar": [
+        ("eliteBonusJumpFreighter1", "armorHpMultiplier"),
+        ("eliteBonusJumpFreighter1", "hullHpMultiplier"),
+    ],
+    "rhea": [
+        ("eliteBonusJumpFreighter1", "shieldHpMultiplier"),
+        ("eliteBonusJumpFreighter1", "hullHpMultiplier"),
+    ],
+    "nomad": [
+        ("eliteBonusJumpFreighter1", "shieldHpMultiplier"),
+        ("eliteBonusJumpFreighter1", "hullHpMultiplier"),
+    ],
+}
+
+
+def is_bastion(group_id: int | None, en_name: str) -> bool:
+    return group_id == SIEGE_MODULE_GROUP and "Bastion" in en_name
+
+
+# T3 defensive subsystem per-level bonuses. The bonus value is the subsystem's
+# `subsystemBonus<Race>Defensive` attribute; which stat it modifies comes from the type's
+# dogma effects (e.g. subsystemBonusCaldariDefensiveShieldHP -> shield HP), so it is curated here.
+T3_DEFENSIVE_LEVEL_BONUS: dict[int, tuple[str, ...]] = {
+    45586: ("armorRepair",),  # Legion Defensive - Covert Reconfiguration
+    45587: ("armorHp",),  # Legion Defensive - Augmented Plating
+    45588: ("armorRepair",),  # Legion Defensive - Nanobot Injector
+    45589: ("shieldBoost",),  # Tengu Defensive - Covert Reconfiguration
+    45590: ("shieldHp",),  # Tengu Defensive - Supplemental Screening
+    45591: ("shieldBoost",),  # Tengu Defensive - Amplification Node
+    45592: ("armorRepair",),  # Proteus Defensive - Covert Reconfiguration
+    45593: ("armorHp",),  # Proteus Defensive - Augmented Plating
+    45594: ("armorRepair",),  # Proteus Defensive - Nanobot Injector
+    45595: ("shieldBoost", "armorRepair"),  # Loki Defensive - Covert Reconfiguration
+    45596: ("shieldHp", "armorHp"),  # Loki Defensive - Augmented Durability
+    45597: ("shieldBoost", "armorRepair"),  # Loki Defensive - Adaptive Defense Node
+}
+T3_SUBSYSTEM_SKILL_LEVEL = 5
+
+
+def t3_defensive_level_fields(tid: int, attr_values: dict[str, float]) -> dict[str, Any]:
+    kinds = T3_DEFENSIVE_LEVEL_BONUS.get(tid)
+    if not kinds:
+        return {}
+    attr = next(
+        (k for k in attr_values if k.startswith("subsystemBonus") and k.endswith("Defensive")),
+        None,
+    )
+    if attr is None:
+        raise KeyError(f"T3 defensive subsystem {tid}: subsystemBonus*Defensive attribute missing")
+    per_level = attr_values[attr] / 100.0
+    fields: dict[str, Any] = {}
+    hp_mult: dict[str, float] = {}
+    for kind in kinds:
+        if kind == "shieldHp":
+            hp_mult["shield"] = round6(1.0 + per_level * T3_SUBSYSTEM_SKILL_LEVEL)
+        elif kind == "armorHp":
+            hp_mult["armor"] = round6(1.0 + per_level * T3_SUBSYSTEM_SKILL_LEVEL)
+        elif kind == "shieldBoost":
+            fields["shieldBoostBonusPerLevel"] = round6(per_level)
+        elif kind == "armorRepair":
+            fields["armorRepairBonusPerLevel"] = round6(per_level)
+    if hp_mult:
+        fields["hpMultiplier"] = hp_mult
+    return fields
+
+
+def hull_bonuses_from_dogma(archetype_id: str, attrs: dict[str, float]) -> dict[str, Any]:
+    bonuses: dict[str, Any] = {}
+    for attr, field in HULL_BONUS_ATTRS.get(archetype_id, []):
+        if attr not in attrs:
+            raise KeyError(f"{archetype_id}: dogma attribute {attr} missing from SDE")
+        per_level = abs(attrs[attr]) / 100.0
+        if field.endswith("ResistBonus"):
+            value = round6(per_level * HULL_SKILL_LEVEL)
+            bonuses[field] = {"em": value, "thermal": value, "kinetic": value, "explosive": value}
+        elif field in ("shieldHpMultiplier", "armorHpMultiplier", "hullHpMultiplier"):
+            bonuses[field] = round6(1.0 + per_level * HULL_SKILL_LEVEL)
+        else:
+            bonuses[field] = round6(per_level)
+    return bonuses
+
+
+def build_repair_modules(
+    candidate_ids: set[int],
+    type_info: dict[int, dict[str, Any]],
+    dogma_map: dict[int, dict[str, float]],
+) -> list[dict[str, Any]]:
+    """Rows for sde-repair-modules.json; mutated (Abyssal) modules copy their T2/T1 analog's stats."""
+    rows: list[dict[str, Any]] = []
+    abyssal: list[int] = []
+    for tid in sorted(candidate_ids):
+        info = type_info[tid]
+        gid, en = info["groupId"], info["names"]["en"]
+        a = dogma_map.get(tid, {})
+        if "Abyssal" in en:
+            abyssal.append(tid)
+            continue
+        row: dict[str, Any] | None = None
+        kind = REPAIR_GROUP_KIND.get(gid)
+        if kind in ("shield-booster", "ancillary-shield-booster") and a.get("shieldBonus", 0) > 0:
+            row = {"kind": kind, "hpPerCycle": round6(a["shieldBonus"]), "cycleTimeSec": round6(a["duration"] / 1000.0)}
+        elif kind in ("armor-repairer", "ancillary-armor-repairer") and a.get("armorDamageAmount", 0) > 0:
+            row = {"kind": kind, "hpPerCycle": round6(a["armorDamageAmount"]), "cycleTimeSec": round6(a["duration"] / 1000.0)}
+            if kind == "ancillary-armor-repairer":
+                row["chargedMultiplier"] = round6(a.get("chargedArmorDamageMultiplier", 1.0))
+        elif kind == "shield-boost-amplifier" and "shieldBoostMultiplier" in a:
+            row = {"kind": kind, "shieldBoostAmountPct": round6(a["shieldBoostMultiplier"])}
+        elif is_bastion(gid, en):
+            row = {
+                "kind": "bastion",
+                "shieldBoostAmountPct": round6(a["shieldBoostMultiplier"]),
+                "armorRepairAmountPct": round6(a["armorDamageAmountBonus"]),
+                "shieldBoostDurationPct": round6(a["bastionModeShieldBoosterCapDurationBonus"]),
+                "armorRepairDurationPct": round6(a["bastionModeArmorRepairCapDurationBonus"]),
+            }
+        else:
+            for fragment, attr, field in REPAIR_RIG_RULES:
+                if fragment in en and attr in a:
+                    row = {"kind": "repair-rig", field: round6(a[attr])}
+                    break
+        if row is not None:
+            rows.append({"typeId": tid, "names": info["names"], **row})
+
+    by_en = {r["names"]["en"]: r for r in rows}
+    for tid in abyssal:
+        info = type_info[tid]
+        base = info["names"]["en"].replace("Abyssal ", "")
+        analog = by_en.get(base + " II") or by_en.get(base) or by_en.get(base + " I")
+        if analog is None or "hpPerCycle" not in analog:
+            continue
+        stats = {k: v for k, v in analog.items() if k not in ("typeId", "names")}
+        rows.append({"typeId": tid, "names": info["names"], **stats, "statsFrom": analog["typeId"]})
+    return rows
 
 
 def round6(val: float) -> float:
@@ -192,6 +389,14 @@ def extract_tank_module(
         arm_add = attr_values.get("armorHPBonusAdd", 0.0)
         if arm_add > 0:
             flat_hp["armor"] = round6(arm_add)
+    level_fields: dict[str, Any] = {}
+    if group_id == 954:
+        hull_add = attr_values.get("structureHPBonusAdd", 0.0)
+        if hull_add > 0:
+            flat_hp["hull"] = round6(hull_add)
+        level_fields = t3_defensive_level_fields(tid, attr_values)
+        if "hpMultiplier" in level_fields:
+            hp_mult.update(level_fields.pop("hpMultiplier"))
 
     # Multiplicative HP modifiers
     if "shieldCapacityMultiplier" in attr_values and abs(attr_values["shieldCapacityMultiplier"] - 1.0) > 1e-6:
@@ -212,7 +417,7 @@ def extract_tank_module(
             category = "hull-rig"
 
     # Resistance bonuses
-    if group_id == 60:  # Damage Control / Assault Damage Control (stored as resonances)
+    if group_id in (60, SIEGE_MODULE_GROUP):  # Damage Control / Bastion (stored as resonances)
         for layer, attr_prefix in (("shield", "shield"), ("armor", "armor"), ("hull", "hull")):
             layer_res: dict[str, float] = {}
             for dmg, dmg_cap in (
@@ -257,7 +462,7 @@ def extract_tank_module(
 
     # Skip rigs/modules in these groups that do not affect static HP or resists
     # (e.g. Shield Purger, Auxiliary Nano Pump, Salvage Tackle, etc.)
-    if not flat_hp and not hp_mult and not resist_bonus:
+    if not flat_hp and not hp_mult and not resist_bonus and not level_fields:
         return None
 
     record: dict[str, Any] = {
@@ -274,10 +479,13 @@ def extract_tank_module(
         record["hpMultiplier"] = hp_mult
     if resist_bonus:
         record["resistBonus"] = resist_bonus
+    record.update(level_fields)
 
     overload_bonus = attr_values.get("overloadHardeningBonus", 0.0)
     if is_active and overload_bonus > 0:
         record["overheatResistMultiplier"] = round6(1.0 + overload_bonus / 100.0)
+    elif group_id == SIEGE_MODULE_GROUP:
+        record["overheatResistMultiplier"] = 1  # Bastion cannot be overheated
 
     return record
 
@@ -332,6 +540,7 @@ def main() -> int:
         wanted_ammo_ids = set(CURATED_AMMO.keys())
         type_info: dict[int, dict[str, Any]] = {}
         tank_candidate_ids: set[int] = set()
+        repair_candidate_ids: set[int] = set()
 
         with zf.open("types.jsonl") as f:
             for line in f:
@@ -345,9 +554,19 @@ def main() -> int:
 
                 if tid in wanted_ship_ids or tid in wanted_ammo_ids:
                     type_info[tid] = {"groupId": gid, "names": {"en": en, "zh": zh}}
+                elif published and gid == SIEGE_MODULE_GROUP:
+                    if is_bastion(gid, en):
+                        type_info[tid] = {"groupId": gid, "names": {"en": en, "zh": zh}}
+                        tank_candidate_ids.add(tid)
+                        repair_candidate_ids.add(tid)
                 elif published and gid in TANK_GROUP_META:
                     type_info[tid] = {"groupId": gid, "names": {"en": en, "zh": zh}}
                     tank_candidate_ids.add(tid)
+                    if any(fragment in en for fragment, _, _ in REPAIR_RIG_RULES):
+                        repair_candidate_ids.add(tid)
+                elif published and gid in REPAIR_GROUP_KIND:
+                    type_info[tid] = {"groupId": gid, "names": {"en": en, "zh": zh}}
+                    repair_candidate_ids.add(tid)
 
         # 3. Scan typeDogma.jsonl for attributes of all matched typeIds
         dogma_map: dict[int, dict[str, float]] = {}
@@ -477,6 +696,18 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    repair_modules = build_repair_modules(repair_candidate_ids, type_info, dogma_map)
+    repair_meta = {
+        **meta,
+        "notes": "Shield boosters, ancillary shield boosters, armor repairers, ancillary armor repairers, "
+        "shield boost amplifiers, repair rigs and Bastion modules. Mutated (Abyssal) modules carry the "
+        "stats of the type named by statsFrom.",
+    }
+    (out_dir / "sde-repair-modules.json").write_text(
+        json.dumps({"meta": repair_meta, "modules": repair_modules}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     # Build target-hull-archetypes.json for the Equipment Paste-In EHP Calculator dropdown
     ships_by_id = {s["typeId"]: s for s in ships}
     subsystems_by_prefix: dict[str, list[dict[str, Any]]] = {
@@ -499,6 +730,9 @@ def main() -> int:
                         sub_opt["hpMultiplier"] = mod["hpMultiplier"]
                     if "resistBonus" in mod:
                         sub_opt["resistBonus"] = mod["resistBonus"]
+                    for level_key in ("shieldBoostBonusPerLevel", "armorRepairBonusPerLevel"):
+                        if level_key in mod:
+                            sub_opt[level_key] = mod[level_key]
                     subsystems_by_prefix[hull_prefix].append(sub_opt)
 
     def make_hull_archetype(
@@ -506,9 +740,11 @@ def main() -> int:
         ship_id: int,
         extra_bonuses: dict[str, Any] | None = None,
         subsystems: list[dict[str, Any]] | None = None,
+        category: str | None = None,
     ) -> dict[str, Any]:
         ship = ships_by_id[ship_id]
         bonuses: dict[str, Any] = dict(extra_bonuses or {})
+        bonuses.update(hull_bonuses_from_dogma(archetype_id, dogma_map.get(ship_id, {})))
         if ship.get("battleshipPlateHPBonus"):
             bonuses["plateHpBonusMultiplier"] = round6(1.0 + ship["battleshipPlateHPBonus"] / 100.0)
         if ship.get("battleshipExtenderHPBonus"):
@@ -521,7 +757,7 @@ def main() -> int:
         entry: dict[str, Any] = {
             "id": archetype_id,
             "shipTypeId": ship_id,
-            "category": ship["roleClass"],
+            "category": category or ship["roleClass"],
             "names": ship["names"],
             "baseDefense": ship["baseDefense"],
             "provenance": meta,
@@ -541,7 +777,9 @@ def main() -> int:
 
     # Grouped Faction Battleship baseline (mean of 10 non-Nestor faction BS hulls from SDE)
     non_nestor_fbs = [
-        s for s in ships if s["roleClass"] == "faction-battleship" and s["typeId"] != 33472
+        s
+        for s in ships
+        if s["roleClass"] == "faction-battleship" and s["typeId"] not in (33472, 47271)
     ]
     fbs_shield_hp = round(
         sum(s["baseDefense"]["shield"]["hp"] for s in non_nestor_fbs) / len(non_nestor_fbs)
@@ -611,9 +849,26 @@ def main() -> int:
         make_hull_archetype("nestor", 33472, extra_bonuses=nestor_armor_bonus),
         # Freighters / Jump Freighters / DSTs
         make_hull_archetype("ark", 28850),
+        make_hull_archetype("rhea", 28844),
+        make_hull_archetype("anshar", 28848),
+        make_hull_archetype("nomad", 28846),
         make_hull_archetype("charon", 20185),
+        make_hull_archetype("obelisk", 20187),
+        make_hull_archetype("providence", 20183),
+        make_hull_archetype("fenrir", 20189),
+        make_hull_archetype("bowhead", 34328, category="freighter"),
         make_hull_archetype("bustard", 12731),
         make_hull_archetype("impel", 12753),
+        # Target-catalog hulls (ganked-victim research)
+        make_hull_archetype("gila", 17715, category="cruiser-bc"),
+        make_hull_archetype("occator", 12745),
+        make_hull_archetype("machariel", 17738),
+        make_hull_archetype("raven-navy-issue", 17636),
+        make_hull_archetype("nightmare", 17736),
+        make_hull_archetype("vindicator", 17740),
+        make_hull_archetype("barghest", 33820),
+        make_hull_archetype("rattlesnake", 17918),
+        make_hull_archetype("leshak", 47271),
     ]
 
     (out_dir / "target-hull-archetypes.json").write_text(
@@ -628,6 +883,7 @@ def main() -> int:
                 "ships": len(ships),
                 "ammo": len(ammo_list),
                 "tankModules": len(tank_modules),
+                "repairModules": len(repair_modules),
                 "targetHullArchetypes": len(archetypes),
                 "outDir": str(out_dir),
             }

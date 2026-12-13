@@ -1,4 +1,5 @@
-import type { AttackerTier, TargetCategory, TargetTankTier } from "../engine/types";
+import { useState } from "react";
+import type { AttackerTier, TargetCategory, TargetVariantId } from "../engine/types";
 
 export type ShipBadgeTone =
   | "t1"
@@ -78,13 +79,24 @@ export function getAttackerBadge(tier: AttackerTier): ShipBadge {
   }
 }
 
+const VARIANT_BADGES: Record<TargetVariantId, ShipBadge> = {
+  max: { label: "Max", tone: "max" },
+  mid: { label: "Mid", tone: "mid" },
+  low: { label: "Low", tone: "low" },
+  typical: { label: "Typ", tone: "mid" },
+  tanked: { label: "Tank", tone: "max" },
+};
+
+/**
+ * Variant badge when the preset has one, else a hull-class badge. Marauders and
+ * "cruiser-bc" hulls (which mixes T1 and pirate-faction hulls such as the Gila)
+ * get no tech badge, so the badge never misstates the hull.
+ */
 export function getTargetBadge(
   category: TargetCategory,
-  tankTier?: TargetTankTier,
-): ShipBadge {
-  if (tankTier === "max") return { label: "Max", tone: "max" };
-  if (tankTier === "mid") return { label: "Mid", tone: "mid" };
-  if (tankTier === "low") return { label: "Low", tone: "low" };
+  variant?: TargetVariantId,
+): ShipBadge | undefined {
+  if (variant) return VARIANT_BADGES[variant];
 
   switch (category) {
     case "jump-freighter":
@@ -94,6 +106,8 @@ export function getTargetBadge(
     case "industrial-command":
       return { label: "IND", tone: "ind" };
     case "marauder":
+    case "cruiser-bc":
+      return undefined;
     case "exhumer":
     case "deep-space-transport":
     case "blockade-runner":
@@ -121,6 +135,16 @@ interface ShipIconProps {
   alt: string;
   badge?: ShipBadge;
   size?: "sm" | "md" | "lg";
+  /** English hull name for the initials tile shown when no render is bundled (defaults to alt). */
+  initialsFrom?: string;
+}
+
+/** Two-letter tile text: "Raven Navy Issue" → "RN", "Gila — Typical" → "GI". */
+export function shipInitials(name: string): string {
+  const words = name.split(/\s+[—(-]/)[0].trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "?";
+  const letters = words.length > 1 ? words[0][0] + words[1][0] : Array.from(words[0]).slice(0, 2).join("");
+  return letters.toUpperCase();
 }
 
 const SIZE_CLASSES: Record<"sm" | "md" | "lg", string> = {
@@ -129,15 +153,32 @@ const SIZE_CLASSES: Record<"sm" | "md" | "lg", string> = {
   lg: "h-13 w-13",
 };
 
-export function ShipIcon({ shipTypeId, alt, badge, size = "md" }: ShipIconProps) {
+export function ShipIcon({ shipTypeId, alt, badge, size = "md", initialsFrom }: ShipIconProps) {
   const tone = badge ? TONE_STYLES[badge.tone] : TONE_STYLES.t1;
   const src = `${import.meta.env.BASE_URL}ships/${shipTypeId}.png`;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   return (
     <div
       className={`relative shrink-0 overflow-hidden rounded-lg border bg-[#06090f] ${SIZE_CLASSES[size]} ${tone.frame}`}
     >
-      <img src={src} alt={alt} className="h-full w-full object-cover" loading="lazy" />
+      {failedSrc === src ? (
+        <span
+          role="img"
+          aria-label={alt}
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-xs font-bold tracking-wide text-slate-300"
+        >
+          {shipInitials(initialsFrom ?? alt)}
+        </span>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover"
+          loading="lazy"
+          onError={() => setFailedSrc(src)}
+        />
+      )}
       {badge && (
         <span
           className={`absolute top-0 right-0 rounded-bl-md border-b border-l px-1 py-[1px] text-[9px] font-extrabold leading-none tracking-tight shadow-sm ${tone.badge}`}

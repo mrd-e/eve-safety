@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Sliders } from "lucide-react";
-import { computeTargetEhp } from "../../engine";
+import { computeTargetEhp, repairEhpForWindow, repairRate } from "../../engine";
+import { shipByTypeId } from "../../data";
 import type { TargetDefense, TargetPreset } from "../../engine/types";
 import { useAppState } from "../../i18n/context";
 import {
@@ -8,12 +9,13 @@ import {
   resolveTargetIconTypeId,
   ShipIcon,
 } from "../../components/ShipIcon";
-import { formatNumber, formatPercent } from "../../utils/format";
+import { formatEhp, formatNumber, formatPercent } from "../../utils/format";
 
 interface Props {
   defense: TargetDefense;
   targetLabel: string;
   targetPreset?: TargetPreset;
+  windowSec: number;
   onEditTarget: () => void;
 }
 
@@ -26,22 +28,38 @@ export function TargetDefenseAuditCard({
   defense,
   targetLabel,
   targetPreset,
+  windowSec,
   onEditTarget,
 }: Props) {
   const { t } = useAppState();
   const ta = t.calc.audit;
   const ti = t.calc.targetInspector;
 
-  const { omni, voidEhp, emEhp, expEhp, totalRawHp } = useMemo(
-    () => ({
-      omni: computeTargetEhp(defense, OMNI_PROFILE),
-      voidEhp: computeTargetEhp(defense, VOID_PROFILE),
-      emEhp: computeTargetEhp(defense, EM_PROFILE),
-      expEhp: computeTargetEhp(defense, EXP_PROFILE),
+  const { omni, voidEhp, emEhp, expEhp, totalRawHp, voidRepair } = useMemo(() => {
+    const omniRes = computeTargetEhp(defense, OMNI_PROFILE);
+    const voidRes = computeTargetEhp(defense, VOID_PROFILE);
+    const emRes = computeTargetEhp(defense, EM_PROFILE);
+    const expRes = computeTargetEhp(defense, EXP_PROFILE);
+    const rep = targetPreset?.activeRep;
+    const voidRep =
+      rep && repairRate(rep) > 0
+        ? repairEhpForWindow({
+            repair: rep,
+            windowSec,
+            transmission: voidRes[rep.layer].transmissionFactor,
+            shieldEhp: voidRes.shield.ehp,
+            baseTotalEhp: voidRes.totalEhp,
+          })
+        : undefined;
+    return {
+      omni: omniRes,
+      voidEhp: voidRes,
+      emEhp: emRes,
+      expEhp: expRes,
       totalRawHp: defense.shield.hp + defense.armor.hp + defense.hull.hp,
-    }),
-    [defense],
-  );
+      voidRepair: voidRep,
+    };
+  }, [defense, targetPreset?.activeRep, windowSec]);
 
   const layers: Array<{
     key: keyof TargetDefense;
@@ -59,14 +77,24 @@ export function TargetDefenseAuditCard({
   );
   const badge = getTargetBadge(
     targetPreset?.category ?? "jump-freighter",
-    targetPreset?.tankTier,
+    targetPreset?.variant,
   );
+  const initialsFrom =
+    (targetPreset?.shipTypeId ? shipByTypeId.get(targetPreset.shipTypeId)?.names.en : undefined) ??
+    targetPreset?.label.en ??
+    targetLabel;
 
   return (
     <section className="rounded-xl border border-slate-800 bg-[#0f1623] p-4 sm:p-5 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <ShipIcon shipTypeId={iconId} alt={targetLabel} badge={badge} size="md" />
+          <ShipIcon
+            shipTypeId={iconId}
+            alt={targetLabel}
+            initialsFrom={initialsFrom}
+            badge={badge}
+            size="md"
+          />
           <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-semibold text-slate-100 truncate">
               {ta.heading}
@@ -95,10 +123,10 @@ export function TargetDefenseAuditCard({
             <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
               <th className="py-2 px-2.5 text-left">{ta.colLayer}</th>
               <th className="py-2 px-2.5 text-right">{ta.colRawHp}</th>
-              <th className="py-2 px-2 text-right text-sky-400">EM</th>
-              <th className="py-2 px-2 text-right text-rose-400">TH</th>
-              <th className="py-2 px-2 text-right text-slate-300">KI</th>
-              <th className="py-2 px-2 text-right text-amber-400">EX</th>
+              <th className="py-2 px-2 text-right text-sky-400">{t.calc.damageShort.em}</th>
+              <th className="py-2 px-2 text-right text-rose-400">{t.calc.damageShort.thermal}</th>
+              <th className="py-2 px-2 text-right text-slate-300">{t.calc.damageShort.kinetic}</th>
+              <th className="py-2 px-2 text-right text-amber-400">{t.calc.damageShort.explosive}</th>
               <th className="py-2 px-2.5 text-right border-l border-slate-800/80">
                 {ta.colOmniEhp}
               </th>
@@ -172,10 +200,53 @@ export function TargetDefenseAuditCard({
         </table>
       </div>
 
-      {targetPreset?.provenance.assumptions && (
-        <div className="text-[11px] text-slate-500 pt-1">
-          {targetPreset.provenance.assumptions}
-          {targetPreset.provenance.sdeBuild ? ` (SDE Build ${targetPreset.provenance.sdeBuild})` : ""}
+      {targetPreset?.activeRep && voidRepair && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/35 bg-emerald-950/25 px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-emerald-200">{t.calc.repair.heading}:</span>
+            <span className="text-slate-200">
+              {targetPreset.activeRep.layer === "shield"
+                ? t.calc.repair.shieldRep
+                : t.calc.repair.armorRep}
+            </span>
+            <span className="num-mono text-emerald-300 font-semibold">
+              {voidRepair.rateHpS.toFixed(1)} {t.calc.repair.hpPerSec}
+            </span>
+            <span className="num-mono text-slate-400">
+              ({formatNumber(Math.round(targetPreset.activeRep.hpPerCycle))} HP /{" "}
+              {targetPreset.activeRep.cycleTimeSec.toFixed(2)}s)
+            </span>
+          </div>
+          <div className="num-mono text-emerald-200">
+            +{formatEhp(voidRepair.ehp)} EHP ({t.calc.targetInspector.voidLabel},{" "}
+            {voidRepair.activeSec.toFixed(1)}s {t.calc.repair.activeSecSuffix} / {windowSec}s)
+          </div>
+        </div>
+      )}
+
+      {(targetPreset?.provenance.sample || targetPreset?.provenance.assumptions) && (
+        <div className="space-y-1 text-[11px] text-slate-500 pt-1">
+          {targetPreset.provenance.sample && (
+            <div className="num-mono text-slate-400">
+              <span>{t.calc.repair.sampleWindowLabel}</span>{" "}
+              <span className="text-slate-300">
+                {targetPreset.provenance.sample.windowStart} →{" "}
+                {targetPreset.provenance.sample.windowEnd}
+              </span>{" "}
+              ({targetPreset.provenance.sample.size} {t.calc.repair.sampleKillsSuffix}, p
+              {targetPreset.provenance.sample.percentile}, km #
+              {targetPreset.provenance.sample.killmailId})
+            </div>
+          )}
+          {targetPreset.provenance.assumptions && (
+            <div>
+              <span className="text-slate-400">{t.calc.audit.assumptionsLabel}</span>{" "}
+              {targetPreset.provenance.assumptions}
+              {targetPreset.provenance.sdeBuild
+                ? ` (SDE Build ${targetPreset.provenance.sdeBuild})`
+                : ""}
+            </div>
+          )}
         </div>
       )}
     </section>

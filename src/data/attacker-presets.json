@@ -1,5 +1,5 @@
 {
-  "skillBaselineNote": "Default bundled presets use gank-standard: All Level 5 except Weapon Specialization III, Surgical Strike III, Rigging IV; 0% implants. Fixed ammo rules: T1 hybrid uses Navy Antimatter, T1 energy uses standard T1 crystal, all T2/Polarized weapons strictly use T2 ammo.",
+  "skillBaselineNote": "Default bundled presets use gank-standard: All Level 5 except Weapon Specialization III, Surgical Strike III, Rigging IV; 0% implants; all weapons overheated. Damage is computed from SDE dogma by scripts/build_attacker_presets.py. Fixed ammo rules: T1 hybrid uses Navy Antimatter, T1 energy uses standard T1 crystal, all T2/Polarized weapons strictly use T2 ammo.",
   "presets": [
     {
       "id": "catalyst-t1",
@@ -11,9 +11,9 @@
       "tier": "t1",
       "weaponFamily": "hybrid",
       "defaultAmmoTypeId": 23009,
-      "dps": 475,
-      "volley": 760,
-      "cycleTimeSec": 1.6,
+      "dps": 529.5,
+      "volley": 991.4,
+      "cycleTimeSec": 1.872,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -22,11 +22,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x Meta Neutron Blasters, Caldari Navy Antimatter Charge S, 3x Mag Stab II, overheated, 0% implants."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Modal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S, 3x Magnetic Field Stabilizer II, rigs Small Hybrid Burst Aerator I + Small Hybrid Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Catalyst, T1 Catalyst]\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\n\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\nModal Light Neutron Particle Accelerator I, Caldari Navy Antimatter Charge S\n\nSmall Hybrid Burst Aerator I\nSmall Hybrid Collision Accelerator I"
     },
     {
       "id": "catalyst-t2",
@@ -38,9 +39,9 @@
       "tier": "t2",
       "weaponFamily": "hybrid",
       "defaultAmmoTypeId": 12612,
-      "dps": 705,
-      "volley": 1269,
-      "cycleTimeSec": 1.8,
+      "dps": 724.0,
+      "volley": 1355.5,
+      "cycleTimeSec": 1.872,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -49,11 +50,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x Light Neutron Blaster II, Void S, 3x Mag Stab II, overheated, 0% implants."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Light Neutron Blaster II, Void S, 3x Magnetic Field Stabilizer II, rigs Small Hybrid Burst Aerator I + Small Hybrid Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Catalyst, T2 Catalyst]\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\n\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\nLight Neutron Blaster II, Void S\n\nSmall Hybrid Burst Aerator I\nSmall Hybrid Collision Accelerator I"
     },
     {
       "id": "coercer-t1",
@@ -65,9 +67,9 @@
       "tier": "t1",
       "weaponFamily": "energy",
       "defaultAmmoTypeId": 246,
-      "dps": 365,
-      "volley": 803,
-      "cycleTimeSec": 2.2,
+      "dps": 375.9,
+      "volley": 703.7,
+      "cycleTimeSec": 1.872,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -76,11 +78,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x Meta Small Pulse Lasers, standard Multifrequency S crystal, 3x Heat Sink II, overheated, 0% implants."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Small Focused Modulated Pulse Energy Beam I, Multifrequency S, 3x Heat Sink II, rigs Small Energy Burst Aerator I + Small Energy Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Coercer, T1 Coercer]\nHeat Sink II\nHeat Sink II\nHeat Sink II\n\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\nSmall Focused Modulated Pulse Energy Beam I, Multifrequency S\n\nSmall Energy Burst Aerator I\nSmall Energy Collision Accelerator I"
     },
     {
       "id": "coercer-t2",
@@ -92,9 +95,9 @@
       "tier": "t2",
       "weaponFamily": "energy",
       "defaultAmmoTypeId": 12565,
-      "dps": 575,
-      "volley": 1380,
-      "cycleTimeSec": 2.4,
+      "dps": 591.0,
+      "volley": 1106.5,
+      "cycleTimeSec": 1.872,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -103,11 +106,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x Small Focused Pulse Laser II, Conflagration S, 3x Heat Sink II, overheated."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Small Focused Pulse Laser II, Conflagration S, 3x Heat Sink II, rigs Small Energy Burst Aerator I + Small Energy Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Coercer, T2 Coercer]\nHeat Sink II\nHeat Sink II\nHeat Sink II\n\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\nSmall Focused Pulse Laser II, Conflagration S\n\nSmall Energy Burst Aerator I\nSmall Energy Collision Accelerator I"
     },
     {
       "id": "thrasher-t1",
@@ -119,9 +123,9 @@
       "tier": "t1",
       "weaponFamily": "projectile",
       "defaultAmmoTypeId": 21924,
-      "dps": 405,
-      "volley": 770,
-      "cycleTimeSec": 1.9,
+      "dps": 400.1,
+      "volley": 828.5,
+      "cycleTimeSec": 2.071,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -130,11 +134,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 7x Meta 200mm AutoCannons, Republic Fleet Phased Plasma S, 2x Gyrostabilizer II, overheated."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 7x 200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S, 2x Gyrostabilizer II, rigs Small Projectile Burst Aerator I + Small Projectile Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Thrasher, T1 Thrasher]\nGyrostabilizer II\nGyrostabilizer II\n\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n200mm Light 'Scout' Autocannon I, Republic Fleet Phased Plasma S\n\nSmall Projectile Burst Aerator I\nSmall Projectile Collision Accelerator I"
     },
     {
       "id": "purifier-t2",
@@ -146,9 +151,9 @@
       "tier": "t2",
       "weaponFamily": "torpedo",
       "defaultAmmoTypeId": 24523,
-      "dps": 840,
-      "volley": 5880,
-      "cycleTimeSec": 7.0,
+      "dps": 1003.1,
+      "volley": 6559.4,
+      "cycleTimeSec": 6.539,
       "flightTimeSec": 2.5,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -157,11 +162,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 3x Torpedo Launcher II, Mjolnir Rage Torpedo, 3x BCU II, overheated, ~2.5s flight delay."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 3x Torpedo Launcher II, Mjolnir Rage Torpedo, 3x Ballistic Control System II, rigs Small Warhead Calefaction Catalyst I + Small Bay Loading Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py. Torpedo flight delay 2.5 s."
+      },
+      "eftFitText": "[Purifier, T2 Purifier]\nBallistic Control System II\nBallistic Control System II\nBallistic Control System II\n\nTorpedo Launcher II, Mjolnir Rage Torpedo\nTorpedo Launcher II, Mjolnir Rage Torpedo\nTorpedo Launcher II, Mjolnir Rage Torpedo\n\nSmall Warhead Calefaction Catalyst I\nSmall Bay Loading Accelerator I"
     },
     {
       "id": "hound-t2",
@@ -173,9 +179,9 @@
       "tier": "t2",
       "weaponFamily": "torpedo",
       "defaultAmmoTypeId": 24519,
-      "dps": 840,
-      "volley": 5880,
-      "cycleTimeSec": 7.0,
+      "dps": 1003.1,
+      "volley": 6559.4,
+      "cycleTimeSec": 6.539,
       "flightTimeSec": 2.5,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -184,11 +190,40 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 3x Torpedo Launcher II, Nova Rage Torpedo, 3x BCU II, overheated, ~2.5s flight delay."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 3x Torpedo Launcher II, Nova Rage Torpedo, 3x Ballistic Control System II, rigs Small Warhead Calefaction Catalyst I + Small Bay Loading Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py. Torpedo flight delay 2.5 s."
+      },
+      "eftFitText": "[Hound, T2 Hound]\nBallistic Control System II\nBallistic Control System II\nBallistic Control System II\n\nTorpedo Launcher II, Nova Rage Torpedo\nTorpedo Launcher II, Nova Rage Torpedo\nTorpedo Launcher II, Nova Rage Torpedo\n\nSmall Warhead Calefaction Catalyst I\nSmall Bay Loading Accelerator I"
+    },
+    {
+      "id": "oracle-t2",
+      "shipTypeId": 4302,
+      "label": {
+        "en": "T2 Oracle",
+        "zh": "T2 预言级"
+      },
+      "tier": "t2",
+      "weaponFamily": "energy",
+      "defaultAmmoTypeId": 12816,
+      "dps": 1392.6,
+      "volley": 5501.5,
+      "cycleTimeSec": 3.951,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 26.0,
+      "estimatedCostIsk": 118000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "sde-dogma",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Mega Pulse Laser II, Conflagration L, 4x Heat Sink II, 2x Tracking Enhancer II, rigs Medium Energy Burst Aerator II + Medium Targeting System Subcontroller I; all weapons overheated. Computed by scripts/build_attacker_presets.py. Fit and rounded ISK value from https://zkillboard.com/kill/140275449/. Full application assumed. Gate gun survival uses the standard battlecruiser estimate."
+      },
+      "eftFitText": "[Oracle, T2 Oracle]\nHeat Sink II\nHeat Sink II\nHeat Sink II\nHeat Sink II\nTracking Enhancer II\nTracking Enhancer II\n\nFaint Scoped Warp Disruptor\nF-90 Compact Sensor Booster, Scan Resolution Script\nTracking Computer II, Tracking Speed Script\n\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\nMega Pulse Laser II, Conflagration L\n\nMedium Energy Burst Aerator II\nMedium Targeting System Subcontroller I"
     },
     {
       "id": "talos-t2",
@@ -200,9 +235,9 @@
       "tier": "t2",
       "weaponFamily": "hybrid",
       "defaultAmmoTypeId": 12791,
-      "dps": 1620,
-      "volley": 5670,
-      "cycleTimeSec": 3.5,
+      "dps": 1636.5,
+      "volley": 6810.8,
+      "cycleTimeSec": 4.162,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -211,11 +246,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x Neutron Blaster Cannon II, Void L, 4x Mag Stab II, overheated."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Neutron Blaster Cannon II, Void L, 4x Magnetic Field Stabilizer II, rigs Medium Hybrid Burst Aerator I + Medium Hybrid Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Talos, T2 Talos]\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\n\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\nNeutron Blaster Cannon II, Void L\n\nMedium Hybrid Burst Aerator I\nMedium Hybrid Collision Accelerator I"
     },
     {
       "id": "purifier-t2-pol",
@@ -227,9 +263,9 @@
       "tier": "t2-polarized",
       "weaponFamily": "torpedo",
       "defaultAmmoTypeId": 24523,
-      "dps": 1040,
-      "volley": 5928,
-      "cycleTimeSec": 5.7,
+      "dps": 1253.8,
+      "volley": 6559.4,
+      "cycleTimeSec": 5.232,
       "flightTimeSec": 2.5,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -238,11 +274,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 3x Polarized Torpedo Launcher, Mjolnir Rage Torpedo, 3x BCU II, overheated, 0% ship resists."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 3x Polarized Torpedo Launcher, Mjolnir Rage Torpedo, 3x Ballistic Control System II, rigs Small Warhead Calefaction Catalyst I + Small Bay Loading Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py. Torpedo flight delay 2.5 s."
+      },
+      "eftFitText": "[Purifier, Polarized Purifier]\nBallistic Control System II\nBallistic Control System II\nBallistic Control System II\n\nPolarized Torpedo Launcher, Mjolnir Rage Torpedo\nPolarized Torpedo Launcher, Mjolnir Rage Torpedo\nPolarized Torpedo Launcher, Mjolnir Rage Torpedo\n\nSmall Warhead Calefaction Catalyst I\nSmall Bay Loading Accelerator I"
     },
     {
       "id": "hound-t2-pol",
@@ -254,9 +291,9 @@
       "tier": "t2-polarized",
       "weaponFamily": "torpedo",
       "defaultAmmoTypeId": 24519,
-      "dps": 1040,
-      "volley": 5928,
-      "cycleTimeSec": 5.7,
+      "dps": 1253.8,
+      "volley": 6559.4,
+      "cycleTimeSec": 5.232,
       "flightTimeSec": 2.5,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -265,11 +302,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 3x Polarized Torpedo Launcher, Nova Rage Torpedo, 3x BCU II, overheated, 0% ship resists."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 3x Polarized Torpedo Launcher, Nova Rage Torpedo, 3x Ballistic Control System II, rigs Small Warhead Calefaction Catalyst I + Small Bay Loading Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py. Torpedo flight delay 2.5 s."
+      },
+      "eftFitText": "[Hound, Polarized Hound]\nBallistic Control System II\nBallistic Control System II\nBallistic Control System II\n\nPolarized Torpedo Launcher, Nova Rage Torpedo\nPolarized Torpedo Launcher, Nova Rage Torpedo\nPolarized Torpedo Launcher, Nova Rage Torpedo\n\nSmall Warhead Calefaction Catalyst I\nSmall Bay Loading Accelerator I"
     },
     {
       "id": "talos-t2-pol",
@@ -281,9 +319,9 @@
       "tier": "t2-polarized",
       "weaponFamily": "hybrid",
       "defaultAmmoTypeId": 12791,
-      "dps": 2050,
-      "volley": 5740,
-      "cycleTimeSec": 2.8,
+      "dps": 2045.6,
+      "volley": 6810.8,
+      "cycleTimeSec": 3.33,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -292,11 +330,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x Polarized Neutron Blaster Cannon, Void L, 4x Mag Stab II, overheated."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x Polarized Neutron Blaster Cannon, Void L, 4x Magnetic Field Stabilizer II, rigs Medium Hybrid Burst Aerator I + Medium Hybrid Collision Accelerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Talos, Polarized Talos]\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\nMagnetic Field Stabilizer II\n\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\nPolarized Neutron Blaster Cannon, Void L\n\nMedium Hybrid Burst Aerator I\nMedium Hybrid Collision Accelerator I"
     },
     {
       "id": "tornado-t2-alpha",
@@ -307,10 +346,10 @@
       },
       "tier": "t2",
       "weaponFamily": "projectile",
-      "defaultAmmoTypeId": 12761,
-      "dps": 830,
-      "volley": 13600,
-      "cycleTimeSec": 16.4,
+      "defaultAmmoTypeId": 20799,
+      "dps": 827.3,
+      "volley": 11194.0,
+      "cycleTimeSec": 13.531,
       "flightTimeSec": 0,
       "defaultApplication": 1.0,
       "overheated": true,
@@ -319,11 +358,12 @@
       "skillProfile": "gank-standard",
       "implantTier": "none",
       "provenance": {
-        "source": "community-benchmark",
+        "source": "sde-dogma",
         "sdeBuild": 3820848,
-        "verifiedAt": "2026-12-13",
-        "assumptions": "gank-standard; 8x 1400mm Howitzer Artillery II, Quake L (T2), 4x Gyrostabilizer II, overheated."
-      }
+        "verifiedAt": "2026-12-14",
+        "assumptions": "gank-standard skills (All V except Weapon Specialization III, Surgical Strike III; 0% implants); 8x 1400mm Howitzer Artillery II, Domination EMP L, 4x Gyrostabilizer II, rigs Medium Projectile Collision Accelerator I + Medium Projectile Burst Aerator I; all weapons overheated. Computed by scripts/build_attacker_presets.py."
+      },
+      "eftFitText": "[Tornado, T2 Tornado]\nGyrostabilizer II\nGyrostabilizer II\nGyrostabilizer II\nGyrostabilizer II\n\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n1400mm Howitzer Artillery II, Domination EMP L\n\nMedium Projectile Collision Accelerator I\nMedium Projectile Burst Aerator I"
     }
   ]
 }

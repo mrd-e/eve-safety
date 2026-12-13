@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "source": "sde-dogma",
+    "sdeBuild": 3820848,
+    "verifiedAt": "2026-12-14",
+    "notes": "High-grade implant sets used by target presets. bonusPct is each implant's own bonus attribute; setMultiplier is its set-bonus attribute, applied (PreMul) to every implant of the set, so each bonus is scaled by the product of all six setMultiplier values. The ship multiplier is the product of (1 + scaled bonus / 100) and is not stacking-penalized. Values cross-checked against ESI dogma on 2026-12-14."
+  },
+  "sets": [
+    {
+      "id": "hg-amulet",
+      "names": {
+        "en": "High-grade Amulet set",
+        "zh": "高级辟邪套装"
+      },
+      "formerNames": {
+        "en": "High-grade Slave set",
+        "zh": "高级奴隶套装"
+      },
+      "affects": "armorHp",
+      "bonusAttribute": "armorHpBonus",
+      "setBonusAttribute": "implantSetAmulet",
+      "implants": [
+        {
+          "typeId": 20499,
+          "names": {
+            "en": "High-grade Amulet Alpha",
+            "zh": "高级辟邪 - 阿尔法型"
+          },
+          "slot": 1,
+          "bonusPct": 1.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20501,
+          "names": {
+            "en": "High-grade Amulet Beta",
+            "zh": "高级辟邪 - 贝它型"
+          },
+          "slot": 2,
+          "bonusPct": 2.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20507,
+          "names": {
+            "en": "High-grade Amulet Gamma",
+            "zh": "高级辟邪 - 伽玛型"
+          },
+          "slot": 3,
+          "bonusPct": 3.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20503,
+          "names": {
+            "en": "High-grade Amulet Delta",
+            "zh": "高级辟邪 - 德尔塔型"
+          },
+          "slot": 4,
+          "bonusPct": 4.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20505,
+          "names": {
+            "en": "High-grade Amulet Epsilon",
+            "zh": "高级辟邪 - 伊普西隆型"
+          },
+          "slot": 5,
+          "bonusPct": 5.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20509,
+          "names": {
+            "en": "High-grade Amulet Omega",
+            "zh": "高级辟邪 - 欧米伽型"
+          },
+          "slot": 6,
+          "bonusPct": 0.0,
+          "setMultiplier": 1.5
+        }
+      ]
+    },
+    {
+      "id": "hg-nirvana",
+      "names": {
+        "en": "High-grade Nirvana set",
+        "zh": "高级极乐套装"
+      },
+      "affects": "shieldHp",
+      "bonusAttribute": "shieldHpBonus",
+      "setBonusAttribute": "ImplantSetNirvana",
+      "implants": [
+        {
+          "typeId": 53710,
+          "names": {
+            "en": "High-grade Nirvana Alpha",
+            "zh": "高级极乐 - 阿尔法型"
+          },
+          "slot": 1,
+          "bonusPct": 1.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 53711,
+          "names": {
+            "en": "High-grade Nirvana Beta",
+            "zh": "高级极乐 - 贝它型"
+          },
+          "slot": 2,
+          "bonusPct": 2.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 53715,
+          "names": {
+            "en": "High-grade Nirvana Gamma",
+            "zh": "高级极乐 - 伽玛型"
+          },
+          "slot": 3,
+          "bonusPct": 3.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 53712,
+          "names": {
+            "en": "High-grade Nirvana Delta",
+            "zh": "高级极乐 - 德尔塔型"
+          },
+          "slot": 4,
+          "bonusPct": 4.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 53713,
+          "names": {
+            "en": "High-grade Nirvana Epsilon",
+            "zh": "高级极乐 - 伊普西隆型"
+          },
+          "slot": 5,
+          "bonusPct": 5.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 53714,
+          "names": {
+            "en": "High-grade Nirvana Omega",
+            "zh": "高级极乐 - 欧米伽型"
+          },
+          "slot": 6,
+          "bonusPct": 0.0,
+          "setMultiplier": 1.5
+        }
+      ]
+    },
+    {
+      "id": "hg-crystal",
+      "names": {
+        "en": "High-grade Crystal set",
+        "zh": "高级水晶套装"
+      },
+      "affects": "shieldBoostAmount",
+      "bonusAttribute": "shieldBoostMultiplier",
+      "setBonusAttribute": "implantSetGuristas",
+      "implants": [
+        {
+          "typeId": 20121,
+          "names": {
+            "en": "High-grade Crystal Alpha",
+            "zh": "高级水晶—阿尔法型"
+          },
+          "slot": 1,
+          "bonusPct": 1.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20157,
+          "names": {
+            "en": "High-grade Crystal Beta",
+            "zh": "高级水晶—贝它型"
+          },
+          "slot": 2,
+          "bonusPct": 2.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20158,
+          "names": {
+            "en": "High-grade Crystal Gamma",
+            "zh": "高级水晶—伽玛型"
+          },
+          "slot": 3,
+          "bonusPct": 3.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20159,
+          "names": {
+            "en": "High-grade Crystal Delta",
+            "zh": "高级水晶—德尔塔型"
+          },
+          "slot": 4,
+          "bonusPct": 4.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20160,
+          "names": {
+            "en": "High-grade Crystal Epsilon",
+            "zh": "高级水晶—伊普西隆型"
+          },
+          "slot": 5,
+          "bonusPct": 5.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 20161,
+          "names": {
+            "en": "High-grade Crystal Omega",
+            "zh": "高级水晶—欧米伽型"
+          },
+          "slot": 6,
+          "bonusPct": 0.0,
+          "setMultiplier": 1.5
+        }
+      ]
+    },
+    {
+      "id": "hg-asklepian",
+      "names": {
+        "en": "High-grade Asklepian set",
+        "zh": "高级阿斯克雷套装"
+      },
+      "affects": "armorRepairAmount",
+      "bonusAttribute": "armorRepairBonus",
+      "setBonusAttribute": "implantSetSerpentis2",
+      "implants": [
+        {
+          "typeId": 42210,
+          "names": {
+            "en": "High-grade Asklepian Alpha",
+            "zh": "高级阿斯克雷—阿尔法型"
+          },
+          "slot": 1,
+          "bonusPct": 1.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 42211,
+          "names": {
+            "en": "High-grade Asklepian Beta",
+            "zh": "高级阿斯克雷—贝它型"
+          },
+          "slot": 2,
+          "bonusPct": 2.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 42212,
+          "names": {
+            "en": "High-grade Asklepian Gamma",
+            "zh": "高级阿斯克雷—伽玛型"
+          },
+          "slot": 3,
+          "bonusPct": 3.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 42213,
+          "names": {
+            "en": "High-grade Asklepian Delta",
+            "zh": "高级阿斯克雷—德尔塔型"
+          },
+          "slot": 4,
+          "bonusPct": 4.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 42214,
+          "names": {
+            "en": "High-grade Asklepian Epsilon",
+            "zh": "高级阿斯克雷—伊普西隆型"
+          },
+          "slot": 5,
+          "bonusPct": 5.0,
+          "setMultiplier": 1.15
+        },
+        {
+          "typeId": 42215,
+          "names": {
+            "en": "High-grade Asklepian Omega",
+            "zh": "高级阿斯克雷—欧米伽型"
+          },
+          "slot": 6,
+          "bonusPct": 0.0,
+          "setMultiplier": 1.5
+        }
+      ]
+    }
+  ]
+}

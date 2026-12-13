@@ -14,7 +14,7 @@ import {
 import { isNormalizedDamageProfile } from "../../src/engine";
 
 describe("Static Dataset Integrity", () => {
-  it("contains all 11 core gank ships plus Tornado with valid SDE links and gank-standard baseline", () => {
+  it("contains the core gank fits with valid SDE links and gank-standard baseline", () => {
     const requiredIds = [
       "catalyst-t1",
       "catalyst-t2",
@@ -23,6 +23,7 @@ describe("Static Dataset Integrity", () => {
       "thrasher-t1",
       "purifier-t2",
       "hound-t2",
+      "oracle-t2",
       "talos-t2",
       "purifier-t2-pol",
       "hound-t2-pol",
@@ -45,7 +46,7 @@ describe("Static Dataset Integrity", () => {
       expect(preset.label.zh.length).toBeGreaterThan(0);
     }
 
-    // Fixed ammo rules: T1 hybrid -> Navy, T1 crystal -> standard T1, all T2/Polarized -> T2 ammo
+    // Fixed ammo rules: T1 hybrid -> Navy, T1 crystal -> standard T1, T2/Polarized -> T2 ammo (Tornado alpha -> Domination EMP L)
     const byId = new Map(attackerPresets.map((p) => [p.id, p]));
     expect(byId.get("catalyst-t1")?.defaultAmmoTypeId).toBe(23009); // Caldari Navy Antimatter Charge S
     expect(byId.get("coercer-t1")?.defaultAmmoTypeId).toBe(246); // Multifrequency S
@@ -53,8 +54,20 @@ describe("Static Dataset Integrity", () => {
     expect(byId.get("coercer-t2")?.defaultAmmoTypeId).toBe(12565); // Conflagration S
     expect(byId.get("purifier-t2")?.defaultAmmoTypeId).toBe(24523); // Mjolnir Rage Torpedo
     expect(byId.get("hound-t2")?.defaultAmmoTypeId).toBe(24519); // Nova Rage Torpedo
+    expect(byId.get("oracle-t2")).toMatchObject({ shipTypeId: 4302, defaultAmmoTypeId: 12816 });
     expect(byId.get("talos-t2")?.defaultAmmoTypeId).toBe(12791); // Void L
-    expect(byId.get("tornado-t2-alpha")?.defaultAmmoTypeId).toBe(12761); // Quake L
+    expect(byId.get("tornado-t2-alpha")?.defaultAmmoTypeId).toBe(20799); // Domination EMP L
+  });
+
+  it("computes every attacker preset from SDE dogma with all weapons overheated", () => {
+    for (const preset of attackerPresets) {
+      expect(preset.overheated, preset.id).toBe(true);
+      expect(preset.provenance.source, preset.id).toBe("sde-dogma");
+      expect(preset.provenance.assumptions, preset.id).toContain("all weapons overheated");
+      expect(preset.eftFitText, preset.id).toBeTruthy();
+      // DPS is the volley over the (overheated) cycle; both are rounded in the data file.
+      expect(Math.abs(preset.dps - preset.volley / preset.cycleTimeSec) / preset.dps, preset.id).toBeLessThan(0.001);
+    }
   });
 
   it("all SDE ammo entries have normalized damage profiles and bilingual names", () => {
@@ -82,7 +95,7 @@ describe("Static Dataset Integrity", () => {
     const freighterIds = [28850, 28844, 28848, 28846, 20185, 20187, 20183, 20189, 34328];
     for (const tid of freighterIds) {
       const tiers = new Set(
-        targetPresets.filter((p) => p.shipTypeId === tid).map((p) => p.tankTier),
+        targetPresets.filter((p) => p.shipTypeId === tid).map((p) => p.variant),
       );
       expect(tiers.has("max")).toBe(true);
       expect(tiers.has("mid")).toBe(true);
