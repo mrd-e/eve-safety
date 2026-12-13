@@ -1,0 +1,1118 @@
+{
+  "meta": {
+    "source": "sde-base",
+    "sdeBuild": 3820848,
+    "verifiedAt": "2026-12-13"
+  },
+  "archetypes": [
+    {
+      "id": "orca",
+      "shipTypeId": 28606,
+      "category": "industrial-command",
+      "names": {
+        "en": "Orca",
+        "zh": "逆戟鲸级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 30000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 7000.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 45000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "porpoise",
+      "shipTypeId": 42244,
+      "category": "industrial-command",
+      "names": {
+        "en": "Porpoise",
+        "zh": "海豚级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 6000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 3000.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 8000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "tengu",
+      "shipTypeId": 29984,
+      "category": "t3-cruiser",
+      "names": {
+        "en": "Tengu",
+        "zh": "金鹏级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 2600.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.6,
+            "kinetic": 0.55,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2100.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.725,
+            "kinetic": 0.4375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 1700.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "subsystems": [
+        {
+          "typeId": 45589,
+          "names": {
+            "en": "Tengu Defensive - Covert Reconfiguration",
+            "zh": "金鹏防御 - 隐形优化器"
+          },
+          "flatHpBonus": {
+            "armor": 300.0
+          }
+        },
+        {
+          "typeId": 45590,
+          "names": {
+            "en": "Tengu Defensive - Supplemental Screening",
+            "zh": "金鹏防御 - 辅助保护幕墙"
+          },
+          "flatHpBonus": {
+            "shield": 1000.0
+          }
+        },
+        {
+          "typeId": 45591,
+          "names": {
+            "en": "Tengu Defensive - Amplification Node",
+            "zh": "金鹏防御 - 放大节点"
+          },
+          "flatHpBonus": {
+            "shield": 500.0,
+            "armor": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "legion",
+      "shipTypeId": 29986,
+      "category": "t3-cruiser",
+      "names": {
+        "en": "Legion",
+        "zh": "圣卒级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 1800.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.55,
+            "explosive": 0.75
+          }
+        },
+        "armor": {
+          "hp": 2900.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.4375,
+            "explosive": 0.6
+          }
+        },
+        "hull": {
+          "hp": 1800.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "subsystems": [
+        {
+          "typeId": 45586,
+          "names": {
+            "en": "Legion Defensive - Covert Reconfiguration",
+            "zh": "圣卒防御 - 隐形优化器"
+          },
+          "flatHpBonus": {
+            "shield": 300.0
+          }
+        },
+        {
+          "typeId": 45587,
+          "names": {
+            "en": "Legion Defensive - Augmented Plating",
+            "zh": "圣卒防御 - 增强装甲板"
+          },
+          "flatHpBonus": {
+            "armor": 1500.0
+          }
+        },
+        {
+          "typeId": 45588,
+          "names": {
+            "en": "Legion Defensive - Nanobot Injector",
+            "zh": "圣卒防御 - 纳米机器人喷注器"
+          },
+          "flatHpBonus": {
+            "shield": 100.0,
+            "armor": 500.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "proteus",
+      "shipTypeId": 29988,
+      "category": "t3-cruiser",
+      "names": {
+        "en": "Proteus",
+        "zh": "海神级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 1800.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.4,
+            "kinetic": 0.7,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2500.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.5125,
+            "kinetic": 0.675,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 2200.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "subsystems": [
+        {
+          "typeId": 45592,
+          "names": {
+            "en": "Proteus Defensive - Covert Reconfiguration",
+            "zh": "海神防御 - 隐形优化器"
+          },
+          "flatHpBonus": {
+            "shield": 500.0
+          }
+        },
+        {
+          "typeId": 45593,
+          "names": {
+            "en": "Proteus Defensive - Augmented Plating",
+            "zh": "海神防御 - 增强无人机装甲板"
+          },
+          "flatHpBonus": {
+            "armor": 1000.0
+          }
+        },
+        {
+          "typeId": 45594,
+          "names": {
+            "en": "Proteus Defensive - Nanobot Injector",
+            "zh": "海神防御 - 纳米机器人喷注器"
+          },
+          "flatHpBonus": {
+            "shield": 100.0,
+            "armor": 500.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "loki",
+      "shipTypeId": 29990,
+      "category": "t3-cruiser",
+      "names": {
+        "en": "Loki",
+        "zh": "洛基级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 2500.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.4,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2500.0,
+          "resists": {
+            "em": 0.8,
+            "thermal": 0.5125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 1000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "subsystems": [
+        {
+          "typeId": 45596,
+          "names": {
+            "en": "Loki Defensive - Augmented Durability",
+            "zh": "洛基防御 - 增强耐用装置"
+          },
+          "flatHpBonus": {
+            "shield": 600.0,
+            "armor": 600.0
+          }
+        },
+        {
+          "typeId": 45597,
+          "names": {
+            "en": "Loki Defensive - Adaptive Defense Node",
+            "zh": "洛基防御 - 自适应防御节点"
+          },
+          "flatHpBonus": {
+            "shield": 300.0,
+            "armor": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "covetor",
+      "shipTypeId": 17476,
+      "category": "mining-barge",
+      "names": {
+        "en": "Covetor",
+        "zh": "妄想级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 3000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2000.0,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 3000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "retriever",
+      "shipTypeId": 17478,
+      "category": "mining-barge",
+      "names": {
+        "en": "Retriever",
+        "zh": "回旋者级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 4000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 3000.0,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 4000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "procurer",
+      "shipTypeId": 17480,
+      "category": "mining-barge",
+      "names": {
+        "en": "Procurer",
+        "zh": "猎获级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 6000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 5000.0,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 6000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "hulk",
+      "shipTypeId": 22544,
+      "category": "exhumer",
+      "names": {
+        "en": "Hulk",
+        "zh": "霍克级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 4500.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 3000.0,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 4500.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "hullBonuses": {
+        "shieldResistBonus": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        }
+      }
+    },
+    {
+      "id": "mackinaw",
+      "shipTypeId": 22548,
+      "category": "exhumer",
+      "names": {
+        "en": "Mackinaw",
+        "zh": "麦基诺级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 5500.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 5000.0,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 5500.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "hullBonuses": {
+        "shieldResistBonus": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        }
+      }
+    },
+    {
+      "id": "skiff",
+      "shipTypeId": 22546,
+      "category": "exhumer",
+      "names": {
+        "en": "Skiff",
+        "zh": "轻舟级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 6500.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 6000.0,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 6500.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "hullBonuses": {
+        "shieldResistBonus": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        }
+      }
+    },
+    {
+      "id": "paladin",
+      "shipTypeId": 28659,
+      "category": "marauder",
+      "names": {
+        "en": "Paladin",
+        "zh": "帕拉丁级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 6900.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.475,
+            "explosive": 0.625
+          }
+        },
+        "armor": {
+          "hp": 8800.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.34375,
+            "explosive": 0.4
+          }
+        },
+        "hull": {
+          "hp": 8500.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "kronos",
+      "shipTypeId": 28661,
+      "category": "marauder",
+      "names": {
+        "en": "Kronos",
+        "zh": "克洛诺斯级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 7300.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.3,
+            "kinetic": 0.55,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 8500.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.43125,
+            "kinetic": 0.5125,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 8900.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "vargur",
+      "shipTypeId": 28665,
+      "category": "marauder",
+      "names": {
+        "en": "Vargur",
+        "zh": "恶狼级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 7800.0,
+          "resists": {
+            "em": 0.25,
+            "thermal": 0.3,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 7800.0,
+          "resists": {
+            "em": 0.7,
+            "thermal": 0.43125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 6900.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "golem",
+      "shipTypeId": 28710,
+      "category": "marauder",
+      "names": {
+        "en": "Golem",
+        "zh": "魔像级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 8800.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.4,
+            "kinetic": 0.475,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 6700.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.5875,
+            "kinetic": 0.34375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 7700.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "faction-battleship-generic",
+      "category": "faction-battleship",
+      "names": {
+        "en": "Faction Battleship (Grouped — excl. Nestor)",
+        "zh": "势力战列舰（通用基准，不含涅斯托级）"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 10876,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 10201,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 10265,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "hullBonuses": {
+        "plateHpBonusMultiplier": 1.5,
+        "extenderHpBonusMultiplier": 2.0,
+        "bulkheadExtraBonus": 0.05
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Mean SDE base stats across 10 Faction Battleships (Rattlesnake, Raven Navy, Nightmare, Machariel, Vindicator, Bhaalgorn, Barghest, Typhoon Fleet, Apocalypse Navy, Megathron Navy) with standard BS role bonuses."
+      }
+    },
+    {
+      "id": "nestor",
+      "shipTypeId": 33472,
+      "category": "faction-battleship",
+      "names": {
+        "en": "Nestor",
+        "zh": "涅斯托级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 9790.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 10945.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 10890.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      },
+      "hullBonuses": {
+        "armorResistBonus": {
+          "em": 0.2,
+          "thermal": 0.2,
+          "kinetic": 0.2,
+          "explosive": 0.2
+        },
+        "plateHpBonusMultiplier": 1.5,
+        "extenderHpBonusMultiplier": 2.0,
+        "bulkheadExtraBonus": 0.05
+      }
+    },
+    {
+      "id": "ark",
+      "shipTypeId": 28850,
+      "category": "jump-freighter",
+      "names": {
+        "en": "Ark",
+        "zh": "方舟级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 12000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.475,
+            "explosive": 0.625
+          }
+        },
+        "armor": {
+          "hp": 55200.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.34375,
+            "explosive": 0.4
+          }
+        },
+        "hull": {
+          "hp": 120000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "charon",
+      "shipTypeId": 20185,
+      "category": "freighter",
+      "names": {
+        "en": "Charon",
+        "zh": "渡神级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 60000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 18000.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 93000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "bustard",
+      "shipTypeId": 12731,
+      "category": "deep-space-transport",
+      "names": {
+        "en": "Bustard",
+        "zh": "大鸨级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 4300.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.8,
+            "kinetic": 0.7,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 2300.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.8625,
+            "kinetic": 0.625,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 4000.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "impel",
+      "shipTypeId": 12753,
+      "category": "deep-space-transport",
+      "names": {
+        "en": "Impel",
+        "zh": "激进级"
+      },
+      "baseDefense": {
+        "shield": {
+          "hp": 2000.0,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.7,
+            "explosive": 0.875
+          }
+        },
+        "armor": {
+          "hp": 4300.0,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.625,
+            "explosive": 0.8
+          }
+        },
+        "hull": {
+          "hp": 4500.0,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13"
+      }
+    }
+  ]
+}

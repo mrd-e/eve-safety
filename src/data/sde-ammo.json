@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "source": "sde-base",
+    "sdeBuild": 3820848,
+    "verifiedAt": "2026-12-13"
+  },
+  "ammo": [
+    {
+      "typeId": 183,
+      "names": {
+        "en": "Fusion S",
+        "zh": "聚变弹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 2.0,
+        "explosive": 10.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.166667,
+        "explosive": 0.833333
+      }
+    },
+    {
+      "typeId": 184,
+      "names": {
+        "en": "Phased Plasma S",
+        "zh": "定相等离子弹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 10.0,
+        "kinetic": 2.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.833333,
+        "kinetic": 0.166667,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 185,
+      "names": {
+        "en": "EMP S",
+        "zh": "电磁脉冲弹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 9.0,
+        "thermal": 0.0,
+        "kinetic": 1.0,
+        "explosive": 2.0
+      },
+      "damageProfile": {
+        "em": 0.75,
+        "thermal": 0.0,
+        "kinetic": 0.083333,
+        "explosive": 0.166667
+      }
+    },
+    {
+      "typeId": 199,
+      "names": {
+        "en": "Fusion L",
+        "zh": "聚变弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 8.0,
+        "explosive": 40.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.166667,
+        "explosive": 0.833333
+      }
+    },
+    {
+      "typeId": 200,
+      "names": {
+        "en": "Phased Plasma L",
+        "zh": "定相等离子弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 40.0,
+        "kinetic": 8.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.833333,
+        "kinetic": 0.166667,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 201,
+      "names": {
+        "en": "EMP L",
+        "zh": "电磁脉冲弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 36.0,
+        "thermal": 0.0,
+        "kinetic": 4.0,
+        "explosive": 8.0
+      },
+      "damageProfile": {
+        "em": 0.75,
+        "thermal": 0.0,
+        "kinetic": 0.083333,
+        "explosive": 0.166667
+      }
+    },
+    {
+      "typeId": 222,
+      "names": {
+        "en": "Antimatter Charge S",
+        "zh": "反物质轨道弹 S"
+      },
+      "weaponFamily": "hybrid",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 5.0,
+        "kinetic": 7.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.416667,
+        "kinetic": 0.583333,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 238,
+      "names": {
+        "en": "Antimatter Charge L",
+        "zh": "反物质轨道弹 L"
+      },
+      "weaponFamily": "hybrid",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 20.0,
+        "kinetic": 28.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.416667,
+        "kinetic": 0.583333,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 246,
+      "names": {
+        "en": "Multifrequency S",
+        "zh": "多频晶体 S"
+      },
+      "weaponFamily": "energy",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 7.0,
+        "thermal": 5.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.583333,
+        "thermal": 0.416667,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 2506,
+      "names": {
+        "en": "Mjolnir Torpedo",
+        "zh": "雷神鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 450.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 1.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "explosionRadiusM": 405.0,
+      "explosionVelocityMs": 78.0
+    },
+    {
+      "typeId": 2508,
+      "names": {
+        "en": "Nova Torpedo",
+        "zh": "星爆鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 450.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 1.0
+      },
+      "explosionRadiusM": 405.0,
+      "explosionVelocityMs": 78.0
+    },
+    {
+      "typeId": 2811,
+      "names": {
+        "en": "Inferno Rage Torpedo",
+        "zh": "炼狱狂乱鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 699.2,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 1.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "explosionRadiusM": 697.0,
+      "explosionVelocityMs": 67.0
+    },
+    {
+      "typeId": 12565,
+      "names": {
+        "en": "Conflagration S",
+        "zh": "爆燃 S"
+      },
+      "weaponFamily": "energy",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 8.9,
+        "thermal": 8.9,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.5,
+        "thermal": 0.5,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 12608,
+      "names": {
+        "en": "Hail S",
+        "zh": "冰雹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 3.8,
+        "explosive": 13.9
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.214689,
+        "explosive": 0.785311
+      }
+    },
+    {
+      "typeId": 12612,
+      "names": {
+        "en": "Void S",
+        "zh": "涅槃 S"
+      },
+      "weaponFamily": "hybrid",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 8.9,
+        "kinetic": 8.9,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.5,
+        "kinetic": 0.5,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 12761,
+      "names": {
+        "en": "Quake L",
+        "zh": "地震 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 20.0,
+        "explosive": 36.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.357143,
+        "explosive": 0.642857
+      }
+    },
+    {
+      "typeId": 12791,
+      "names": {
+        "en": "Void L",
+        "zh": "涅槃 L"
+      },
+      "weaponFamily": "hybrid",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 35.4,
+        "kinetic": 35.4,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.5,
+        "kinetic": 0.5,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 21740,
+      "names": {
+        "en": "Caldari Navy Antimatter Charge L",
+        "zh": "加达里海军反物质轨道弹 L"
+      },
+      "weaponFamily": "hybrid",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 23.0,
+        "kinetic": 32.2,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.416667,
+        "kinetic": 0.583333,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 21894,
+      "names": {
+        "en": "Republic Fleet EMP L",
+        "zh": "共和舰队电磁脉冲弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 41.4,
+        "thermal": 0.0,
+        "kinetic": 4.6,
+        "explosive": 9.2
+      },
+      "damageProfile": {
+        "em": 0.75,
+        "thermal": 0.0,
+        "kinetic": 0.083333,
+        "explosive": 0.166667
+      }
+    },
+    {
+      "typeId": 21898,
+      "names": {
+        "en": "Republic Fleet EMP S",
+        "zh": "共和舰队电磁脉冲弹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 10.35,
+        "thermal": 0.0,
+        "kinetic": 1.15,
+        "explosive": 2.3
+      },
+      "damageProfile": {
+        "em": 0.75,
+        "thermal": 0.0,
+        "kinetic": 0.083333,
+        "explosive": 0.166667
+      }
+    },
+    {
+      "typeId": 21902,
+      "names": {
+        "en": "Republic Fleet Fusion L",
+        "zh": "共和舰队聚变弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 9.2,
+        "explosive": 46.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.166667,
+        "explosive": 0.833333
+      }
+    },
+    {
+      "typeId": 21906,
+      "names": {
+        "en": "Republic Fleet Fusion S",
+        "zh": "共和舰队聚变弹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 2.3,
+        "explosive": 11.5
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.166667,
+        "explosive": 0.833333
+      }
+    },
+    {
+      "typeId": 21918,
+      "names": {
+        "en": "Republic Fleet Phased Plasma L",
+        "zh": "共和舰队定相等离子弹 L"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 46.0,
+        "kinetic": 9.2,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.833333,
+        "kinetic": 0.166667,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 21924,
+      "names": {
+        "en": "Republic Fleet Phased Plasma S",
+        "zh": "共和舰队定相等离子弹 S"
+      },
+      "weaponFamily": "projectile",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 11.5,
+        "kinetic": 2.3,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.833333,
+        "kinetic": 0.166667,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 23009,
+      "names": {
+        "en": "Caldari Navy Antimatter Charge S",
+        "zh": "加达里海军反物质轨道弹 S"
+      },
+      "weaponFamily": "hybrid",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 5.75,
+        "kinetic": 8.05,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.416667,
+        "kinetic": 0.583333,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 23071,
+      "names": {
+        "en": "Imperial Navy Multifrequency S",
+        "zh": "帝国海军多频晶体 S"
+      },
+      "weaponFamily": "energy",
+      "chargeSize": "S",
+      "rawDamage": {
+        "em": 8.05,
+        "thermal": 5.75,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.583333,
+        "thermal": 0.416667,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      }
+    },
+    {
+      "typeId": 24519,
+      "names": {
+        "en": "Nova Rage Torpedo",
+        "zh": "星爆狂乱鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 699.2
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 1.0
+      },
+      "explosionRadiusM": 697.0,
+      "explosionVelocityMs": 67.0
+    },
+    {
+      "typeId": 24521,
+      "names": {
+        "en": "Scourge Rage Torpedo",
+        "zh": "鞭挞狂乱鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 699.2,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 1.0,
+        "explosive": 0.0
+      },
+      "explosionRadiusM": 697.0,
+      "explosionVelocityMs": 67.0
+    },
+    {
+      "typeId": 24523,
+      "names": {
+        "en": "Mjolnir Rage Torpedo",
+        "zh": "雷神狂乱鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 699.2,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 1.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "explosionRadiusM": 697.0,
+      "explosionVelocityMs": 67.0
+    },
+    {
+      "typeId": 27339,
+      "names": {
+        "en": "Caldari Navy Mjolnir Torpedo",
+        "zh": "加达里海军雷神鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 517.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "damageProfile": {
+        "em": 1.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0
+      },
+      "explosionRadiusM": 405.0,
+      "explosionVelocityMs": 78.0
+    },
+    {
+      "typeId": 27359,
+      "names": {
+        "en": "Caldari Navy Nova Torpedo",
+        "zh": "加达里海军星爆鱼雷"
+      },
+      "weaponFamily": "torpedo",
+      "chargeSize": "L",
+      "rawDamage": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 517.0
+      },
+      "damageProfile": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 1.0
+      },
+      "explosionRadiusM": 405.0,
+      "explosionVelocityMs": 78.0
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "presets": [
+    {
+      "id": "conservative",
+      "label": {
+        "en": "Conservative (Pulled +5s)",
+        "zh": "保守模式（拉统合部 +5 秒）"
+      },
+      "description": {
+        "en": "Practical FC baseline matching standard high-sec spreadsheets with ~1s server-tick buffer on pulled systems.",
+        "zh": "实战指挥常用基准（拉统合部按 +5 秒计），内置约 1 秒服务器刷新与操作缓冲。"
+      },
+      "timings": {
+        "0.5": { "unpulled": 19, "pulled": 24, "on_grid": 8 },
+        "0.6": { "unpulled": 14, "pulled": 19, "on_grid": 7 },
+        "0.7": { "unpulled": 10, "pulled": 15, "on_grid": 5 },
+        "0.8": { "unpulled": 7, "pulled": 12, "on_grid": 4 },
+        "0.9": { "unpulled": 6, "pulled": 11, "on_grid": 3 },
+        "1.0": { "unpulled": 6, "pulled": 11, "on_grid": 2 }
+      },
+      "provenance": {
+        "source": "community-benchmark",
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Displayed high-sec rating (true-sec >= 0.45 rounds to 0.5)."
+      }
+    },
+    {
+      "id": "theoretical",
+      "label": {
+        "en": "Theoretical Max (Pulled +6s)",
+        "zh": "理论上限（拉统合部 +6 秒）"
+      },
+      "description": {
+        "en": "Upper-bound theoretical pulled response times assuming zero tick loss and synchronized aggression.",
+        "zh": "理论最大响应窗口（拉统合部 +6 秒），假设零刷新损耗与完美同步开火。"
+      },
+      "timings": {
+        "0.5": { "unpulled": 19, "pulled": 25, "on_grid": 8 },
+        "0.6": { "unpulled": 14, "pulled": 20, "on_grid": 7 },
+        "0.7": { "unpulled": 10, "pulled": 16, "on_grid": 5 },
+        "0.8": { "unpulled": 7, "pulled": 13, "on_grid": 4 },
+        "0.9": { "unpulled": 6, "pulled": 12, "on_grid": 3 },
+        "1.0": { "unpulled": 6, "pulled": 12, "on_grid": 2 }
+      },
+      "provenance": {
+        "source": "community-benchmark",
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Matches theoretical max-skill reference matrices (Pulled = Unpulled + 6s)."
+      }
+    }
+  ]
+}

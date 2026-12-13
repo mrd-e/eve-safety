@@ -1,0 +1,1823 @@
+{
+  "presets": [
+    {
+      "id": "ark-coated-standard",
+      "shipTypeId": 28850,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Ark — Coated Armor Tank (Max)",
+        "zh": "方舟级 — 抗性涂层甲抗（满抗）"
+      },
+      "tankStyle": "armor",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 15000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.475,
+            "explosive": 0.625
+          }
+        },
+        "armor": {
+          "hp": 201000,
+          "resists": {
+            "em": 0.806,
+            "thermal": 0.748,
+            "kinetic": 0.746,
+            "explosive": 0.768
+          }
+        },
+        "hull": {
+          "hp": 225000,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9800.0,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Ark All-V maximum tank variant (Coated Armor Tank (Max))."
+      }
+    },
+    {
+      "id": "ark-mid",
+      "shipTypeId": 28850,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Ark — Unfitted Base (Mid)",
+        "zh": "方舟级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 15000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.475,
+            "explosive": 0.625
+          }
+        },
+        "armor": {
+          "hp": 103500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.34375,
+            "explosive": 0.4
+          }
+        },
+        "hull": {
+          "hp": 225000,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9800.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Ark All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "ark-low",
+      "shipTypeId": 28850,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Ark — 3x Expanded Cargohold (Low)",
+        "zh": "方舟级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 15000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.475,
+            "explosive": 0.625
+          }
+        },
+        "armor": {
+          "hp": 103500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.34375,
+            "explosive": 0.4
+          }
+        },
+        "hull": {
+          "hp": 102720,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9800.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Ark All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "rhea-max",
+      "shipTypeId": 28844,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Rhea — 3x Bulkhead (Max)",
+        "zh": "奥鸟级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 112500,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.4,
+            "kinetic": 0.475,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.5875,
+            "kinetic": 0.34375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 340576,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9930.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Rhea All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "rhea-mid",
+      "shipTypeId": 28844,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Rhea — Unfitted Base (Mid)",
+        "zh": "奥鸟级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 112500,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.4,
+            "kinetic": 0.475,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.5875,
+            "kinetic": 0.34375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 174375,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9930.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Rhea All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "rhea-low",
+      "shipTypeId": 28844,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Rhea — 3x Expanded Cargohold (Low)",
+        "zh": "奥鸟级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 112500,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.4,
+            "kinetic": 0.475,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.5875,
+            "kinetic": 0.34375,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 79608,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9930.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Rhea All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "anshar-max",
+      "shipTypeId": 28848,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Anshar — 3x Bulkhead (Max)",
+        "zh": "安莎尔级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 21000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.3,
+            "kinetic": 0.55,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 90000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.43125,
+            "kinetic": 0.5125,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 483398,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9880.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Anshar All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "anshar-mid",
+      "shipTypeId": 28848,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Anshar — Unfitted Base (Mid)",
+        "zh": "安莎尔级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 21000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.3,
+            "kinetic": 0.55,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 90000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.43125,
+            "kinetic": 0.5125,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 247500,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9880.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Anshar All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "anshar-low",
+      "shipTypeId": 28848,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Anshar — 3x Expanded Cargohold (Low)",
+        "zh": "安莎尔级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 21000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.3,
+            "kinetic": 0.55,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 90000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.43125,
+            "kinetic": 0.5125,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 112992,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9880.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Anshar All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "nomad-max",
+      "shipTypeId": 28846,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Nomad — 3x Bulkhead (Max)",
+        "zh": "游牧者级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 108000,
+          "resists": {
+            "em": 0.25,
+            "thermal": 0.3,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.7,
+            "thermal": 0.43125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 285645,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9700.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Nomad All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "nomad-mid",
+      "shipTypeId": 28846,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Nomad — Unfitted Base (Mid)",
+        "zh": "游牧者级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 108000,
+          "resists": {
+            "em": 0.25,
+            "thermal": 0.3,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.7,
+            "thermal": 0.43125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 146250,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9700.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Nomad All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "nomad-low",
+      "shipTypeId": 28846,
+      "category": "jump-freighter",
+      "label": {
+        "en": "Nomad — 3x Expanded Cargohold (Low)",
+        "zh": "游牧者级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 108000,
+          "resists": {
+            "em": 0.25,
+            "thermal": 0.3,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.7,
+            "thermal": 0.43125,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 66768,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 9700.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Nomad All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "charon-bulkhead-3x",
+      "shipTypeId": 20185,
+      "category": "freighter",
+      "label": {
+        "en": "Charon — 3x Bulkhead (Max)",
+        "zh": "渡神级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 75000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 227051,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10660.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Charon All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "charon-mid",
+      "shipTypeId": 20185,
+      "category": "freighter",
+      "label": {
+        "en": "Charon — Unfitted Base (Mid)",
+        "zh": "渡神级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 75000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 116250,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10660.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Charon All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "charon-expanded-3x",
+      "shipTypeId": 20185,
+      "category": "freighter",
+      "label": {
+        "en": "Charon — 3x Expanded Cargohold (Low)",
+        "zh": "渡神级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 75000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.45,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 53072,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10660.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Charon All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "obelisk-max",
+      "shipTypeId": 20187,
+      "category": "freighter",
+      "label": {
+        "en": "Obelisk — 3x Bulkhead (Max)",
+        "zh": "方尖塔级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 21000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 60000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 322266,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10605.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Obelisk All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "obelisk-mid",
+      "shipTypeId": 20187,
+      "category": "freighter",
+      "label": {
+        "en": "Obelisk — Unfitted Base (Mid)",
+        "zh": "方尖塔级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 21000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 60000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 165000,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10605.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Obelisk All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "obelisk-low",
+      "shipTypeId": 20187,
+      "category": "freighter",
+      "label": {
+        "en": "Obelisk — 3x Expanded Cargohold (Low)",
+        "zh": "方尖塔级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 21000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 60000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 75328,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10605.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Obelisk All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "providence-max",
+      "shipTypeId": 20183,
+      "category": "freighter",
+      "label": {
+        "en": "Providence — 3x Bulkhead (Max)",
+        "zh": "普罗维登斯级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 15000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 69000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.2
+          }
+        },
+        "hull": {
+          "hp": 292969,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10515.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Providence All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "providence-mid",
+      "shipTypeId": 20183,
+      "category": "freighter",
+      "label": {
+        "en": "Providence — Unfitted Base (Mid)",
+        "zh": "普罗维登斯级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 15000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 69000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.2
+          }
+        },
+        "hull": {
+          "hp": 150000,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10515.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Providence All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "providence-low",
+      "shipTypeId": 20183,
+      "category": "freighter",
+      "label": {
+        "en": "Providence — 3x Expanded Cargohold (Low)",
+        "zh": "普罗维登斯级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 15000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 69000,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.2
+          }
+        },
+        "hull": {
+          "hp": 68480,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10515.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Providence All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "fenrir-max",
+      "shipTypeId": 20189,
+      "category": "freighter",
+      "label": {
+        "en": "Fenrir — 3x Bulkhead (Max)",
+        "zh": "芬利厄级 — 三强化舱隔壁（满抗）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 72000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 190430,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10385.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Fenrir All-V maximum tank variant (3x Bulkhead (Max))."
+      }
+    },
+    {
+      "id": "fenrir-mid",
+      "shipTypeId": 20189,
+      "category": "freighter",
+      "label": {
+        "en": "Fenrir — Unfitted Base (Mid)",
+        "zh": "芬利厄级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 72000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 97500,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10385.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Fenrir All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "fenrir-low",
+      "shipTypeId": 20189,
+      "category": "freighter",
+      "label": {
+        "en": "Fenrir — 3x Expanded Cargohold (Low)",
+        "zh": "芬利厄级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 72000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.6,
+            "thermal": 0.35,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 44512,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10385.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Fenrir All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "bowhead-max",
+      "shipTypeId": 34328,
+      "category": "freighter",
+      "label": {
+        "en": "Bowhead — Max Bulkhead + Shield Tank (Max)",
+        "zh": "弓头鲸级 — 满抗舱壁+护盾（满抗）"
+      },
+      "tankStyle": "mixed",
+      "tankTier": "max",
+      "defense": {
+        "shield": {
+          "hp": 39500,
+          "resists": {
+            "em": 0.775,
+            "thermal": 0.654,
+            "kinetic": 0.741,
+            "explosive": 0.784
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.448,
+            "kinetic": 0.448,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 286102,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "signatureRadiusM": 10200.0,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Bowhead All-V maximum tank variant (Max Bulkhead + Shield Tank (Max))."
+      }
+    },
+    {
+      "id": "bowhead-mid",
+      "shipTypeId": 34328,
+      "category": "freighter",
+      "label": {
+        "en": "Bowhead — Unfitted Base (Mid)",
+        "zh": "弓头鲸级 — 裸船无装（中抗）"
+      },
+      "tankStyle": "unfitted",
+      "tankTier": "mid",
+      "defense": {
+        "shield": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 75000,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10200.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Bowhead All-V unfitted base HP (no tank modules, no cargo expanders)."
+      }
+    },
+    {
+      "id": "bowhead-low",
+      "shipTypeId": 34328,
+      "category": "freighter",
+      "label": {
+        "en": "Bowhead — 3x Expanded Cargohold (Low)",
+        "zh": "弓头鲸级 — 三扩容货柜（脆皮）"
+      },
+      "tankStyle": "hull",
+      "tankTier": "low",
+      "defense": {
+        "shield": {
+          "hp": 33000,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.4,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 22500,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 34240,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 10200.0,
+      "provenance": {
+        "source": "sde-base",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Bowhead All-V with 3x Expanded Cargohold II (0.77^3 hull multiplier)."
+      }
+    },
+    {
+      "id": "orca-shield-tank",
+      "shipTypeId": 28606,
+      "category": "industrial-command",
+      "label": {
+        "en": "Orca — Standard High-Sec Shield Tank",
+        "zh": "逆戟鲸级 — 高安常规护盾抗"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 105000,
+          "resists": {
+            "em": 0.52,
+            "thermal": 0.62,
+            "kinetic": 0.71,
+            "explosive": 0.76
+          }
+        },
+        "armor": {
+          "hp": 8750,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.448,
+            "kinetic": 0.448,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 96000,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "signatureRadiusM": 1000,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Orca All-V with DCU II, 2x Multispectrum Shield Hardener II (ON), 2x LSE II, Bulkhead/CDFE rigs."
+      }
+    },
+    {
+      "id": "orca-hull-brick",
+      "shipTypeId": 28606,
+      "category": "industrial-command",
+      "label": {
+        "en": "Orca — Max Brick (Bulkheads + Shield)",
+        "zh": "逆戟鲸级 — 极限纯血抗（舱壁+护盾）"
+      },
+      "tankStyle": "mixed",
+      "defense": {
+        "shield": {
+          "hp": 72000,
+          "resists": {
+            "em": 0.52,
+            "thermal": 0.62,
+            "kinetic": 0.71,
+            "explosive": 0.76
+          }
+        },
+        "armor": {
+          "hp": 8750,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.448,
+            "kinetic": 0.448,
+            "explosive": 0.235
+          }
+        },
+        "hull": {
+          "hp": 152000,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "signatureRadiusM": 1000,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Orca All-V with DCU II, 1x Reinforced Bulkhead II, 3x Large Transverse Bulkhead II, active shield hardeners."
+      },
+      "tankTier": "max"
+    },
+    {
+      "id": "paladin-mission-buffer",
+      "shipTypeId": 28659,
+      "category": "marauder",
+      "label": {
+        "en": "Paladin — Typical High-Sec Mission Fit",
+        "zh": "帕拉丁级 — 典型高安任务配装"
+      },
+      "tankStyle": "armor",
+      "defense": {
+        "shield": {
+          "hp": 9625,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.2,
+            "kinetic": 0.7,
+            "explosive": 0.875
+          }
+        },
+        "armor": {
+          "hp": 16500,
+          "resists": {
+            "em": 0.78,
+            "thermal": 0.74,
+            "kinetic": 0.75,
+            "explosive": 0.82
+          }
+        },
+        "hull": {
+          "hp": 12250,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Active-tanked mission Paladin buffer baseline (use Equipment Paste-In for scanned deadspace/bling hardeners)."
+      }
+    },
+    {
+      "id": "golem-mission-buffer",
+      "shipTypeId": 28710,
+      "category": "marauder",
+      "label": {
+        "en": "Golem — Typical High-Sec Mission Fit",
+        "zh": "魔像级 — 典型高安任务配装"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 18500,
+          "resists": {
+            "em": 0.55,
+            "thermal": 0.84,
+            "kinetic": 0.78,
+            "explosive": 0.72
+          }
+        },
+        "armor": {
+          "hp": 9750,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.86,
+            "kinetic": 0.625,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 12250,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 460,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Active-tanked mission Golem buffer baseline with 2x Shield Hardeners ON."
+      }
+    },
+    {
+      "id": "vargur-mission-buffer",
+      "shipTypeId": 28665,
+      "category": "marauder",
+      "label": {
+        "en": "Vargur — Typical High-Sec Mission Fit",
+        "zh": "恶狼级 — 典型高安任务配装"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 16500,
+          "resists": {
+            "em": 0.82,
+            "thermal": 0.72,
+            "kinetic": 0.64,
+            "explosive": 0.68
+          }
+        },
+        "armor": {
+          "hp": 10750,
+          "resists": {
+            "em": 0.9,
+            "thermal": 0.675,
+            "kinetic": 0.25,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 12250,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 400,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Active-tanked mission Vargur buffer baseline with 2x Shield Hardeners ON."
+      }
+    },
+    {
+      "id": "kronos-mission-buffer",
+      "shipTypeId": 28661,
+      "category": "marauder",
+      "label": {
+        "en": "Kronos — Typical High-Sec Mission Fit",
+        "zh": "克洛诺斯级 — 典型高安任务配装"
+      },
+      "tankStyle": "armor",
+      "defense": {
+        "shield": {
+          "hp": 10125,
+          "resists": {
+            "em": 0.0,
+            "thermal": 0.6,
+            "kinetic": 0.85,
+            "explosive": 0.5
+          }
+        },
+        "armor": {
+          "hp": 15750,
+          "resists": {
+            "em": 0.72,
+            "thermal": 0.8,
+            "kinetic": 0.84,
+            "explosive": 0.65
+          }
+        },
+        "hull": {
+          "hp": 12250,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 440,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Active-tanked mission Kronos buffer baseline with 2x Armor Hardeners/Membranes."
+      }
+    },
+    {
+      "id": "faction-bs-shield-mission",
+      "category": "faction-battleship",
+      "label": {
+        "en": "Faction Battleship — Shield Mission Fit",
+        "zh": "势力战列舰 — 常规盾抗任务配装"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 25000,
+          "resists": {
+            "em": 0.48,
+            "thermal": 0.58,
+            "kinetic": 0.69,
+            "explosive": 0.74
+          }
+        },
+        "armor": {
+          "hp": 12750,
+          "resists": {
+            "em": 0.5,
+            "thermal": 0.35,
+            "kinetic": 0.35,
+            "explosive": 0.1
+          }
+        },
+        "hull": {
+          "hp": 12850,
+          "resists": {
+            "em": 0.33,
+            "thermal": 0.33,
+            "kinetic": 0.33,
+            "explosive": 0.33
+          }
+        }
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Grouped Faction BS baseline (Rattlesnake/Raven Navy/Nightmare/Machariel/Barghest) with LSE II + 2x Multispectrum Shield Hardener II."
+      }
+    },
+    {
+      "id": "nestor-armor-tank",
+      "shipTypeId": 33472,
+      "category": "faction-battleship",
+      "label": {
+        "en": "Nestor — Typical Armor Tank",
+        "zh": "涅斯托级 — 典型甲抗配装"
+      },
+      "tankStyle": "armor",
+      "defense": {
+        "shield": {
+          "hp": 12238,
+          "resists": {
+            "em": 0.125,
+            "thermal": 0.3,
+            "kinetic": 0.475,
+            "explosive": 0.5625
+          }
+        },
+        "armor": {
+          "hp": 28500,
+          "resists": {
+            "em": 0.78,
+            "thermal": 0.71,
+            "kinetic": 0.71,
+            "explosive": 0.6
+          }
+        },
+        "hull": {
+          "hp": 13612,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "signatureRadiusM": 420,
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Nestor All-V (+20% armor resist skill bonus, +50% plate role bonus) with DCU II, 1600mm Plate II, 2x Multispectrum Energized Membrane II."
+      }
+    },
+    {
+      "id": "retriever-shield",
+      "shipTypeId": 17478,
+      "category": "mining-barge",
+      "label": {
+        "en": "Retriever — Shield Tank",
+        "zh": "回旋者级 — 护盾抗"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 11200,
+          "resists": {
+            "em": 0.35,
+            "thermal": 0.48,
+            "kinetic": 0.61,
+            "explosive": 0.68
+          }
+        },
+        "armor": {
+          "hp": 2500,
+          "resists": {
+            "em": 0.66,
+            "thermal": 0.45,
+            "kinetic": 0.36,
+            "explosive": 0.24
+          }
+        },
+        "hull": {
+          "hp": 3250,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "High-sec shield-tanked Retriever (~28K EHP vs Void)."
+      }
+    },
+    {
+      "id": "procurer-brick",
+      "shipTypeId": 17480,
+      "category": "mining-barge",
+      "label": {
+        "en": "Procurer — Brick Tank",
+        "zh": "猎获级 — 重装血抗"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 26500,
+          "resists": {
+            "em": 0.45,
+            "thermal": 0.56,
+            "kinetic": 0.67,
+            "explosive": 0.72
+          }
+        },
+        "armor": {
+          "hp": 4000,
+          "resists": {
+            "em": 0.66,
+            "thermal": 0.45,
+            "kinetic": 0.36,
+            "explosive": 0.24
+          }
+        },
+        "hull": {
+          "hp": 5000,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Brick-tanked Procurer (~76K EHP vs Void)."
+      },
+      "tankTier": "max"
+    },
+    {
+      "id": "skiff-brick",
+      "shipTypeId": 22546,
+      "category": "exhumer",
+      "label": {
+        "en": "Skiff — Heavy Shield Tank",
+        "zh": "轻舟级 — 重装护盾抗"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 28000,
+          "resists": {
+            "em": 0.56,
+            "thermal": 0.65,
+            "kinetic": 0.74,
+            "explosive": 0.78
+          }
+        },
+        "armor": {
+          "hp": 4500,
+          "resists": {
+            "em": 0.66,
+            "thermal": 0.45,
+            "kinetic": 0.36,
+            "explosive": 0.24
+          }
+        },
+        "hull": {
+          "hp": 5250,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "High-sec shield-tanked Skiff (~90K-105K EHP vs Void)."
+      },
+      "tankTier": "max"
+    },
+    {
+      "id": "bustard-shield-dst",
+      "shipTypeId": 12731,
+      "category": "deep-space-transport",
+      "label": {
+        "en": "Bustard — Shield Buffer DST",
+        "zh": "大鸨级 — 护盾缓冲深空运输"
+      },
+      "tankStyle": "shield",
+      "defense": {
+        "shield": {
+          "hp": 32000,
+          "resists": {
+            "em": 0.52,
+            "thermal": 0.78,
+            "kinetic": 0.76,
+            "explosive": 0.74
+          }
+        },
+        "armor": {
+          "hp": 4200,
+          "resists": {
+            "em": 0.575,
+            "thermal": 0.85,
+            "kinetic": 0.62,
+            "explosive": 0.24
+          }
+        },
+        "hull": {
+          "hp": 4200,
+          "resists": {
+            "em": 0.598,
+            "thermal": 0.598,
+            "kinetic": 0.598,
+            "explosive": 0.598
+          }
+        }
+      },
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "Buffer-tanked Bustard DST (~125K-145K EHP vs Void)."
+      }
+    }
+  ]
+}

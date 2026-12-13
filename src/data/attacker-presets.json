@@ -1,0 +1,329 @@
+{
+  "skillBaselineNote": "Default bundled presets use gank-standard: All Level 5 except Weapon Specialization III, Surgical Strike III, Rigging IV; 0% implants. Fixed ammo rules: T1 hybrid uses Navy Antimatter, T1 energy uses standard T1 crystal, all T2/Polarized weapons strictly use T2 ammo.",
+  "presets": [
+    {
+      "id": "catalyst-t1",
+      "shipTypeId": 16240,
+      "label": {
+        "en": "T1 Catalyst",
+        "zh": "T1 促进级"
+      },
+      "tier": "t1",
+      "weaponFamily": "hybrid",
+      "defaultAmmoTypeId": 23009,
+      "dps": 475,
+      "volley": 760,
+      "cycleTimeSec": 1.6,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 7.0,
+      "estimatedCostIsk": 3800000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x Meta Neutron Blasters, Caldari Navy Antimatter Charge S, 3x Mag Stab II, overheated, 0% implants."
+      }
+    },
+    {
+      "id": "catalyst-t2",
+      "shipTypeId": 16240,
+      "label": {
+        "en": "T2 Catalyst",
+        "zh": "T2 促进级"
+      },
+      "tier": "t2",
+      "weaponFamily": "hybrid",
+      "defaultAmmoTypeId": 12612,
+      "dps": 705,
+      "volley": 1269,
+      "cycleTimeSec": 1.8,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 7.0,
+      "estimatedCostIsk": 13500000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x Light Neutron Blaster II, Void S, 3x Mag Stab II, overheated, 0% implants."
+      }
+    },
+    {
+      "id": "coercer-t1",
+      "shipTypeId": 16236,
+      "label": {
+        "en": "T1 Coercer",
+        "zh": "T1 强制者级"
+      },
+      "tier": "t1",
+      "weaponFamily": "energy",
+      "defaultAmmoTypeId": 246,
+      "dps": 365,
+      "volley": 803,
+      "cycleTimeSec": 2.2,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 7.0,
+      "estimatedCostIsk": 3800000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x Meta Small Pulse Lasers, standard Multifrequency S crystal, 3x Heat Sink II, overheated, 0% implants."
+      }
+    },
+    {
+      "id": "coercer-t2",
+      "shipTypeId": 16236,
+      "label": {
+        "en": "T2 Coercer",
+        "zh": "T2 强制者级"
+      },
+      "tier": "t2",
+      "weaponFamily": "energy",
+      "defaultAmmoTypeId": 12565,
+      "dps": 575,
+      "volley": 1380,
+      "cycleTimeSec": 2.4,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 7.0,
+      "estimatedCostIsk": 14500000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x Small Focused Pulse Laser II, Conflagration S, 3x Heat Sink II, overheated."
+      }
+    },
+    {
+      "id": "thrasher-t1",
+      "shipTypeId": 16242,
+      "label": {
+        "en": "T1 Thrasher",
+        "zh": "T1 长尾鲛级"
+      },
+      "tier": "t1",
+      "weaponFamily": "projectile",
+      "defaultAmmoTypeId": 21924,
+      "dps": 405,
+      "volley": 770,
+      "cycleTimeSec": 1.9,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 7.0,
+      "estimatedCostIsk": 3800000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 7x Meta 200mm AutoCannons, Republic Fleet Phased Plasma S, 2x Gyrostabilizer II, overheated."
+      }
+    },
+    {
+      "id": "purifier-t2",
+      "shipTypeId": 12038,
+      "label": {
+        "en": "T2 Purifier",
+        "zh": "T2 净化级"
+      },
+      "tier": "t2",
+      "weaponFamily": "torpedo",
+      "defaultAmmoTypeId": 24523,
+      "dps": 840,
+      "volley": 5880,
+      "cycleTimeSec": 7.0,
+      "flightTimeSec": 2.5,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 5.0,
+      "estimatedCostIsk": 55000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 3x Torpedo Launcher II, Mjolnir Rage Torpedo, 3x BCU II, overheated, ~2.5s flight delay."
+      }
+    },
+    {
+      "id": "hound-t2",
+      "shipTypeId": 12034,
+      "label": {
+        "en": "T2 Hound",
+        "zh": "T2 猎犬级"
+      },
+      "tier": "t2",
+      "weaponFamily": "torpedo",
+      "defaultAmmoTypeId": 24519,
+      "dps": 840,
+      "volley": 5880,
+      "cycleTimeSec": 7.0,
+      "flightTimeSec": 2.5,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 5.0,
+      "estimatedCostIsk": 55000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 3x Torpedo Launcher II, Nova Rage Torpedo, 3x BCU II, overheated, ~2.5s flight delay."
+      }
+    },
+    {
+      "id": "talos-t2",
+      "shipTypeId": 4308,
+      "label": {
+        "en": "T2 Talos",
+        "zh": "T2 塔洛斯级"
+      },
+      "tier": "t2",
+      "weaponFamily": "hybrid",
+      "defaultAmmoTypeId": 12791,
+      "dps": 1620,
+      "volley": 5670,
+      "cycleTimeSec": 3.5,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 26.0,
+      "estimatedCostIsk": 130000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x Neutron Blaster Cannon II, Void L, 4x Mag Stab II, overheated."
+      }
+    },
+    {
+      "id": "purifier-t2-pol",
+      "shipTypeId": 12038,
+      "label": {
+        "en": "Polarized Purifier",
+        "zh": "极化净化级"
+      },
+      "tier": "t2-polarized",
+      "weaponFamily": "torpedo",
+      "defaultAmmoTypeId": 24523,
+      "dps": 1040,
+      "volley": 5928,
+      "cycleTimeSec": 5.7,
+      "flightTimeSec": 2.5,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 3.5,
+      "estimatedCostIsk": 125000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 3x Polarized Torpedo Launcher, Mjolnir Rage Torpedo, 3x BCU II, overheated, 0% ship resists."
+      }
+    },
+    {
+      "id": "hound-t2-pol",
+      "shipTypeId": 12034,
+      "label": {
+        "en": "Polarized Hound",
+        "zh": "极化猎犬级"
+      },
+      "tier": "t2-polarized",
+      "weaponFamily": "torpedo",
+      "defaultAmmoTypeId": 24519,
+      "dps": 1040,
+      "volley": 5928,
+      "cycleTimeSec": 5.7,
+      "flightTimeSec": 2.5,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 3.5,
+      "estimatedCostIsk": 125000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 3x Polarized Torpedo Launcher, Nova Rage Torpedo, 3x BCU II, overheated, 0% ship resists."
+      }
+    },
+    {
+      "id": "talos-t2-pol",
+      "shipTypeId": 4308,
+      "label": {
+        "en": "Polarized Talos",
+        "zh": "极化塔洛斯级"
+      },
+      "tier": "t2-polarized",
+      "weaponFamily": "hybrid",
+      "defaultAmmoTypeId": 12791,
+      "dps": 2050,
+      "volley": 5740,
+      "cycleTimeSec": 2.8,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 12.0,
+      "estimatedCostIsk": 265000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x Polarized Neutron Blaster Cannon, Void L, 4x Mag Stab II, overheated."
+      }
+    },
+    {
+      "id": "tornado-t2-alpha",
+      "shipTypeId": 4310,
+      "label": {
+        "en": "T2 Tornado",
+        "zh": "T2 龙卷风级"
+      },
+      "tier": "t2",
+      "weaponFamily": "projectile",
+      "defaultAmmoTypeId": 12761,
+      "dps": 830,
+      "volley": 13600,
+      "cycleTimeSec": 16.4,
+      "flightTimeSec": 0,
+      "defaultApplication": 1.0,
+      "overheated": true,
+      "gateGunTimeToKillSec": 26.0,
+      "estimatedCostIsk": 120000000,
+      "skillProfile": "gank-standard",
+      "implantTier": "none",
+      "provenance": {
+        "source": "community-benchmark",
+        "sdeBuild": 3820848,
+        "verifiedAt": "2026-12-13",
+        "assumptions": "gank-standard; 8x 1400mm Howitzer Artillery II, Quake L (T2), 4x Gyrostabilizer II, overheated."
+      }
+    }
+  ]
+}
